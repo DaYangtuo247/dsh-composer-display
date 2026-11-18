@@ -208,10 +208,6 @@ body:has([data-composer-dock] > :not([data-slot]) button[aria-haspopup=dialog][a
   opacity: 1;
 }
 
-[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat] svg {
-  display: none;
-}
-
 [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row][data-model-compact] {
   --dsh-composer-model-text-display:block;
   --dsh-composer-model-icon-display:none;

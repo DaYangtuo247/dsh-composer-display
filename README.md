@@ -13,6 +13,7 @@ Claude-style input box for DeepSeek Harness (web client): everything in and arou
 | `smooth-caret` | `src/parts/07-smooth-caret.ts` | Rounded caret that glides and breathes |
 | `to-bottom` | `src/parts/08-to-bottom.ts` | 「回到底部」 button: pinned just above the input box (same width, centred), a 32px DeepSeek-token glass circle with a ↓ arrow and three breathing blue dots while a reply runs |
 | `stack-cards` | `src/parts/09-stack-cards.ts` | Goal strip above the composer, restyled as an opaque card like the queue tray |
+| `stat-cards` | `src/parts/10-stat-cards.ts` | The two dialogs under the composer (会话统计, Token 用量) redrawn as compact cards; the pills that open them are left as dsh draws them. 会话统计: latest speed with a per-step trend, session average / first token / peak, time split. Token 用量: total with a cache-hit chip, cache-read / uncached / output bar and grid. The trend comes from this bundle's host route `POST /api/composer-display/speed` (folded from the session log); without it the card just has no chart |
 
 Part of a set of independent DeepSeek Harness UI bundles: [dsh-composer-display](https://github.com/DaYangtuo247/dsh-composer-display) (the input box and what sits on it), [dsh-conversation-enhancer](https://github.com/DaYangtuo247/dsh-conversation-enhancer) (the conversation view), [dsh-whale-theme](https://github.com/DaYangtuo247/dsh-whale-theme) (background, glass, fonts and its own Settings › 主题 page) and [dsh-context-monitor](https://github.com/DaYangtuo247/dsh-context-monitor) (context usage in the composer and in a 上下文透视 tab). Each one works on its own; they share one build script, vendored here as `scripts/`.
 
@@ -50,8 +51,9 @@ src/
     07-smooth-caret.scss        → CSS_SMOOTH_CARET
     08-to-bottom.scss           → CSS_TO_BOTTOM
     09-stack-cards.scss         → CSS_STACK_CARDS
+    10-stat-cards.scss          → CSS_STAT_CARDS
   parts/          one part each, built in filename order
-    00-dom-hub.ts … 09-stack-cards.ts
+    00-dom-hub.ts … 10-stat-cards.ts
 ```
 
 Each stylesheet is plain CSS that the shared build compiles with Sass (`style: 'expanded'`, `charset: false`) and

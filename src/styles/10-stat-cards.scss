@@ -1,0 +1,406 @@
+/* The two stat dialogs under the composer (会话统计, Token 用量), redrawn as compact cards by
+   parts/10-stat-cards.ts. The pills that open them are not touched. */
+/* dsh's own rows must never show first: until the card is drawn (the part marks the panel the moment it
+   appears, before paint) the panel is invisible rather than showing the plain list for a frame */
+[role=dialog]:has(> dl[data-session-stats-details]):not([data-dsc]),
+[role=dialog]:has(> dl[data-session-stats-usage]):not([data-dsc]) {
+  visibility: hidden !important;
+}
+
+[role=dialog][data-dsc] {
+  width: 296px !important;
+  box-sizing: border-box;
+  padding: 14px 16px !important;
+  /* background, blur, radius and shadow stay dsh's own */
+}
+
+[role=dialog][data-dsc] [class*=_title] {
+  align-items: center;
+}
+
+[role=dialog][data-dsc] [class*=_titleLabel] {
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+
+[role=dialog][data-dsc] [class*=_titleLabel] svg {
+  width: 14px;
+  height: 14px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+[role=dialog][data-dsc] [class*=_titleValue] {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* the usage total is the large number below, so it is not repeated up here */
+[role=dialog][data-dsc=usage] [class*=_titleValue] {
+  display: none;
+}
+
+[role=dialog][data-dsc] [class*=_titleRule],
+[role=dialog][data-dsc] > dl {
+  display: none !important;
+}
+
+$accent: var(--dsw-alias-state-business-primary, #4d6bfe);
+
+.dsc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dsc-rule {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--dsw-alias-border-l1);
+}
+
+.dsc-cap {
+  font-size: 11px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dsc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dsc-head-l {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsc-head-u {
+  align-items: center;
+}
+
+.dsc-bignum {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dsc-bignum small {
+  font-size: 11px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dsc-num {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* ---- the trend beside the latest speed ---- */
+.dsc-trend {
+  position: relative;
+  flex: none;
+  width: 112px;
+  height: 32px;
+}
+
+.dsc-trend-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dsc-g0 {
+  stop-color: $accent;
+  stop-opacity: 0.2;
+}
+
+.dsc-g1 {
+  stop-color: $accent;
+  stop-opacity: 0;
+}
+
+.dsc-trend-line {
+  fill: none;
+  stroke: $accent;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+.dsc-trend-avg {
+  stroke: var(--dsw-alias-label-tertiary);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.3;
+  vector-effect: non-scaling-stroke;
+}
+
+.dsc-trend-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  corner-shape: round;
+  transform: translate(-50%, -50%);
+  background: $accent;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #{$accent} 16%, transparent);
+}
+
+/* its place while the numbers are on the way: same box, a faint baseline, so nothing shifts */
+.dsc-trend-empty {
+  background: linear-gradient(var(--dsw-alias-border-l1), var(--dsw-alias-border-l1)) 0 100% / 100% 1px no-repeat;
+}
+
+/* ---- label-over-value grid ---- */
+.dsc-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--dsc-cols, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dsc-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dsc-cell-k {
+  overflow: hidden;
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dsc-cell-v {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.dsc-cell-v b {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dsc-cell-v small {
+  font-size: 10.5px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* the usage grid names the bar's parts, so each label carries its part's colour */
+.dsc-grid .dsc-cell[data-tone] .dsc-cell-k::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  vertical-align: 1px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsc-tone);
+}
+
+/* ---- Token 用量 ---- */
+[data-tone=read] { --dsc-tone: #{$accent}; }
+[data-tone=write] { --dsc-tone: color-mix(in srgb, #{$accent} 55%, var(--dsw-alias-bg-base, #fff)); }
+[data-tone=unc] { --dsc-tone: color-mix(in srgb, var(--dsw-alias-label-tertiary, #9aa0a6) 60%, var(--dsw-alias-bg-base, #fff)); }
+[data-tone=out] { --dsc-tone: var(--dsw-alias-label-secondary, #6b7280); }
+
+.dsc-hit {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsc-hit);
+  background: color-mix(in srgb, var(--dsc-hit) 10%, transparent);
+  --dsc-hit: var(--dsw-alias-state-success-primary, #2e9d6a);
+}
+
+.dsc-hit[data-level=mid] {
+  --dsc-hit: var(--dsw-alias-state-warn-primary, #d9822b);
+}
+
+.dsc-hit[data-level=low] {
+  --dsc-hit: var(--dsw-alias-state-error-primary, #cf222e);
+}
+
+.dsc-sbar,
+.dsc-duo-bar {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dsc-sbar i,
+.dsc-duo-bar i {
+  display: block;
+  flex-basis: 0;
+  min-width: 2px;
+}
+
+.dsc-sbar i {
+  background: var(--dsc-tone);
+  opacity: 0.8;
+}
+
+/* two shares of one whole: the darker side, then the lighter one */
+.dsc-duo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dsc-duo-bar i {
+  background: color-mix(in srgb, #{$accent} 70%, var(--dsw-alias-bg-base, #fff));
+}
+
+.dsc-duo-bar i.b {
+  background: color-mix(in srgb, #{$accent} 25%, var(--dsw-alias-bg-base, #fff));
+}
+
+.dsc-duo-leg,
+.dsc-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dsc-duo-leg b,
+.dsc-meta b {
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* today / this month, and the way to the profile page */
+.dsc-pfoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dsc-pcells {
+  display: flex;
+  gap: 20px;
+}
+
+.dsc-link {
+  padding: 0 0 1px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: $accent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dsc-link:hover {
+  text-decoration: underline;
+}
+
+/* ---- Token 用量: dsh's title line is redrawn by the card, the cache hit at its right end ---- */
+[role=dialog][data-dsc=usage] > [class*=_title] {
+  display: none !important;
+}
+
+[role=dialog][data-dsc=usage] .dsc-card {
+  margin-top: 0;
+}
+
+.dsc-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 20px;
+}
+
+.dsc-title-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dsc-title-l svg {
+  width: 14px;
+  height: 14px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dsc-title .dsc-hit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-weight: 400;
+}
+
+.dsc-title .dsc-hit b {
+  font-weight: 600;
+}
+
+.dsc-head-note {
+  padding-bottom: 2px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dsc-head-u {
+  align-items: baseline;
+}
+
+/* ---- the pills themselves: dsh's label swapped for the shortened text the part puts on the button ---- */
+[data-composer-stat] > button[data-dsc-short] > [class*=_label] {
+  display: none;
+}
+
+[data-composer-stat] > button[data-dsc-short]::after {
+  content: attr(data-dsc-short);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 查看详情: a quiet link that takes a soft pill on hover, like context-lens' "查看上下文透视" ---- */
+.dsc-link {
+  margin: 0 -6px -2px 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.dsc-link:hover {
+  text-decoration: none;
+  background: var(--dsw-alias-interactive-bg-hover);
+}
