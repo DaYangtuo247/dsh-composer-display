@@ -310,3 +310,83 @@
 [class*=_root]:has(> [data-composer-card]) .dmm-trigger {
   padding-right: 8px;
 }
+/* ---- set like the model menu: a quiet header, 13px names, 11.5px notes, 8px rows, 10px insets ---- */
+.dmm-mhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmm-mhead .key {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.dmm-pop .dmm-item {
+  grid-template-columns: 15px minmax(0, 1fr) 15px;
+  column-gap: 9px;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.dmm-pop .dmm-item.plan {
+  grid-template-columns: 15px minmax(0, 1fr) 26px;
+}
+
+.dmm-pop .dmm-item .dmm-glyph {
+  align-self: start;
+  margin-top: 1.5px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmm-pop .dmm-item.on .dmm-glyph {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dmm-pop .dmm-item .txt {
+  gap: 0;
+}
+
+.dmm-pop .dmm-item .lbl {
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dmm-pop .dmm-item.on .lbl {
+  font-weight: 500;
+}
+
+.dmm-pop .dmm-item .desc {
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmm-pop .dmm-div {
+  margin: 6px 4px;
+  border-top-color: var(--dsw-alias-border-l1);
+}
+
+.dmm-pop .dmm-badge {
+  font-size: 10.5px;
+  line-height: 15px;
+  font-weight: 500;
+}
+
+/* the icons' drawn edge (2.6 of 16 in from the box) on the header's left edge */
+.dmm-pop .dmm-item .dmm-glyph {
+  margin-left: -2.4px;
+}
+
+/* a switch in flight changes nothing but the check: rows keep their colour while they're briefly inert */
+.dmm-pop .dmm-item:disabled {
+  opacity: 1;
+}

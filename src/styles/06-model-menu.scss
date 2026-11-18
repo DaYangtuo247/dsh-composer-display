@@ -422,3 +422,583 @@
 [class*=_root]:has(> [data-composer-card]) .dmd-trigger {
   padding-right: 8px;
 }
+
+/* ---- root pane: header, top models, inline effort switch, more ---- */
+.dmd-mhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 6px;
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmd-mhead .grp {
+  overflow: hidden;
+  font-weight: 400;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dmd-mpop .dmd-mrow {
+  min-height: 30px;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.dmd-mpop .dmd-mrow.on {
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 7%, transparent);
+}
+
+.dmd-mpop .dmd-mrow.on .nm {
+  font-weight: 500;
+}
+
+.dmd-mpop .dmd-mrow.on:hover {
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 10%, transparent);
+}
+
+.dmd-mpop .dmd-div {
+  margin: 6px 4px;
+  border-top-color: var(--dsw-alias-border-l1);
+}
+
+/* the chosen model: a bar at its left on top of the faint tint */
+.dmd-mpop .dmd-mrow.card {
+  position: relative;
+  padding-left: 12px;
+}
+
+.dmd-mpop .dmd-mrow.card.on::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 4px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--dsw-alias-state-business-primary, #4d6bfe);
+}
+
+/* effort: a caption line, then one wide capsule track with a dot per level and a knob on the current one */
+.dmd-effort {
+  --dmd-knob: 16px;
+  --dmd-pad: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 8px 6px;
+}
+
+.dmd-effort .head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.dmd-effort .cap {
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+  cursor: default;
+}
+
+.dmd-effort .cur {
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmd-track {
+  position: relative;
+  height: calc(var(--dmd-knob) + var(--dmd-pad) * 2);
+  border-radius: 999px;
+  corner-shape: round;
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);
+}
+
+/* a stop's centre, and so the knob's: from the first knob position to the last across the track */
+.dmd-track .stop,
+.dmd-track .knob {
+  position: absolute;
+  top: 0;
+  left: calc(var(--dmd-pad) + var(--dmd-knob) / 2 + var(--dmd-p, 0) * (100% - var(--dmd-pad) * 2 - var(--dmd-knob)));
+  transform: translateX(-50%);
+}
+
+/* each stop is a hit area as wide as the gap between two stops, so the whole track is clickable */
+.dmd-track .stop {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(var(--dmd-knob), calc((100% - var(--dmd-pad) * 2 - var(--dmd-knob)) / max(1, var(--dmd-n, 2) - 1)));
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dmd-track .stop i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 28%, transparent);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.dmd-track .stop:hover:not(.on) i {
+  transform: scale(1.5);
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 45%, transparent);
+}
+
+.dmd-track .stop.on i {
+  opacity: 0;
+}
+
+/* the stretch up to the current level, filled in the accent, its dots shown light on it */
+.dmd-track .fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--dmd-pad) * 2 + var(--dmd-knob) + var(--dmd-at, 0) * (100% - var(--dmd-pad) * 2 - var(--dmd-knob)));
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--dsw-alias-state-business-primary, #4d6bfe);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: width 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dmd-track .stop.lit i {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.dmd-track .stop.lit:hover i {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.dmd-track .stop:disabled {
+  cursor: default;
+}
+
+.dmd-track .knob {
+  z-index: 2;
+  top: var(--dmd-pad);
+  width: var(--dmd-knob);
+  height: var(--dmd-knob);
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsw-alias-bg-base, #fff);
+  box-shadow: 0 0 0 0.5px var(--dsw-alias-border-l2), 0 1px 3px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  transition: left 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dmd-track .knob,
+  .dmd-track .fill {
+    transition: none;
+  }
+}
+
+.dmd-mrow.nav.more .lbl {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dmd-mrow.nav .val {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- more models: same rows, a quiet header with the count, a slimmer search ---- */
+.dmd-mpop .dmd-mback {
+  gap: 4px;
+  padding: 4px 8px 6px 4px;
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dmd-mpop .dmd-mback:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dmd-mback .cnt,
+.dmd-mgroup .cnt {
+  margin-left: auto;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmd-mpop .dmd-msearch {
+  height: 28px;
+  margin: 0 2px 4px;
+  padding-left: 28px;
+  border-radius: 7px;
+  background-position: 9px center;
+  background-size: 13px 13px;
+  font-size: 12.5px;
+}
+
+.dmd-mpop .dmd-mgroup {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 8px 3px;
+  font-size: 11px;
+}
+
+.dmd-mpop .dmd-mgroup .cnt {
+  font-size: 11px;
+}
+
+/* ---- alignment and selection, settled: every line starts 10px into its row; the chosen model is its check
+   and a heavier name, nothing more ---- */
+.dmd-mpop .dmd-mhead {
+  padding: 4px 10px 4px;
+}
+
+.dmd-mpop .dmd-mrow,
+.dmd-mpop .dmd-mrow.card,
+.dmd-mpop .dmd-mrow.nav {
+  padding: 5px 10px;
+}
+
+.dmd-mpop .dmd-mrow.on,
+.dmd-mpop .dmd-mrow.on:hover {
+  background: transparent;
+}
+
+.dmd-mpop .dmd-mrow.on:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dmd-mpop .dmd-mrow.card.on::before {
+  content: none;
+}
+
+.dmd-mpop .dmd-effort {
+  gap: 8px;
+  padding: 4px 10px 6px;
+}
+
+.dmd-mpop .dmd-effort .head {
+  padding: 0;
+}
+
+.dmd-mpop .dmd-mrow.nav.more .lbl {
+  color: var(--dsw-alias-label-primary);
+}
+
+/* the filled stretch in the accent's softer tint, the knob ringed so it reads on both halves */
+.dmd-track .fill {
+  opacity: 1;
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 80%, var(--dsw-alias-bg-base, #fff));
+}
+
+.dmd-track .knob {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 35%, transparent), 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+/* the knob is white in both themes, like a system switch */
+.dmd-track .knob {
+  background: #fff;
+}
+
+/* ---- effort back on one line: name, capsule, current level ---- */
+.dmd-mpop .dmd-effort {
+  --dmd-knob: 14px;
+  --dmd-pad: 2px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 3px 10px;
+}
+
+.dmd-mpop .dmd-effort .cap {
+  flex: none;
+}
+
+.dmd-mpop .dmd-effort .dmd-track {
+  flex: 1;
+  min-width: 72px;
+}
+
+.dmd-mpop .dmd-effort .cur {
+  flex: none;
+  min-width: 30px;
+  max-width: 64px;
+  overflow: hidden;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* a hit area is never narrower than the knob, and never wider than the gap to the next stop */
+.dmd-mpop .dmd-track .stop {
+  width: max(18px, calc((100% - var(--dmd-pad) * 2 - var(--dmd-knob)) / max(1, var(--dmd-n, 2) - 1)));
+}
+
+/* ---- footer line: effort capsule, then a short way to more models after a hairline ---- */
+.dmd-mfoot {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.dmd-mfoot .dmd-effort {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 8px 3px 10px;
+}
+
+.dmd-mmore {
+  flex: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  margin-left: 4px;
+  padding: 0 6px 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dmd-mmore::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  border-left: 1px solid var(--dsw-alias-border-l1);
+}
+
+.dmd-mmore:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dmd-mmore svg {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmd-mmore:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* ---- more models, kept tidy at any length: one top line (back + search), dense rows, sticky group labels,
+   a bounded list ---- */
+.dmd-mtop {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 4px;
+}
+
+.dmd-mpop .dmd-mtop .dmd-mback {
+  flex: none;
+  justify-content: center;
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+}
+
+.dmd-mpop .dmd-mtop .dmd-mback:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dmd-mpop .dmd-mtop .dmd-msearch {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.dmd-mpop .dmd-mscroll {
+  max-height: min(300px, 50vh);
+  margin: 0 -6px;
+  padding: 0 6px 8px;
+}
+
+.dmd-mpop .dmd-mscroll .dmd-mrow {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+.dmd-mpop .dmd-mscroll .dmd-mrow .lbl {
+  gap: 6px;
+}
+
+/* provider labels scroll with their models: a nested blur cannot work inside the blurred menu, so a sticky
+   label would show the rows through it */
+.dmd-mpop .dmd-mgroup {
+  position: static;
+  display: block;
+  padding: 8px 10px 2px;
+  font-size: 11px;
+  background: transparent;
+}
+
+.dmd-mpop .dmd-mgroup:first-child {
+  padding-top: 2px;
+}
+
+.dmd-mpop .dmd-mbadge {
+  font-size: 10.5px;
+  line-height: 15px;
+  padding: 0 5px;
+}
+
+/* ---- footer in the list's own type: 13px like the model names, so the menu doesn't thin out at the bottom ---- */
+.dmd-mpop .dmd-mfoot .dmd-effort {
+  --dmd-knob: 16px;
+  --dmd-pad: 2px;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-effort .cap,
+.dmd-mpop .dmd-mfoot .dmd-effort .cur,
+.dmd-mpop .dmd-mfoot .dmd-mmore {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-effort .cap {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dmd-mpop .dmd-mfoot .dmd-effort .cur,
+.dmd-mpop .dmd-mfoot .dmd-mmore {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dmd-mpop .dmd-mfoot .dmd-mmore:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+/* "推理" and "更多" set like the "模型" header line, so the footer reads as the same kind of label */
+.dmd-mpop .dmd-mfoot .dmd-effort .cap,
+.dmd-mpop .dmd-mfoot .dmd-mmore {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmd-mpop .dmd-mfoot .dmd-effort .cur {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dmd-mpop .dmd-mfoot .dmd-mmore:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+/* ---- header names the source, "更多" on its right switches to other sources; the level back at the line's end ---- */
+.dmd-mpop .dmd-mhead {
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 4px 2px 10px;
+}
+
+.dmd-mpop .dmd-mhead .src {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dmd-mpop .dmd-mhead .dmd-mmore {
+  height: 22px;
+  margin: 0;
+  padding: 0 2px 0 6px;
+  gap: 0;
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dmd-mpop .dmd-mhead .dmd-mmore::before {
+  content: none;
+}
+
+.dmd-mpop .dmd-mhead .dmd-mmore:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+/* a source with many models scrolls inside the menu rather than stretching it */
+.dmd-mpop .dmd-mlist {
+  display: flex;
+  flex-direction: column;
+  max-height: min(240px, 40vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-effort .cur {
+  display: inline-grid;
+  min-width: 0;
+  max-width: 72px;
+  text-align: right;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-effort .cur > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  visibility: hidden;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-effort .cur > span.on {
+  visibility: visible;
+}
+
+/* ---- a slimmer capsule; the dots never pop: the knob covers the current one, and a dot turns light as the
+   fill reaches it rather than ahead of it ---- */
+.dmd-mpop .dmd-mfoot .dmd-effort {
+  --dmd-knob: 12px;
+  --dmd-pad: 2px;
+  min-height: 28px;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-track .stop.on i {
+  opacity: 1;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-track .stop i {
+  width: 3px;
+  height: 3px;
+  transition: transform 0.12s ease, background-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dmd-mpop .dmd-mfoot .dmd-track .knob {
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 40%, transparent), 0 1px 2px rgba(0, 0, 0, 0.16);
+}

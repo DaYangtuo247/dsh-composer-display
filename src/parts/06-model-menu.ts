@@ -16,6 +16,8 @@ part({
     const zh: Record<string, string> = {
       'm.title': '模型',
       'm.effort': '推理等级',
+      'm.effortShort': '推理',
+      'm.moreShort': '更多',
       'm.more': '更多模型',
       'm.search': '搜索模型',
       'm.none': '没有匹配的模型',
@@ -30,6 +32,8 @@ part({
     const en: Record<string, string> = {
       'm.title': 'Model',
       'm.effort': 'Effort',
+      'm.effortShort': 'Effort',
+      'm.moreShort': 'More',
       'm.more': 'More models',
       'm.search': 'Search models',
       'm.none': 'No matching models',
@@ -48,7 +52,6 @@ part({
     // ------------------------------------------------------------------ styles
     const { ensure: ensureStyle, remove: removeStyle } = kit.sheet('model-menu', CSS_MODEL_MENU)
 
-    const TOP_N = 5
     const Check = () => h('svg', { viewBox: '0 0 16 16', width: 15, height: 15, 'aria-hidden': true }, h('path', { d: 'M3.5 8.4 6.6 11.4 12.5 4.8', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' }))
     const Chevron = ({ dir = 'right' }) => h('svg', { viewBox: '0 0 16 16', width: 13, height: 13, 'aria-hidden': true, className: `dmd-mchev ${dir}` }, h('path', { d: dir === 'left' ? 'M9.5 4 5.5 8l4 4' : 'M6.5 4l4 4-4 4', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }))
     const fuzzy = (name, q) => {
@@ -76,6 +79,11 @@ part({
       const [query, setQuery] = useState('')
       const [pos, setPos] = useState(null)
       const [err, setErr] = useState(null)
+      /** An effort change in flight: the knob moves to it at once, the menu stays open and nothing dims. */
+      const [optEffort, setOptEffort] = useState(null)
+      const [quiet, setQuiet] = useState(false)
+      /** A model picked and on its way: its row is checked at once, then the menu closes. */
+      const [optModel, setOptModel] = useState(null)
       const btnRef = useRef(null)
       const popRef = useRef(null)
       const searchRef = useRef(null)
@@ -93,7 +101,8 @@ part({
       const curGroup = cur ? groups.find((g) => g.id === cur.provider) : null
       const curModel = curGroup ? curGroup.models.find((m) => m.id === cur.model) : null
       const topGroup = curGroup || groups[0] || null
-      const top = topGroup ? topGroup.models.slice(0, TOP_N) : []
+      // the root lists every model of the current source; other sources are one step away
+      const top = topGroup ? topGroup.models : []
       if (curModel && !top.includes(curModel)) top[top.length - 1] = curModel
       const total = groups.reduce((n, g) => n + g.models.length, 0)
       const efforts = curModel?.reasoning?.efforts || []
@@ -102,25 +111,34 @@ part({
       const busy = st?.status === 'selecting'
       const badge = (m) => (m.badge ? h('span', { className: `dmd-mbadge ${m.badge.tone || 'neutral'}` }, (() => { try { return ctx.locale.resolveText(m.badge.text) } catch { return typeof m.badge.text === 'string' ? m.badge.text : '' } })()) : null)
 
-      const pick = async (sel) => {
+      const pick = async (sel, keepOpen = false) => {
         if (!dir || busy) return
         setErr(null)
+        // nothing dims, no busy line, no change in height while the switch is on its way
+        setQuiet(true)
         try {
           const r = await dir.select(sel)
           if (r && !r.ok) { setErr(r.error?.code === 'session/writer-held' ? t('m.inUse') : String(r.error?.message || r.error)); return }
+          if (keepOpen) return
           setOpen(false)
           btnRef.current?.focus()
-        } catch (e) { setErr(String(e?.message || e)) }
+        } catch (e) { setErr(String(e?.message || e)) } finally {
+          // by now the directory reports the new choice (or the old one after a failure), so nothing jumps back
+          setQuiet(false); setOptEffort(null); setOptModel(null)
+        }
       }
       const pickModel = (g, m) => {
         if (cur && g.id === cur.provider && m.id === cur.model) { setOpen(false); return }
         const effs = m.reasoning?.efforts || []
         const keep = curEffort && effs.some((e) => e.id === curEffort) ? curEffort : m.reasoning?.defaultEffort
+        if (busy) return
+        setOptModel(`${g.id}/${m.id}`)
         pick({ provider: g.id, model: m.id, ...(keep ? { reasoningEffort: keep } : {}) })
       }
       const pickEffort = (e) => {
-        if (!cur || e.id === curEffort) { setPane('root'); return }
-        pick({ provider: cur.provider, model: cur.model, reasoningEffort: e.id })
+        if (!cur || e.id === (optEffort ?? curEffort)) { setPane('root'); return }
+        setOptEffort(e.id)
+        pick({ provider: cur.provider, model: cur.model, reasoningEffort: e.id }, true)
       }
 
       const place = useCallback(() => {
@@ -128,7 +146,7 @@ part({
         const pop = popRef.current
         if (!el) return
         const r = el.getBoundingClientRect()
-        const width = Math.min(240, window.innerWidth - 24)
+        const width = Math.min(256, window.innerWidth - 24)
         const left = Math.max(12, Math.min(r.right - width + 4, window.innerWidth - width - 12))
         const bottom = Math.max(12, window.innerHeight - r.top + 6)
         const maxH = Math.max(160, r.top - 18)
@@ -166,7 +184,7 @@ part({
       const name = curModel ? curModel.name : (cur ? cur.model : t('m.pick'))
       const full = effortName && curModel ? `${name} · ${effortName}` : name
       const row = (key: string, { on, onClick, label, sub = null, right = null, num = 0, cls = '' }: ModelRowProps) => h('button', {
-        key, type: 'button', role: 'menuitemradio', 'aria-checked': !!on, disabled: busy,
+        key, type: 'button', role: 'menuitemradio', 'aria-checked': !!on, disabled: busy && !quiet,
         className: `dmd-mrow${on ? ' on' : ''} ${cls}`, onClick,
       },
         h('span', { className: 'lbl' }, label),
@@ -181,29 +199,60 @@ part({
           efforts.map((e, i) => row(e.id, { on: e.id === curEffort, onClick: () => pickEffort(e), label: e.name, sub: e.description, num: i + 1 })))
       } else if (pane === 'more') {
         body = h(React.Fragment, null,
-          h('button', { type: 'button', className: 'dmd-mback', onClick: () => setPane('root') }, h(Chevron, { dir: 'left' }), t('m.more')),
-          h('input', { ref: searchRef, className: 'dmd-msearch', placeholder: t('m.search'), value: query, onChange: (e) => setQuery(e.target.value), spellCheck: false, autoComplete: 'off' }),
+          h('div', { className: 'dmd-mtop' },
+            h('button', { type: 'button', className: 'dmd-mback', onClick: () => setPane('root'), 'aria-label': t('m.more'), title: t('m.more') }, h(Chevron, { dir: 'left' })),
+            h('input', { ref: searchRef, className: 'dmd-msearch', placeholder: `${t('m.search')} · ${total}`, value: query, onChange: (e) => setQuery(e.target.value), spellCheck: false, autoComplete: 'off' })),
           h('div', { className: 'dmd-mscroll' },
             moreGroups.length ? moreGroups.map((g) => h('div', { key: g.id, role: 'group', 'aria-label': g.label },
               h('div', { className: 'dmd-mgroup' }, g.label),
-              g.models.map((m) => row(`${g.id}/${m.id}`, { on: !!cur && cur.provider === g.id && cur.model === m.id, onClick: () => pickModel(g, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)) }))))
+              g.models.map((m) => row(`${g.id}/${m.id}`, { on: optModel ? optModel === `${g.id}/${m.id}` : !!cur && cur.provider === g.id && cur.model === m.id, onClick: () => pickModel(g, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)), cls: 'card' }))))
               : h('div', { className: 'dmd-note' }, total ? t('m.none') : (st?.status === 'loading' ? t('m.loading') : t('m.empty')))))
       } else {
+        // root: a quiet header, the provider's top models, then effort as an inline switch (no sub-page for a
+        // handful of levels) and the way to every other model
+        // every level is a stop on one wide capsule, so any number of levels fits on the row
+        const inlineEffort = efforts.length > 0
         body = h(React.Fragment, null,
-          top.length ? top.map((m, i) => row(m.id, { on: !!curModel && m === curModel, onClick: () => pickModel(topGroup, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)), num: i + 1 }))
+          h('div', { className: 'dmd-mhead' },
+            h('span', { className: 'src' }, topGroup ? topGroup.label : t('m.title')),
+            total > top.length ? h('button', { type: 'button', className: 'dmd-mmore', disabled: busy && !quiet, onClick: () => setPane('more'), title: t('m.more') },
+              h('span', null, t('m.moreShort')), h(Chevron)) : null),
+          top.length ? h('div', { className: 'dmd-mlist' }, top.map((m) => row(m.id, { on: optModel ? optModel === `${topGroup.id}/${m.id}` : !!curModel && m === curModel, onClick: () => pickModel(topGroup, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)), cls: 'card' })))
             : h('div', { className: 'dmd-note' }, st?.status === 'loading' || !st ? t('m.loading') : t('m.empty')),
-          efforts.length || total > top.length ? h('div', { className: 'dmd-div' }) : null,
-          efforts.length ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy, onClick: () => setPane('effort') },
+          efforts.length ? h('div', { className: 'dmd-div' }) : null,
+          inlineEffort ? h('div', { className: 'dmd-mfoot' },
+            inlineEffort ? (() => {
+              const shown = optEffort ?? curEffort
+              const at = Math.max(0, efforts.findIndex((e) => e.id === shown))
+              const n = efforts.length
+              const pos = (i) => String(n > 1 ? i / (n - 1) : 0)
+              return h('div', { className: 'dmd-effort' },
+                // the label and the current level read together, so the capsule gets the rest of the line;
+                // every level name sits in the same cell, so the capsule keeps its width when the level changes
+                h('span', { className: 'cap', title: t('m.effort') }, t('m.effortShort')),
+                // a capsule: a dot per level, the stretch up to the current one filled, a white knob on it
+                h('div', { className: 'dmd-track', role: 'radiogroup', 'aria-label': t('m.effort'), style: { '--dmd-n': String(n), '--dmd-at': pos(at) } },
+                  h('i', { className: 'fill', 'aria-hidden': true }),
+                  efforts.map((e, i) => h('button', {
+                    key: e.id, type: 'button', role: 'menuitemradio', 'aria-checked': i === at, 'aria-label': e.name, disabled: busy && !quiet,
+                    className: `stop${i === at ? ' on' : ''}${i < at ? ' lit' : ''}`, title: e.description ? `${e.name} — ${e.description}` : e.name,
+                    style: { '--dmd-p': pos(i) },
+                    onClick: () => pickEffort(e),
+                  }, h('i', { 'aria-hidden': true }))),
+                  h('i', { className: 'knob', 'aria-hidden': true, style: { '--dmd-p': pos(at) } })),
+                h('span', { className: 'cur', 'aria-live': 'polite' }, efforts.map((e, i) => h('span', { key: e.id, className: i === at ? 'on' : '', 'aria-hidden': i !== at }, e.name))))
+            })() : null) : null,
+          efforts.length && !inlineEffort ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy && !quiet, onClick: () => setPane('effort') },
             h('span', { className: 'lbl' }, t('m.effort')), h('span', { className: 'val' }, effortName), h(Chevron)) : null,
-          efforts.length && total > top.length ? h('div', { className: 'dmd-div' }) : null,
-          total > top.length ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy, onClick: () => setPane('more') },
-            h('span', { className: 'lbl' }, t('m.more')), h('span', { className: 'val' }, ''), h(Chevron)) : null)
+          null)
       }
 
       return h(React.Fragment, null,
         h('button', {
           ref: btnRef, type: 'button', className: 'dmd-trigger dmd-mtrigger', disabled: !!props.locked,
           'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-label': fmt(t('m.trigger'), { name: full }), title: full,
+          // the session's provider, for parts that decorate the trigger (peak-hours)
+          'data-provider': cur?.provider || undefined,
           onClick: () => setOpen((v) => !v),
         },
           h('span', { className: 'nm' }, name),
@@ -214,7 +263,7 @@ part({
           style: { left: pos.left, bottom: pos.bottom, width: pos.width, maxHeight: pos.maxH },
         },
           body,
-          busy ? h('div', { className: 'dmd-note' }, t('busy')) : null,
+          busy && !quiet ? h('div', { className: 'dmd-note' }, t('busy')) : null,
           err || st?.error ? h('div', { className: 'dmd-note err' }, fmt(t('m.failed'), { msg: err || st.error })) : null)) : null)
     }
 

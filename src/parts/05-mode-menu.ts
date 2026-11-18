@@ -24,6 +24,7 @@ part({
     const zh = {
       'title': '模式',
       'cycle': 'Shift+Tab 切换',
+      'cycleShort': '⇧Tab',
       'trigger': '模式：{name}（点击切换，Shift+Tab 循环）',
       'p.read-only': '仅可查看',
       'p.read-only.d': '只读取和分析，不修改任何文件',
@@ -50,6 +51,7 @@ part({
     const en = {
       'title': 'Mode',
       'cycle': 'Shift+Tab to cycle',
+      'cycleShort': '⇧Tab',
       'trigger': 'Mode: {name} (click to change, Shift+Tab to cycle)',
       'p.read-only': 'Read only',
       'p.read-only.d': 'Reads and analyses; never changes files',
@@ -82,7 +84,7 @@ part({
       'workspace-write': 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2zM5.6 8.1l1.7 1.7 3.1-3.3',
       'danger-full-access': 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2zM8 5.2v3.4M8 10.6v.01',
       'auto': 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2zM5.6 9.6 8 5.4l2.4 4.2z',
-      [PLAN]: 'M3.5 3.5h9v9h-9zM5.8 6.3h4.4M5.8 8.3h4.4M5.8 10.3h2.6',
+      [PLAN]: 'M2.6 3h10.8v10H2.6zM5.2 6h5.6M5.2 8h5.6M5.2 10h3.4',
       custom: 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2z',
     }
     function Glyph({ id, size = 15 }) {
@@ -139,12 +141,25 @@ part({
       const [busy, setBusy] = useState(false)
       const [error, setError] = useState(null)
       const [kbd, setKbd] = useState(-1)
+      /** A choice on its way: the check / switch moves at once and stays until the projection agrees. */
+      const [optPerm, setOptPerm] = useState(null)
+      const [optPlan, setOptPlan] = useState(null)
       const btnRef = useRef(null)
       const popRef = useRef(null)
       useLayoutEffect(ensureStyle, [])
 
       const planOn = !!plan && (plan.pending ? !plan.active : !!plan.active)
       const current = perm?.currentValue
+      useEffect(() => { if (optPerm !== null && current === optPerm) setOptPerm(null) }, [current, optPerm])
+      useEffect(() => { if (optPlan !== null && planOn === optPlan) setOptPlan(null) }, [planOn, optPlan])
+      // never left behind if the projection settles somewhere else
+      useEffect(() => {
+        if (optPerm === null && optPlan === null) return undefined
+        const id = setTimeout(() => { setOptPerm(null); setOptPlan(null) }, 3000)
+        return () => clearTimeout(id)
+      }, [optPerm, optPlan])
+      const shownPerm = optPerm ?? current
+      const shownPlan = optPlan ?? planOn
       const presets = (cat?.options?.length ? cat.options.map((o) => ({ id: o.value, name: o.name, hostDesc: o.description })) : FALLBACK.map((id) => ({ id })))
       const label = (p) => {
         const k = `p.${p.id}`
@@ -174,13 +189,15 @@ part({
       const choose = (item: ModeItem, confirmed = false) => {
         if (busy) return
         if (item.kind === 'plan') {
-          act(() => run(planOn ? '/plan off' : '/plan'))
+          setOptPlan(!planOn)
+          act(() => run(planOn ? '/plan off' : '/plan')).then((ok) => { if (!ok) setOptPlan(null) })
           return
         }
         if (item.id === current) { setOpen(false); return }
         if (RISKY.has(item.id) && !confirmed) { setConfirm(item); return }
         setConfirm(null)
-        act(() => run(`/permission ${item.id}`)).then((ok) => { if (ok) setOpen(false) })
+        setOptPerm(item.id)
+        act(() => run(`/permission ${item.id}`)).then((ok) => { if (ok) setOpen(false); else setOptPerm(null) })
       }
 
       // Shift+Tab in this composer cycles the everyday modes (never into a risky one):
@@ -207,9 +224,9 @@ part({
         const el = btnRef.current
         if (!el) return
         const r = el.getBoundingClientRect()
-        const width = Math.min(350, window.innerWidth - 24)
+        const width = Math.min(336, window.innerWidth - 24)
         const left = Math.max(12, Math.min(r.right - width + 4, window.innerWidth - width - 12))
-        const bottom = Math.max(12, window.innerHeight - r.top + 8)
+        const bottom = Math.max(12, window.innerHeight - r.top + 6)
         setPos((o) => (o && o.left === left && o.bottom === bottom && o.width === width ? o : { left, bottom, width }))
       }, [])
 
@@ -274,10 +291,11 @@ part({
           ref: popRef, className: 'dmm-pop notranslate', translate: 'no', role: 'menu',
           style: { left: pos.left, bottom: pos.bottom, width: pos.width },
         },
-          // no 「模式 · Shift+Tab 切换」 header: the shortcut lives in the trigger's tooltip
+          // a quiet header like the model menu's: what the list is, and the key that cycles it
+          h('div', { className: 'dmm-mhead' }, h('span', null, t('title')), h('span', { className: 'key', title: t('cycle') }, t('cycleShort'))),
           items.map((it, i) => {
             const isPlan = it.kind === 'plan'
-            const on = isPlan ? planOn : it.id === current
+            const on = isPlan ? shownPlan : it.id === shownPerm
             const row = h('button', {
               key: it.id, type: 'button', role: isPlan ? 'menuitemcheckbox' : 'menuitemradio', 'aria-checked': on,
               className: `dmm-item${isPlan ? ' plan' : ''}${on ? ' on' : ''}${kbd === i ? ' kbd' : ''}`,
@@ -298,7 +316,6 @@ part({
                   h('button', { type: 'button', className: 'dmm-btn', onClick: () => setConfirm(null) }, t('confirm.cancel')),
                   h('button', { type: 'button', className: 'dmm-btn warn', autoFocus: true, onClick: () => choose(it, true) }, t('confirm.ok')))) : null)
           }),
-          busy ? h('div', { className: 'dmm-note' }, t('busy')) : null,
           error ? h('div', { className: 'dmm-note err' }, fmt(t('failed'), { msg: error })) : null)) : null)
     }
 
