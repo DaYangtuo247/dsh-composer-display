@@ -54,6 +54,8 @@ interface Kit {
   sheet(name: string, css: string): Sheet
   settingsUI(): SettingsUI
   dom: DomHub
+  /** The Token 用量 details dialog, installed by the `usage-details` part (absent when it is not applied). */
+  usageDetails?: { open: (snapshot: any, openProfile?: () => void) => void; close: () => void }
 }
 
 /** Feature toggle metadata: one row in 设置 › 插件功能. */

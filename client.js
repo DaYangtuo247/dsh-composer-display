@@ -1,4 +1,4 @@
-/*! dsh-composer-display v1.0.0 — built by build.mjs from src/lib/dom.js, src/lib/markdown.js, src/lib/selectors.js, src/styles/01-composer-buttons.scss, src/styles/01-composer-markdown.scss, src/styles/02-composer-oneline.scss, src/styles/03-composer-hints.scss, src/styles/04-queue-tray.scss, src/styles/05-mode-menu.scss, src/styles/06-model-menu.scss, src/styles/07-smooth-caret.scss, src/styles/08-to-bottom.scss, src/styles/09-stack-cards.scss, src/parts/00-dom-hub.js, src/parts/01-composer-buttons.js, src/parts/02-composer-oneline.js, src/parts/03-composer-hints.js, src/parts/04-queue-tray.js, src/parts/05-mode-menu.js, src/parts/06-model-menu.js, src/parts/07-smooth-caret.js, src/parts/08-to-bottom.js, src/parts/09-stack-cards.js. Edit src/, not this file. */
+/*! dsh-composer-display v1.0.0 — built by build.mjs from src/lib/dom.js, src/lib/markdown.js, src/lib/selectors.js, src/styles/01-composer-buttons.scss, src/styles/01-composer-markdown.scss, src/styles/02-composer-oneline.scss, src/styles/03-composer-hints.scss, src/styles/04-queue-tray.scss, src/styles/05-mode-menu.scss, src/styles/06-model-menu.scss, src/styles/07-smooth-caret.scss, src/styles/08-to-bottom.scss, src/styles/09-stack-cards.scss, src/styles/10-stat-cards.scss, src/styles/11-peak-hours.scss, src/styles/12-usage-details.scss, src/parts/00-dom-hub.js, src/parts/01-composer-buttons.js, src/parts/02-composer-oneline.js, src/parts/03-composer-hints.js, src/parts/04-queue-tray.js, src/parts/05-mode-menu.js, src/parts/06-model-menu.js, src/parts/07-smooth-caret.js, src/parts/08-to-bottom.js, src/parts/09-stack-cards.js, src/parts/10-stat-cards.js, src/parts/11-peak-hours.js, src/parts/12-usage-details.js. Edit src/, not this file. */
 ;(() => {
 const BUNDLE = "dsh-composer-display"
 const parts = []
@@ -398,7 +398,7 @@ const CSS_COMPOSER_MARKDOWN = "[data-composer-input]::highlight(dcbmd-hide) {\n 
 
 // ===== src/styles/02-composer-oneline.scss
 /* compiled from src/styles/02-composer-oneline.scss by build.mjs — edit the .scss, not this file */
-const CSS_COMPOSER_ONELINE = "/* one-row composer (Claude style): [+] [input] [send] in the card, mode / model / stats on one line below */\n[class*=_root]:has(> [data-composer-card]) {\n  display: grid !important;\n  grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;\n  grid-template-rows: auto auto auto auto;\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  max-width: calc(var(--dsh-composer-card-max-width, 672px) + 32px);\n  margin-inline: auto;\n  box-sizing: border-box;\n  position: relative;\n  isolation: isolate;\n  --dsw-elevation-stroke-color:var(--dsw-alias-border-l2);\n}\n\n[class*=_root]:has(> [data-composer-card])::before {\n  content: \"\";\n  grid-row: 1/4;\n  grid-column: 1/-1;\n  align-self: stretch;\n  z-index: -1;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-specific-input-major);\n  box-shadow: var(--dsw-elevation-soft);\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card], [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row], [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools], [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] {\n  display: contents !important;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-composer-overlay] {\n  grid-row: 1;\n  grid-column: 1/-1;\n  position: relative;\n  align-self: start;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-slot=\"conversation.input.attachments\"] > * {\n  grid-row: 2;\n  grid-column: 1/-1;\n  padding: 8px 12px 0;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-input-scroll] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  margin: 0 !important;\n  padding: 0 50px 0 46px;\n  box-sizing: border-box;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] [data-composer-input] {\n  padding: 10px 0 !important;\n  min-height: 44px !important;\n  box-sizing: border-box;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] [data-composer-placeholder] {\n  top: 10px !important;\n  left: 0 !important;\n  right: 0;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [class*=_add] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  justify-self: start;\n  align-self: end;\n  margin: 0 0 8px 9px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_primary] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  justify-self: end;\n  align-self: end;\n  margin: 0 9px 8px 0;\n}\n\n/* While a reply runs the trailing primary key becomes the stop one (aria-label 停止): it keeps the\n   send key's slot, mirrored with + around the card's centre. Only if dsh renders both at once does\n   the stop step one button to the left, so it stays visible beside the send. */\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing]:has(> button[class*=_primary]:is([aria-label*=停止], [aria-label*=Stop i])):has(> button[class*=_primary]:not(:is([aria-label*=停止], [aria-label*=Stop i]))) > button[class*=_primary]:is([aria-label*=停止], [aria-label*=Stop i]) {\n  margin-right: 43px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_activity] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  justify-self: end;\n  align-self: end;\n  margin: 0 50px 12px 0;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [class*=_modes] {\n  grid-row: 4;\n  grid-column: 5;\n  justify-self: end;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [data-slot=\"conversation.input.left\"] > * {\n  grid-row: 4;\n  grid-column: 3;\n  justify-self: start;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_standardControls] {\n  grid-row: 4;\n  grid-column: 4;\n  justify-self: end;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] {\n  display: contents !important;\n}\n\n/* marker for other plugins (dsh-claude-theme): this root is laid out by us, its card is display:contents */\n[class*=_root]:has(> [data-composer-card]) {\n  --dco-on:1;\n}\n\n/* the input dock (queue tray, goal strip, notices) is a row in dsh: every entry sizes to its content and\n   they end up side by side, squeezed, each showing the page through its own fill. Stack them instead —\n   one full-width card per row, above the composer, like the tray was when it was the only entry. */\n[data-slot=\"conversation.input.dock\"] {\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: stretch !important;\n  gap: 6px !important;\n  width: 100% !important;\n  max-width: var(--dsh-composer-card-max-width, 672px) !important;\n  margin: 0 auto !important;\n}\n\n[data-slot=\"conversation.input.dock\"] > * {\n  width: 100% !important;\n  min-width: 0 !important;\n  flex: none !important;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] > [data-slot=\"conversation.composer.dock\"] > * {\n  grid-row: 4;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=activity] {\n  grid-column: 1;\n  justify-self: start;\n  margin-left: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=usage] {\n  grid-column: 2;\n  justify-self: start;\n}\n\n/* context usage ring at the right end of the meta line: dsh-claude-context's ring, or, when that plugin is off,\n   dsh's own meter (a direct child of the dock, not a slot entry; without a place it fell into the flexible column) */\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] .clx-dock-ring {\n  grid-column: 6;\n  justify-self: end;\n  margin-right: 4px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] > :not([data-slot]) {\n  grid-row: 4;\n  grid-column: 6;\n  justify-self: end;\n  align-self: center;\n  margin: 6px 4px 0 0;\n}\n\n/* its panel stays invisible until it has been lined up with the ring (no frame at dsh's own spot) */\nbody:has([data-composer-dock] > :not([data-slot]) button[aria-haspopup=dialog][aria-expanded=true]) [role=dialog][style*=\"--dsh-anchored-max-width\"]:not([data-dco-placed]) {\n  visibility: hidden !important;\n}\n\n/* …then opens like the mode and model menus beside it (dsh's panel has no animation of its own) */\n[role=dialog][data-dco-placed] {\n  animation: dco-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n  transform-origin: bottom right;\n}\n\n@keyframes dco-in {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(0.98);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  [role=dialog][data-dco-placed] {\n    animation: none;\n  }\n}\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat] {\n  opacity: 0.72;\n  transition: opacity 0.15s ease;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat]:hover, [class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat]:focus-within {\n  opacity: 1;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat] svg {\n  display: none;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row][data-model-compact] {\n  --dsh-composer-model-text-display:block;\n  --dsh-composer-model-icon-display:none;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row][data-model-compact] {\n  --dsh-composer-model-text-display:none;\n  --dsh-composer-model-icon-display:block;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat] {\n  grid-row: 5;\n  margin-top: 2px;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=activity] {\n  grid-column: 1/-1;\n  justify-self: start;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=usage] {\n  grid-column: 1/-1;\n  justify-self: end;\n  margin-right: 4px;\n}"
+const CSS_COMPOSER_ONELINE = "/* one-row composer (Claude style): [+] [input] [send] in the card, mode / model / stats on one line below */\n[class*=_root]:has(> [data-composer-card]) {\n  display: grid !important;\n  grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;\n  grid-template-rows: auto auto auto auto;\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  max-width: calc(var(--dsh-composer-card-max-width, 672px) + 32px);\n  margin-inline: auto;\n  box-sizing: border-box;\n  position: relative;\n  isolation: isolate;\n  --dsw-elevation-stroke-color:var(--dsw-alias-border-l2);\n}\n\n[class*=_root]:has(> [data-composer-card])::before {\n  content: \"\";\n  grid-row: 1/4;\n  grid-column: 1/-1;\n  align-self: stretch;\n  z-index: -1;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-specific-input-major);\n  box-shadow: var(--dsw-elevation-soft);\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card], [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row], [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools], [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] {\n  display: contents !important;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-composer-overlay] {\n  grid-row: 1;\n  grid-column: 1/-1;\n  position: relative;\n  align-self: start;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-slot=\"conversation.input.attachments\"] > * {\n  grid-row: 2;\n  grid-column: 1/-1;\n  padding: 8px 12px 0;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-input-scroll] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  margin: 0 !important;\n  padding: 0 50px 0 46px;\n  box-sizing: border-box;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] [data-composer-input] {\n  padding: 10px 0 !important;\n  min-height: 44px !important;\n  box-sizing: border-box;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] [data-composer-placeholder] {\n  top: 10px !important;\n  left: 0 !important;\n  right: 0;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [class*=_add] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  justify-self: start;\n  align-self: end;\n  margin: 0 0 8px 9px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_primary] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  justify-self: end;\n  align-self: end;\n  margin: 0 9px 8px 0;\n}\n\n/* While a reply runs the trailing primary key becomes the stop one (aria-label 停止): it keeps the\n   send key's slot, mirrored with + around the card's centre. Only if dsh renders both at once does\n   the stop step one button to the left, so it stays visible beside the send. */\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing]:has(> button[class*=_primary]:is([aria-label*=停止], [aria-label*=Stop i])):has(> button[class*=_primary]:not(:is([aria-label*=停止], [aria-label*=Stop i]))) > button[class*=_primary]:is([aria-label*=停止], [aria-label*=Stop i]) {\n  margin-right: 43px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_activity] {\n  grid-row: 3;\n  grid-column: 1/-1;\n  justify-self: end;\n  align-self: end;\n  margin: 0 50px 12px 0;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [class*=_modes] {\n  grid-row: 4;\n  grid-column: 5;\n  justify-self: end;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [data-slot=\"conversation.input.left\"] > * {\n  grid-row: 4;\n  grid-column: 3;\n  justify-self: start;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_standardControls] {\n  grid-row: 4;\n  grid-column: 4;\n  justify-self: end;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] {\n  display: contents !important;\n}\n\n/* marker for other plugins (dsh-claude-theme): this root is laid out by us, its card is display:contents */\n[class*=_root]:has(> [data-composer-card]) {\n  --dco-on:1;\n}\n\n/* the input dock (queue tray, goal strip, notices) is a row in dsh: every entry sizes to its content and\n   they end up side by side, squeezed, each showing the page through its own fill. Stack them instead —\n   one full-width card per row, above the composer, like the tray was when it was the only entry. */\n[data-slot=\"conversation.input.dock\"] {\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: stretch !important;\n  gap: 6px !important;\n  width: 100% !important;\n  max-width: var(--dsh-composer-card-max-width, 672px) !important;\n  margin: 0 auto !important;\n}\n\n[data-slot=\"conversation.input.dock\"] > * {\n  width: 100% !important;\n  min-width: 0 !important;\n  flex: none !important;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] > [data-slot=\"conversation.composer.dock\"] > * {\n  grid-row: 4;\n  margin-top: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=activity] {\n  grid-column: 1;\n  justify-self: start;\n  margin-left: 6px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=usage] {\n  grid-column: 2;\n  justify-self: start;\n}\n\n/* context usage ring at the right end of the meta line: dsh-claude-context's ring, or, when that plugin is off,\n   dsh's own meter (a direct child of the dock, not a slot entry; without a place it fell into the flexible column) */\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] .clx-dock-ring {\n  grid-column: 6;\n  justify-self: end;\n  margin-right: 4px;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] > :not([data-slot]) {\n  grid-row: 4;\n  grid-column: 6;\n  justify-self: end;\n  align-self: center;\n  margin: 6px 4px 0 0;\n}\n\n/* its panel stays invisible until it has been lined up with the ring (no frame at dsh's own spot) */\nbody:has([data-composer-dock] > :not([data-slot]) button[aria-haspopup=dialog][aria-expanded=true]) [role=dialog][style*=\"--dsh-anchored-max-width\"]:not([data-dco-placed]) {\n  visibility: hidden !important;\n}\n\n/* …then opens like the mode and model menus beside it (dsh's panel has no animation of its own) */\n[role=dialog][data-dco-placed] {\n  animation: dco-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n  transform-origin: bottom right;\n}\n\n@keyframes dco-in {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(0.98);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  [role=dialog][data-dco-placed] {\n    animation: none;\n  }\n}\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat] {\n  opacity: 0.72;\n  transition: opacity 0.15s ease;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat]:hover, [class*=_root]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat]:focus-within {\n  opacity: 1;\n}\n\n[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row][data-model-compact] {\n  --dsh-composer-model-text-display:block;\n  --dsh-composer-model-icon-display:none;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row][data-model-compact] {\n  --dsh-composer-model-text-display:none;\n  --dsh-composer-model-icon-display:block;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat] {\n  grid-row: 5;\n  margin-top: 2px;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=activity] {\n  grid-column: 1/-1;\n  justify-self: start;\n}\n\n[class*=_root][data-dco-narrow]:has(> [data-composer-card]) > [data-composer-dock] [data-composer-stat=usage] {\n  grid-column: 1/-1;\n  justify-self: end;\n  margin-right: 4px;\n}"
 
 // ===== src/styles/03-composer-hints.scss
 /* compiled from src/styles/03-composer-hints.scss by build.mjs — edit the .scss, not this file */
@@ -410,11 +410,11 @@ const CSS_QUEUE_TRAY = "[data-queue-dock] {\n  display: none !important;\n}\n\n.
 
 // ===== src/styles/05-mode-menu.scss
 /* compiled from src/styles/05-mode-menu.scss by build.mjs — edit the .scss, not this file */
-const CSS_MODE_MENU = ".dmm-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 28px;\n  padding: 0 8px 0 7px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.dmm-trigger:hover, .dmm-trigger[aria-expanded=true] {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmm-trigger:disabled {\n  opacity: 0.55;\n  cursor: default;\n}\n\n.dmm-trigger .sep {\n  opacity: 0.5;\n}\n\n.dmm-chev {\n  transition: transform 0.18s ease;\n  opacity: 0.7;\n}\n\n.dmm-trigger[aria-expanded=true] .dmm-chev {\n  transform: rotate(180deg);\n}\n\n.dmm-pop {\n  box-sizing: border-box;\n  position: fixed;\n  z-index: 1000;\n  min-width: 0;\n  max-width: calc(100vw - 24px);\n  padding: 6px;\n  border: 0;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2));\n  backdrop-filter: var(--dsw-menu-backdrop-filter);\n  -webkit-backdrop-filter: var(--dsw-menu-backdrop-filter);\n  --dsw-elevation-stroke-color:var(--dsw-alias-border-l1);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 28px rgba(0, 0, 0, 0.18));\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-secondary);\n  animation: dmm-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n  transform-origin: bottom right;\n}\n\n@keyframes dmm-in {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(0.98);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dmm-pop {\n    animation: none;\n  }\n  .dmm-chev {\n    transition: none;\n  }\n}\n.dmm-head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 4px 8px 8px;\n  margin-bottom: 6px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmm-head b {\n  font-weight: 500;\n  font-size: 12px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmm-head span {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-item {\n  display: grid;\n  grid-template-columns: 18px minmax(0, 1fr) 16px;\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  padding: 6px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.dmm-item:hover, .dmm-item.kbd {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmm-item.on {\n  background: transparent;\n}\n\n.dmm-item.on:hover, .dmm-item.on.kbd {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmm-item:disabled {\n  cursor: default;\n  opacity: 0.6;\n}\n\n.dmm-item .dmm-glyph {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmm-item.on .dmm-glyph {\n  color: var(--dsw-alias-state-business-primary);\n}\n\n.dmm-item .txt {\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n\n.dmm-item .lbl {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 13px;\n  line-height: 20px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmm-item .desc {\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-item .chk {\n  color: var(--dsw-alias-state-business-primary);\n  display: inline-flex;\n  justify-content: center;\n}\n\n.dmm-item .num {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\n\n.dmm-div {\n  height: 0;\n  margin: 6px 8px;\n  border-top: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmm-note {\n  padding: 6px 8px 4px;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-note.err {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n[data-slot=\"conversation.input.permission\"]:has(.dmm-trigger) > :not(.dmm-trigger):not(.dmm-pop):not(:has(.dmm-trigger)) {\n  display: none !important;\n}\n\n[data-slot=\"conversation.input.permission\"]:has(.dmm-trigger) ~ [data-slot=\"conversation.input.plan\"], [data-slot=\"conversation.input.plan\"]:has(~ [data-slot=\"conversation.input.permission\"] .dmm-trigger) {\n  display: none !important;\n}\n\n.dmm-trigger.plan {\n  color: var(--dsw-alias-state-business-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 10%, transparent);\n}\n\n.dmm-trigger.risky {\n  color: var(--dsw-alias-state-warning-primary, #C98A1E);\n}\n\n.dmm-badge {\n  font-size: 10px;\n  line-height: 15px;\n  padding: 0 5px;\n  border-radius: 999px;\n  corner-shape: round;\n  background: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #C98A1E) 16%, transparent);\n  color: var(--dsw-alias-state-warning-primary, #C98A1E);\n  font-weight: 600;\n}\n\n.dmm-sw {\n  position: relative;\n  width: 26px;\n  height: 15px;\n  border-radius: 999px;\n  corner-shape: round;\n  background: var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n  transition: background-color 0.15s ease;\n}\n\n.dmm-sw::after {\n  content: \"\";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 11px;\n  height: 11px;\n  border-radius: 50%;\n  corner-shape: round;\n  background: #fff;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);\n  transition: transform 0.15s ease;\n}\n\n.dmm-sw.on {\n  background: var(--dsw-alias-state-business-primary);\n}\n\n.dmm-sw.on::after {\n  transform: translateX(11px);\n}\n\n.dmm-item.plan {\n  grid-template-columns: 18px minmax(0, 1fr) 26px;\n}\n\n.dmm-confirm {\n  margin: 4px 4px 2px;\n  padding: 10px 12px;\n  border-radius: 10px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #C98A1E) 10%, transparent);\n}\n\n.dmm-confirm b {\n  display: block;\n  font-size: 13px;\n  font-weight: 600;\n  margin-bottom: 3px;\n}\n\n.dmm-confirm p {\n  margin: 0 0 9px;\n  font-size: 12px;\n  line-height: 1.45;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmm-confirm .row {\n  display: flex;\n  justify-content: flex-end;\n  gap: 6px;\n}\n\n.dmm-btn {\n  height: 26px;\n  padding: 0 12px;\n  border-radius: 7px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n\n.dmm-btn.warn {\n  border-color: transparent;\n  background: var(--dsw-alias-state-warning-primary, #C98A1E);\n  color: #fff;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger:not(.dmm-mtrigger):not(.plan):not(.risky) .dmm-glyph {\n  display: none;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger {\n  padding-left: 8px;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger .dmm-chev {\n  display: none;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger {\n  padding-right: 8px;\n}"
+const CSS_MODE_MENU = ".dmm-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 28px;\n  padding: 0 8px 0 7px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.dmm-trigger:hover, .dmm-trigger[aria-expanded=true] {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmm-trigger:disabled {\n  opacity: 0.55;\n  cursor: default;\n}\n\n.dmm-trigger .sep {\n  opacity: 0.5;\n}\n\n.dmm-chev {\n  transition: transform 0.18s ease;\n  opacity: 0.7;\n}\n\n.dmm-trigger[aria-expanded=true] .dmm-chev {\n  transform: rotate(180deg);\n}\n\n.dmm-pop {\n  box-sizing: border-box;\n  position: fixed;\n  z-index: 1000;\n  min-width: 0;\n  max-width: calc(100vw - 24px);\n  padding: 6px;\n  border: 0;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2));\n  backdrop-filter: var(--dsw-menu-backdrop-filter);\n  -webkit-backdrop-filter: var(--dsw-menu-backdrop-filter);\n  --dsw-elevation-stroke-color:var(--dsw-alias-border-l1);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 28px rgba(0, 0, 0, 0.18));\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-secondary);\n  animation: dmm-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n  transform-origin: bottom right;\n}\n\n@keyframes dmm-in {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(0.98);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dmm-pop {\n    animation: none;\n  }\n  .dmm-chev {\n    transition: none;\n  }\n}\n.dmm-head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 4px 8px 8px;\n  margin-bottom: 6px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmm-head b {\n  font-weight: 500;\n  font-size: 12px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmm-head span {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-item {\n  display: grid;\n  grid-template-columns: 18px minmax(0, 1fr) 16px;\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  padding: 6px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.dmm-item:hover, .dmm-item.kbd {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmm-item.on {\n  background: transparent;\n}\n\n.dmm-item.on:hover, .dmm-item.on.kbd {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmm-item:disabled {\n  cursor: default;\n  opacity: 0.6;\n}\n\n.dmm-item .dmm-glyph {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmm-item.on .dmm-glyph {\n  color: var(--dsw-alias-state-business-primary);\n}\n\n.dmm-item .txt {\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n\n.dmm-item .lbl {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 13px;\n  line-height: 20px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmm-item .desc {\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-item .chk {\n  color: var(--dsw-alias-state-business-primary);\n  display: inline-flex;\n  justify-content: center;\n}\n\n.dmm-item .num {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\n\n.dmm-div {\n  height: 0;\n  margin: 6px 8px;\n  border-top: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmm-note {\n  padding: 6px 8px 4px;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-note.err {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n[data-slot=\"conversation.input.permission\"]:has(.dmm-trigger) > :not(.dmm-trigger):not(.dmm-pop):not(:has(.dmm-trigger)) {\n  display: none !important;\n}\n\n[data-slot=\"conversation.input.permission\"]:has(.dmm-trigger) ~ [data-slot=\"conversation.input.plan\"], [data-slot=\"conversation.input.plan\"]:has(~ [data-slot=\"conversation.input.permission\"] .dmm-trigger) {\n  display: none !important;\n}\n\n.dmm-trigger.plan {\n  color: var(--dsw-alias-state-business-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 10%, transparent);\n}\n\n.dmm-trigger.risky {\n  color: var(--dsw-alias-state-warning-primary, #C98A1E);\n}\n\n.dmm-badge {\n  font-size: 10px;\n  line-height: 15px;\n  padding: 0 5px;\n  border-radius: 999px;\n  corner-shape: round;\n  background: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #C98A1E) 16%, transparent);\n  color: var(--dsw-alias-state-warning-primary, #C98A1E);\n  font-weight: 600;\n}\n\n.dmm-sw {\n  position: relative;\n  width: 26px;\n  height: 15px;\n  border-radius: 999px;\n  corner-shape: round;\n  background: var(--dsw-alias-border-l3, var(--dsw-alias-border-l2));\n  transition: background-color 0.15s ease;\n}\n\n.dmm-sw::after {\n  content: \"\";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 11px;\n  height: 11px;\n  border-radius: 50%;\n  corner-shape: round;\n  background: #fff;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);\n  transition: transform 0.15s ease;\n}\n\n.dmm-sw.on {\n  background: var(--dsw-alias-state-business-primary);\n}\n\n.dmm-sw.on::after {\n  transform: translateX(11px);\n}\n\n.dmm-item.plan {\n  grid-template-columns: 18px minmax(0, 1fr) 26px;\n}\n\n.dmm-confirm {\n  margin: 4px 4px 2px;\n  padding: 10px 12px;\n  border-radius: 10px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #C98A1E) 10%, transparent);\n}\n\n.dmm-confirm b {\n  display: block;\n  font-size: 13px;\n  font-weight: 600;\n  margin-bottom: 3px;\n}\n\n.dmm-confirm p {\n  margin: 0 0 9px;\n  font-size: 12px;\n  line-height: 1.45;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmm-confirm .row {\n  display: flex;\n  justify-content: flex-end;\n  gap: 6px;\n}\n\n.dmm-btn {\n  height: 26px;\n  padding: 0 12px;\n  border-radius: 7px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n\n.dmm-btn.warn {\n  border-color: transparent;\n  background: var(--dsw-alias-state-warning-primary, #C98A1E);\n  color: #fff;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger:not(.dmm-mtrigger):not(.plan):not(.risky) .dmm-glyph {\n  display: none;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger {\n  padding-left: 8px;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger .dmm-chev {\n  display: none;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmm-trigger {\n  padding-right: 8px;\n}\n\n/* ---- set like the model menu: a quiet header, 13px names, 11.5px notes, 8px rows, 10px insets ---- */\n.dmm-mhead {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 24px;\n  padding: 2px 10px;\n  font-size: 11.5px;\n  line-height: 16px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-mhead .key {\n  font-weight: 400;\n  font-variant-numeric: tabular-nums;\n}\n\n.dmm-pop .dmm-item {\n  grid-template-columns: 15px minmax(0, 1fr) 15px;\n  column-gap: 9px;\n  padding: 5px 10px;\n  border-radius: 8px;\n}\n\n.dmm-pop .dmm-item.plan {\n  grid-template-columns: 15px minmax(0, 1fr) 26px;\n}\n\n.dmm-pop .dmm-item .dmm-glyph {\n  align-self: start;\n  margin-top: 1.5px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-pop .dmm-item.on .dmm-glyph {\n  color: var(--dsw-alias-state-business-primary);\n}\n\n.dmm-pop .dmm-item .txt {\n  gap: 0;\n}\n\n.dmm-pop .dmm-item .lbl {\n  gap: 6px;\n  font-size: 13px;\n  line-height: 18px;\n}\n\n.dmm-pop .dmm-item.on .lbl {\n  font-weight: 500;\n}\n\n.dmm-pop .dmm-item .desc {\n  font-size: 11.5px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmm-pop .dmm-div {\n  margin: 6px 4px;\n  border-top-color: var(--dsw-alias-border-l1);\n}\n\n.dmm-pop .dmm-badge {\n  font-size: 10.5px;\n  line-height: 15px;\n  font-weight: 500;\n}\n\n/* the icons' drawn edge (2.6 of 16 in from the box) on the header's left edge */\n.dmm-pop .dmm-item .dmm-glyph {\n  margin-left: -2.4px;\n}\n\n/* a switch in flight changes nothing but the check: rows keep their colour while they're briefly inert */\n.dmm-pop .dmm-item:disabled {\n  opacity: 1;\n}"
 
 // ===== src/styles/06-model-menu.scss
 /* compiled from src/styles/06-model-menu.scss by build.mjs — edit the .scss, not this file */
-const CSS_MODEL_MENU = ".dmd-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 28px;\n  padding: 0 8px 0 7px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.dmd-trigger:hover, .dmd-trigger[aria-expanded=true] {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-trigger:disabled {\n  opacity: 0.55;\n  cursor: default;\n}\n\n.dmd-trigger .sep {\n  opacity: 0.5;\n}\n\n.dmd-chev {\n  transition: transform 0.18s ease;\n  opacity: 0.7;\n}\n\n.dmd-trigger[aria-expanded=true] .dmd-chev {\n  transform: rotate(180deg);\n}\n\n.dmd-pop {\n  box-sizing: border-box;\n  position: fixed;\n  z-index: 1000;\n  min-width: 0;\n  max-width: calc(100vw - 24px);\n  padding: 6px;\n  border: 0;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2));\n  backdrop-filter: var(--dsw-menu-backdrop-filter);\n  -webkit-backdrop-filter: var(--dsw-menu-backdrop-filter);\n  --dsw-elevation-stroke-color:var(--dsw-alias-border-l1);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 28px rgba(0, 0, 0, 0.18));\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-secondary);\n  animation: dmd-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n  transform-origin: bottom left;\n}\n\n@keyframes dmd-in {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(0.98);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dmd-pop {\n    animation: none;\n  }\n  .dmd-chev {\n    transition: none;\n  }\n}\n.dmd-head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 4px 8px 8px;\n  margin-bottom: 6px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmd-head b {\n  font-weight: 500;\n  font-size: 12px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-head span {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-item {\n  display: grid;\n  grid-template-columns: 18px minmax(0, 1fr) 16px 14px;\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  padding: 6px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.dmd-item:hover, .dmd-item.kbd {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmd-item.on {\n  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));\n}\n\n.dmd-item:disabled {\n  cursor: default;\n  opacity: 0.6;\n}\n\n.dmd-item .dmd-glyph {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmd-item.on .dmd-glyph {\n  color: var(--dsw-alias-state-business-primary);\n}\n\n.dmd-item .txt {\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n\n.dmd-item .lbl {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 13px;\n  line-height: 20px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-item .desc {\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-item .chk {\n  color: var(--dsw-alias-state-business-primary);\n  display: inline-flex;\n  justify-content: center;\n}\n\n.dmd-item .num {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\n\n.dmd-div {\n  height: 0;\n  margin: 6px 8px;\n  border-top: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmd-note {\n  padding: 6px 8px 4px;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-note.err {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.dmd-mtrigger .nm {\n  max-width: 220px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-mtrigger .eff {\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mpop {\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  transform-origin: bottom right;\n}\n\n.dmd-mrow {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto 16px;\n  grid-template-areas: \"l v c\" \"s s c\";\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  min-height: 32px;\n  padding: 6px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  text-align: left;\n  cursor: pointer;\n  flex: none;\n}\n\n.dmd-mrow:hover, .dmd-mrow:focus-visible {\n  background: var(--dsw-alias-interactive-bg-hover);\n  outline: none;\n}\n\n.dmd-mrow:disabled {\n  cursor: default;\n  opacity: 0.6;\n}\n\n.dmd-mrow .lbl {\n  grid-area: l;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.dmd-mrow .lbl .nm {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.dmd-mrow .sub {\n  grid-area: s;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mrow .chk {\n  grid-area: c;\n  color: var(--dsw-alias-state-business-primary);\n  display: inline-flex;\n  justify-content: center;\n}\n\n.dmd-mrow .num {\n  grid-area: n;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\n\n.dmd-mrow.nav {\n  grid-template-columns: minmax(0, 1fr) auto 14px;\n  grid-template-areas: \"l v x\";\n}\n\n.dmd-mrow .val {\n  grid-area: v;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  max-width: 100px;\n}\n\n.dmd-mrow.nav > svg {\n  grid-area: x;\n  color: var(--dsw-alias-menu-icon, var(--dsw-alias-label-tertiary));\n}\n\n.dmd-mback {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  padding: 4px 8px 6px;\n  margin: 0;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  font-weight: 500;\n  line-height: 20px;\n  cursor: pointer;\n  text-align: left;\n  flex: none;\n  border-radius: 8px;\n}\n\n.dmd-mback svg {\n  color: var(--dsw-alias-label-tertiary);\n  transition: transform 0.12s ease;\n}\n\n.dmd-mback:hover svg {\n  color: var(--dsw-alias-label-primary);\n  transform: translateX(-1px);\n}\n\n/* search: a soft filled field with a magnifier, no blue ring */\n.dmd-msearch {\n  flex: none;\n  box-sizing: border-box;\n  width: auto;\n  margin: 2px 4px 6px;\n  height: 32px;\n  padding: 0 10px 0 30px;\n  border: 0;\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent) url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%20stroke%3D'%23888'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%3E%3Ccircle%20cx%3D'7'%20cy%3D'7'%20r%3D'4.5'%2F%3E%3Cpath%20d%3D'm10.5%2010.5%203%203'%2F%3E%3C%2Fsvg%3E\") no-repeat 10px center/14px 14px;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  outline: none;\n  transition: background-color 0.12s ease, box-shadow 0.12s ease;\n}\n\n.dmd-msearch::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-msearch:hover {\n  background-color: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n}\n\n.dmd-msearch:focus {\n  background-color: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l2);\n}\n\n.dmd-mscroll {\n  min-height: 0;\n  overflow: auto;\n  max-height: 340px;\n  margin: 0 -2px;\n  padding: 0 2px;\n  scrollbar-width: thin;\n  scrollbar-color: transparent transparent;\n  -webkit-mask: linear-gradient(#000 calc(100% - 14px), transparent);\n  mask: linear-gradient(#000 calc(100% - 14px), transparent);\n  padding-bottom: 10px;\n}\n\n.dmd-mscroll:hover {\n  scrollbar-color: var(--dsw-alias-border-l2) transparent;\n}\n\n.dmd-mgroup {\n  position: static;\n  padding: 10px 8px 3px;\n  font-size: 11.5px;\n  line-height: 16px;\n  font-weight: 500;\n  letter-spacing: 0.01em;\n  color: var(--dsw-alias-label-tertiary);\n  background: transparent;\n}\n\n.dmd-mgroup:first-child {\n  padding-top: 4px;\n}\n\n.dmd-mscroll .dmd-mrow {\n  min-height: 30px;\n  padding: 5px 8px;\n}\n\n.dmd-mbadge {\n  flex: none;\n  font-size: 11px;\n  line-height: 17px;\n  padding: 0 7px;\n  border-radius: 999px;\n  corner-shape: round;\n  border: 1px solid var(--dsw-alias-border-l2);\n  color: var(--dsw-alias-label-secondary);\n  font-weight: 400;\n}\n\n.dmd-mbadge.info {\n  color: var(--dsw-alias-state-business-primary);\n  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 35%, transparent);\n}\n\n.dmd-mbadge.success {\n  color: var(--dsw-alias-state-success-primary, #2f9e5b);\n  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #2f9e5b) 35%, transparent);\n}\n\n.dmd-mbadge.warning {\n  color: var(--dsw-alias-state-warning-primary, #C98A1E);\n  border-color: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #C98A1E) 35%, transparent);\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmd-trigger {\n  padding-left: 8px;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmd-trigger .dmd-chev {\n  display: none;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmd-trigger {\n  padding-right: 8px;\n}"
+const CSS_MODEL_MENU = ".dmd-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 28px;\n  padding: 0 8px 0 7px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 13px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.dmd-trigger:hover, .dmd-trigger[aria-expanded=true] {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-trigger:disabled {\n  opacity: 0.55;\n  cursor: default;\n}\n\n.dmd-trigger .sep {\n  opacity: 0.5;\n}\n\n.dmd-chev {\n  transition: transform 0.18s ease;\n  opacity: 0.7;\n}\n\n.dmd-trigger[aria-expanded=true] .dmd-chev {\n  transform: rotate(180deg);\n}\n\n.dmd-pop {\n  box-sizing: border-box;\n  position: fixed;\n  z-index: 1000;\n  min-width: 0;\n  max-width: calc(100vw - 24px);\n  padding: 6px;\n  border: 0;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2));\n  backdrop-filter: var(--dsw-menu-backdrop-filter);\n  -webkit-backdrop-filter: var(--dsw-menu-backdrop-filter);\n  --dsw-elevation-stroke-color:var(--dsw-alias-border-l1);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 28px rgba(0, 0, 0, 0.18));\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-secondary);\n  animation: dmd-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n  transform-origin: bottom left;\n}\n\n@keyframes dmd-in {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(0.98);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dmd-pop {\n    animation: none;\n  }\n  .dmd-chev {\n    transition: none;\n  }\n}\n.dmd-head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 4px 8px 8px;\n  margin-bottom: 6px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmd-head b {\n  font-weight: 500;\n  font-size: 12px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-head span {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-item {\n  display: grid;\n  grid-template-columns: 18px minmax(0, 1fr) 16px 14px;\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  padding: 6px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.dmd-item:hover, .dmd-item.kbd {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmd-item.on {\n  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));\n}\n\n.dmd-item:disabled {\n  cursor: default;\n  opacity: 0.6;\n}\n\n.dmd-item .dmd-glyph {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmd-item.on .dmd-glyph {\n  color: var(--dsw-alias-state-business-primary);\n}\n\n.dmd-item .txt {\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n\n.dmd-item .lbl {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 13px;\n  line-height: 20px;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-item .desc {\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-item .chk {\n  color: var(--dsw-alias-state-business-primary);\n  display: inline-flex;\n  justify-content: center;\n}\n\n.dmd-item .num {\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\n\n.dmd-div {\n  height: 0;\n  margin: 6px 8px;\n  border-top: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dmd-note {\n  padding: 6px 8px 4px;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-note.err {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.dmd-mtrigger .nm {\n  max-width: 220px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-mtrigger .eff {\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mpop {\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  transform-origin: bottom right;\n}\n\n.dmd-mrow {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto 16px;\n  grid-template-areas: \"l v c\" \"s s c\";\n  align-items: center;\n  column-gap: 10px;\n  width: 100%;\n  min-height: 32px;\n  padding: 6px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  text-align: left;\n  cursor: pointer;\n  flex: none;\n}\n\n.dmd-mrow:hover, .dmd-mrow:focus-visible {\n  background: var(--dsw-alias-interactive-bg-hover);\n  outline: none;\n}\n\n.dmd-mrow:disabled {\n  cursor: default;\n  opacity: 0.6;\n}\n\n.dmd-mrow .lbl {\n  grid-area: l;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.dmd-mrow .lbl .nm {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.dmd-mrow .sub {\n  grid-area: s;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mrow .chk {\n  grid-area: c;\n  color: var(--dsw-alias-state-business-primary);\n  display: inline-flex;\n  justify-content: center;\n}\n\n.dmd-mrow .num {\n  grid-area: n;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\n\n.dmd-mrow.nav {\n  grid-template-columns: minmax(0, 1fr) auto 14px;\n  grid-template-areas: \"l v x\";\n}\n\n.dmd-mrow .val {\n  grid-area: v;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  max-width: 100px;\n}\n\n.dmd-mrow.nav > svg {\n  grid-area: x;\n  color: var(--dsw-alias-menu-icon, var(--dsw-alias-label-tertiary));\n}\n\n.dmd-mback {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  padding: 4px 8px 6px;\n  margin: 0;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  font-weight: 500;\n  line-height: 20px;\n  cursor: pointer;\n  text-align: left;\n  flex: none;\n  border-radius: 8px;\n}\n\n.dmd-mback svg {\n  color: var(--dsw-alias-label-tertiary);\n  transition: transform 0.12s ease;\n}\n\n.dmd-mback:hover svg {\n  color: var(--dsw-alias-label-primary);\n  transform: translateX(-1px);\n}\n\n/* search: a soft filled field with a magnifier, no blue ring */\n.dmd-msearch {\n  flex: none;\n  box-sizing: border-box;\n  width: auto;\n  margin: 2px 4px 6px;\n  height: 32px;\n  padding: 0 10px 0 30px;\n  border: 0;\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent) url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%20stroke%3D'%23888'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%3E%3Ccircle%20cx%3D'7'%20cy%3D'7'%20r%3D'4.5'%2F%3E%3Cpath%20d%3D'm10.5%2010.5%203%203'%2F%3E%3C%2Fsvg%3E\") no-repeat 10px center/14px 14px;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  outline: none;\n  transition: background-color 0.12s ease, box-shadow 0.12s ease;\n}\n\n.dmd-msearch::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-msearch:hover {\n  background-color: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n}\n\n.dmd-msearch:focus {\n  background-color: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l2);\n}\n\n.dmd-mscroll {\n  min-height: 0;\n  overflow: auto;\n  max-height: 340px;\n  margin: 0 -2px;\n  padding: 0 2px;\n  scrollbar-width: thin;\n  scrollbar-color: transparent transparent;\n  -webkit-mask: linear-gradient(#000 calc(100% - 14px), transparent);\n  mask: linear-gradient(#000 calc(100% - 14px), transparent);\n  padding-bottom: 10px;\n}\n\n.dmd-mscroll:hover {\n  scrollbar-color: var(--dsw-alias-border-l2) transparent;\n}\n\n.dmd-mgroup {\n  position: static;\n  padding: 10px 8px 3px;\n  font-size: 11.5px;\n  line-height: 16px;\n  font-weight: 500;\n  letter-spacing: 0.01em;\n  color: var(--dsw-alias-label-tertiary);\n  background: transparent;\n}\n\n.dmd-mgroup:first-child {\n  padding-top: 4px;\n}\n\n.dmd-mscroll .dmd-mrow {\n  min-height: 30px;\n  padding: 5px 8px;\n}\n\n.dmd-mbadge {\n  flex: none;\n  font-size: 11px;\n  line-height: 17px;\n  padding: 0 7px;\n  border-radius: 999px;\n  corner-shape: round;\n  border: 1px solid var(--dsw-alias-border-l2);\n  color: var(--dsw-alias-label-secondary);\n  font-weight: 400;\n}\n\n.dmd-mbadge.info {\n  color: var(--dsw-alias-state-business-primary);\n  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 35%, transparent);\n}\n\n.dmd-mbadge.success {\n  color: var(--dsw-alias-state-success-primary, #2f9e5b);\n  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #2f9e5b) 35%, transparent);\n}\n\n.dmd-mbadge.warning {\n  color: var(--dsw-alias-state-warning-primary, #C98A1E);\n  border-color: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #C98A1E) 35%, transparent);\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmd-trigger {\n  padding-left: 8px;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmd-trigger .dmd-chev {\n  display: none;\n}\n\n[class*=_root]:has(> [data-composer-card]) .dmd-trigger {\n  padding-right: 8px;\n}\n\n/* ---- root pane: header, top models, inline effort switch, more ---- */\n.dmd-mhead {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 4px 8px 6px;\n  font-size: 11.5px;\n  line-height: 16px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mhead .grp {\n  overflow: hidden;\n  font-weight: 400;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n\n.dmd-mpop .dmd-mrow {\n  min-height: 30px;\n  padding: 5px 8px;\n  border-radius: 8px;\n}\n\n.dmd-mpop .dmd-mrow.on {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 7%, transparent);\n}\n\n.dmd-mpop .dmd-mrow.on .nm {\n  font-weight: 500;\n}\n\n.dmd-mpop .dmd-mrow.on:hover {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 10%, transparent);\n}\n\n.dmd-mpop .dmd-div {\n  margin: 6px 4px;\n  border-top-color: var(--dsw-alias-border-l1);\n}\n\n/* the chosen model: a bar at its left on top of the faint tint */\n.dmd-mpop .dmd-mrow.card {\n  position: relative;\n  padding-left: 12px;\n}\n\n.dmd-mpop .dmd-mrow.card.on::before {\n  content: \"\";\n  position: absolute;\n  top: 8px;\n  bottom: 8px;\n  left: 4px;\n  width: 3px;\n  border-radius: 2px;\n  background: var(--dsw-alias-state-business-primary, #4d6bfe);\n}\n\n/* effort: a caption line, then one wide capsule track with a dot per level and a knob on the current one */\n.dmd-effort {\n  --dmd-knob: 16px;\n  --dmd-pad: 2px;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 8px 6px;\n}\n\n.dmd-effort .head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 0 4px;\n}\n\n.dmd-effort .cap {\n  font-size: 13px;\n  color: var(--dsw-alias-label-primary);\n  cursor: default;\n}\n\n.dmd-effort .cur {\n  overflow: hidden;\n  font-size: 12px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-track {\n  position: relative;\n  height: calc(var(--dmd-knob) + var(--dmd-pad) * 2);\n  border-radius: 999px;\n  corner-shape: round;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);\n}\n\n/* a stop's centre, and so the knob's: from the first knob position to the last across the track */\n.dmd-track .stop,\n.dmd-track .knob {\n  position: absolute;\n  top: 0;\n  left: calc(var(--dmd-pad) + var(--dmd-knob) / 2 + var(--dmd-p, 0) * (100% - var(--dmd-pad) * 2 - var(--dmd-knob)));\n  transform: translateX(-50%);\n}\n\n/* each stop is a hit area as wide as the gap between two stops, so the whole track is clickable */\n.dmd-track .stop {\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: max(var(--dmd-knob), (100% - var(--dmd-pad) * 2 - var(--dmd-knob)) / max(1, var(--dmd-n, 2) - 1));\n  height: 100%;\n  padding: 0;\n  border: 0;\n  background: none;\n  cursor: pointer;\n}\n\n.dmd-track .stop i {\n  display: block;\n  width: 4px;\n  height: 4px;\n  border-radius: 50%;\n  corner-shape: round;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 28%, transparent);\n  transition: transform 0.12s ease, background-color 0.12s ease;\n}\n\n.dmd-track .stop:hover:not(.on) i {\n  transform: scale(1.5);\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 45%, transparent);\n}\n\n.dmd-track .stop.on i {\n  opacity: 0;\n}\n\n/* the stretch up to the current level, filled in the accent, its dots shown light on it */\n.dmd-track .fill {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  width: calc(var(--dmd-pad) * 2 + var(--dmd-knob) + var(--dmd-at, 0) * (100% - var(--dmd-pad) * 2 - var(--dmd-knob)));\n  border-radius: 999px;\n  corner-shape: round;\n  background: var(--dsw-alias-state-business-primary, #4d6bfe);\n  opacity: 0.85;\n  pointer-events: none;\n  transition: width 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);\n}\n\n.dmd-track .stop.lit i {\n  background: rgba(255, 255, 255, 0.6);\n}\n\n.dmd-track .stop.lit:hover i {\n  background: rgba(255, 255, 255, 0.9);\n}\n\n.dmd-track .stop:disabled {\n  cursor: default;\n}\n\n.dmd-track .knob {\n  z-index: 2;\n  top: var(--dmd-pad);\n  width: var(--dmd-knob);\n  height: var(--dmd-knob);\n  border-radius: 50%;\n  corner-shape: round;\n  background: var(--dsw-alias-bg-base, #fff);\n  box-shadow: 0 0 0 0.5px var(--dsw-alias-border-l2), 0 1px 3px rgba(0, 0, 0, 0.14);\n  pointer-events: none;\n  transition: left 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .dmd-track .knob,\n  .dmd-track .fill {\n    transition: none;\n  }\n}\n.dmd-mrow.nav.more .lbl {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmd-mrow.nav .val {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- more models: same rows, a quiet header with the count, a slimmer search ---- */\n.dmd-mpop .dmd-mback {\n  gap: 4px;\n  padding: 4px 8px 6px 4px;\n  font-size: 11.5px;\n  line-height: 16px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmd-mpop .dmd-mback:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-mback .cnt,\n.dmd-mgroup .cnt {\n  margin-left: auto;\n  font-weight: 400;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mpop .dmd-msearch {\n  height: 28px;\n  margin: 0 2px 4px;\n  padding-left: 28px;\n  border-radius: 7px;\n  background-position: 9px center;\n  background-size: 13px 13px;\n  font-size: 12.5px;\n}\n\n.dmd-mpop .dmd-mgroup {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  padding: 10px 8px 3px;\n  font-size: 11px;\n}\n\n.dmd-mpop .dmd-mgroup .cnt {\n  font-size: 11px;\n}\n\n/* ---- alignment and selection, settled: every line starts 10px into its row; the chosen model is its check\n   and a heavier name, nothing more ---- */\n.dmd-mpop .dmd-mhead {\n  padding: 4px 10px 4px;\n}\n\n.dmd-mpop .dmd-mrow,\n.dmd-mpop .dmd-mrow.card,\n.dmd-mpop .dmd-mrow.nav {\n  padding: 5px 10px;\n}\n\n.dmd-mpop .dmd-mrow.on,\n.dmd-mpop .dmd-mrow.on:hover {\n  background: transparent;\n}\n\n.dmd-mpop .dmd-mrow.on:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmd-mpop .dmd-mrow.card.on::before {\n  content: none;\n}\n\n.dmd-mpop .dmd-effort {\n  gap: 8px;\n  padding: 4px 10px 6px;\n}\n\n.dmd-mpop .dmd-effort .head {\n  padding: 0;\n}\n\n.dmd-mpop .dmd-mrow.nav.more .lbl {\n  color: var(--dsw-alias-label-primary);\n}\n\n/* the filled stretch in the accent's softer tint, the knob ringed so it reads on both halves */\n.dmd-track .fill {\n  opacity: 1;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 80%, var(--dsw-alias-bg-base, #fff));\n}\n\n.dmd-track .knob {\n  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 35%, transparent), 0 1px 3px rgba(0, 0, 0, 0.16);\n}\n\n/* the knob is white in both themes, like a system switch */\n.dmd-track .knob {\n  background: #fff;\n}\n\n/* ---- effort back on one line: name, capsule, current level ---- */\n.dmd-mpop .dmd-effort {\n  --dmd-knob: 14px;\n  --dmd-pad: 2px;\n  flex-direction: row;\n  align-items: center;\n  gap: 10px;\n  min-height: 30px;\n  padding: 3px 10px;\n}\n\n.dmd-mpop .dmd-effort .cap {\n  flex: none;\n}\n\n.dmd-mpop .dmd-effort .dmd-track {\n  flex: 1;\n  min-width: 72px;\n}\n\n.dmd-mpop .dmd-effort .cur {\n  flex: none;\n  min-width: 30px;\n  max-width: 64px;\n  overflow: hidden;\n  font-size: 12px;\n  text-align: right;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n/* a hit area is never narrower than the knob, and never wider than the gap to the next stop */\n.dmd-mpop .dmd-track .stop {\n  width: max(18px, (100% - var(--dmd-pad) * 2 - var(--dmd-knob)) / max(1, var(--dmd-n, 2) - 1));\n}\n\n/* ---- footer line: effort capsule, then a short way to more models after a hairline ---- */\n.dmd-mfoot {\n  display: flex;\n  align-items: center;\n  min-height: 30px;\n}\n\n.dmd-mfoot .dmd-effort {\n  flex: 1;\n  min-width: 0;\n  padding: 3px 8px 3px 10px;\n}\n\n.dmd-mmore {\n  flex: none;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  height: 26px;\n  margin-left: 4px;\n  padding: 0 6px 0 11px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12.5px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.dmd-mmore::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 6px;\n  bottom: 6px;\n  border-left: 1px solid var(--dsw-alias-border-l1);\n}\n\n.dmd-mmore:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-mmore svg {\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mmore:disabled {\n  cursor: default;\n  opacity: 0.6;\n}\n\n/* ---- more models, kept tidy at any length: one top line (back + search), dense rows, sticky group labels,\n   a bounded list ---- */\n.dmd-mtop {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  margin: 0 0 4px;\n}\n\n.dmd-mpop .dmd-mtop .dmd-mback {\n  flex: none;\n  justify-content: center;\n  width: 26px;\n  height: 28px;\n  padding: 0;\n  border-radius: 7px;\n}\n\n.dmd-mpop .dmd-mtop .dmd-mback:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dmd-mpop .dmd-mtop .dmd-msearch {\n  flex: 1;\n  min-width: 0;\n  margin: 0;\n}\n\n.dmd-mpop .dmd-mscroll {\n  max-height: min(300px, 50vh);\n  margin: 0 -6px;\n  padding: 0 6px 8px;\n}\n\n.dmd-mpop .dmd-mscroll .dmd-mrow {\n  min-height: 28px;\n  padding: 4px 10px;\n  font-size: 12.5px;\n}\n\n.dmd-mpop .dmd-mscroll .dmd-mrow .lbl {\n  gap: 6px;\n}\n\n/* provider labels scroll with their models: a nested blur cannot work inside the blurred menu, so a sticky\n   label would show the rows through it */\n.dmd-mpop .dmd-mgroup {\n  position: static;\n  display: block;\n  padding: 8px 10px 2px;\n  font-size: 11px;\n  background: transparent;\n}\n\n.dmd-mpop .dmd-mgroup:first-child {\n  padding-top: 2px;\n}\n\n.dmd-mpop .dmd-mbadge {\n  font-size: 10.5px;\n  line-height: 15px;\n  padding: 0 5px;\n}\n\n/* ---- footer in the list's own type: 13px like the model names, so the menu doesn't thin out at the bottom ---- */\n.dmd-mpop .dmd-mfoot .dmd-effort {\n  --dmd-knob: 16px;\n  --dmd-pad: 2px;\n}\n\n.dmd-mpop .dmd-mfoot .dmd-effort .cap,\n.dmd-mpop .dmd-mfoot .dmd-effort .cur,\n.dmd-mpop .dmd-mfoot .dmd-mmore {\n  font-size: 13px;\n  line-height: 20px;\n}\n\n.dmd-mpop .dmd-mfoot .dmd-effort .cap {\n  color: var(--dsw-alias-label-primary);\n}\n\n.dmd-mpop .dmd-mfoot .dmd-effort .cur,\n.dmd-mpop .dmd-mfoot .dmd-mmore {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmd-mpop .dmd-mfoot .dmd-mmore:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n/* \"推理\" and \"更多\" set like the \"模型\" header line, so the footer reads as the same kind of label */\n.dmd-mpop .dmd-mfoot .dmd-effort .cap,\n.dmd-mpop .dmd-mfoot .dmd-mmore {\n  font-size: 11.5px;\n  line-height: 16px;\n  font-weight: 500;\n  letter-spacing: normal;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mpop .dmd-mfoot .dmd-effort .cur {\n  font-size: 12px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dmd-mpop .dmd-mfoot .dmd-mmore:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ---- header names the source, \"更多\" on its right switches to other sources; the level back at the line's end ---- */\n.dmd-mpop .dmd-mhead {\n  align-items: center;\n  min-height: 24px;\n  padding: 2px 4px 2px 10px;\n}\n\n.dmd-mpop .dmd-mhead .src {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n\n.dmd-mpop .dmd-mhead .dmd-mmore {\n  height: 22px;\n  margin: 0;\n  padding: 0 2px 0 6px;\n  gap: 0;\n  font-size: 11.5px;\n  line-height: 16px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dmd-mpop .dmd-mhead .dmd-mmore::before {\n  content: none;\n}\n\n.dmd-mpop .dmd-mhead .dmd-mmore:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n/* a source with many models scrolls inside the menu rather than stretching it */\n.dmd-mpop .dmd-mlist {\n  display: flex;\n  flex-direction: column;\n  max-height: min(240px, 40vh);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  scrollbar-width: thin;\n}\n\n.dmd-mpop .dmd-mfoot .dmd-effort .cur {\n  display: inline-grid;\n  min-width: 0;\n  max-width: 72px;\n  text-align: right;\n}\n\n.dmd-mpop .dmd-mfoot .dmd-effort .cur > span {\n  grid-area: 1/1;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  visibility: hidden;\n}\n\n.dmd-mpop .dmd-mfoot .dmd-effort .cur > span.on {\n  visibility: visible;\n}\n\n/* ---- a slimmer capsule; the dots never pop: the knob covers the current one, and a dot turns light as the\n   fill reaches it rather than ahead of it ---- */\n.dmd-mpop .dmd-mfoot .dmd-effort {\n  --dmd-knob: 12px;\n  --dmd-pad: 2px;\n  min-height: 28px;\n}\n\n.dmd-mpop .dmd-mfoot .dmd-track .stop.on i {\n  opacity: 1;\n}\n\n.dmd-mpop .dmd-mfoot .dmd-track .stop i {\n  width: 3px;\n  height: 3px;\n  transition: transform 0.12s ease, background-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);\n}\n\n.dmd-mpop .dmd-mfoot .dmd-track .knob {\n  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 40%, transparent), 0 1px 2px rgba(0, 0, 0, 0.16);\n}"
 
 // ===== src/styles/07-smooth-caret.scss
 /* compiled from src/styles/07-smooth-caret.scss by build.mjs — edit the .scss, not this file */
@@ -427,6 +427,18 @@ const CSS_TO_BOTTOM = "[class*=_toBottomSlot] {\n  position: fixed !important;\n
 // ===== src/styles/09-stack-cards.scss
 /* compiled from src/styles/09-stack-cards.scss by build.mjs — edit the .scss, not this file */
 const CSS_STACK_CARDS = "/* the strip itself: same box as the plan card under the newest reply */\n[data-goal-bar] [class*=_bar] {\n  border-radius: 12px !important;\n  box-shadow: none !important;\n  border: 1px solid var(--dsw-alias-border-l2) !important;\n  background: var(--dsw-specific-input-major, #fff) !important;\n  padding: 4px 6px 4px 12px !important;\n  max-width: var(--dsh-composer-card-max-width, 672px) !important;\n}\n\n/* dsh paints the menu surface (fill + backdrop blur) on a ::before layer; the bar carries the fill\n   itself instead, because the strip floats over the scrolling conversation and a see-through fill\n   lets replies show through the label. */\n[data-goal-bar] [class*=_bar]::before {\n  display: none !important;\n}\n\n/* phase label and objective, as in the plan card header */\n[data-goal-bar] [class*=_label] {\n  font-size: 13px;\n  line-height: 22px;\n  font-weight: 500;\n}\n\n[data-goal-bar] [class*=_objective] {\n  font-size: 13px;\n  line-height: 22px;\n  color: var(--dsw-alias-label-secondary);\n}\n\n[data-goal-bar] [class*=_error] {\n  font-size: 12px;\n  line-height: 22px;\n}\n\n[data-goal-bar] [class*=_goalGlyph] {\n  color: var(--dsw-alias-label-tertiary);\n}\n\n/* keys: the queue tray's 26px square wash, not dsh's 28px circle */\n[data-goal-bar] [class*=_iconBtn] {\n  width: 26px;\n  height: 26px;\n  border-radius: 8px;\n  corner-shape: round;\n  color: var(--dsw-alias-label-tertiary);\n  transition: background-color 0.12s ease, color 0.12s ease;\n}\n\n@media (hover: hover) {\n  [data-goal-bar] [class*=_iconBtn]:hover:not(:disabled) {\n    background: var(--dsw-alias-interactive-bg-hover);\n    color: var(--dsw-alias-label-primary);\n  }\n}\n[data-goal-bar] [class*=_iconBtn]:focus-visible {\n  outline: 2px solid var(--dsw-alias-border-l2);\n  outline-offset: 1px;\n}\n\n[data-goal-bar] [class*=_iconBtn]:disabled {\n  opacity: 0.4;\n}\n\n/* the inline edit strip keeps the same box, it just grows with the editor; its field wears the same\n   hairline frame as the queue tray's editor so the two editing surfaces read as one family */\n[data-goal-bar] [class*=_editBar] {\n  height: auto !important;\n  min-height: 36px;\n  gap: 2px;\n}\n\n[data-goal-bar] [class*=_editBar] input, [data-goal-bar] [class*=_editBar] textarea {\n  height: 30px !important;\n  padding: 0 8px !important;\n  border: 1px solid var(--dsw-alias-border-l2) !important;\n  border-radius: 8px !important;\n  background: transparent !important;\n  box-shadow: none !important;\n  outline: none !important;\n  font-family: inherit !important;\n  font-size: 13px !important;\n  line-height: 20px !important;\n  color: var(--dsw-alias-label-primary) !important;\n  transition: border-color 0.12s ease;\n}\n\n[data-goal-bar] [class*=_editBar] input:hover, [data-goal-bar] [class*=_editBar] textarea:hover {\n  border-color: var(--dsw-alias-border-l3) !important;\n}\n\n[data-goal-bar] [class*=_editBar] input:focus, [data-goal-bar] [class*=_editBar] textarea:focus,\n[data-goal-bar] [class*=_editBar] input:focus-visible, [data-goal-bar] [class*=_editBar] textarea:focus-visible {\n  border-color: var(--dsw-alias-border-l4) !important;\n  box-shadow: none !important;\n  outline: none !important;\n}\n\n[data-goal-bar] [class*=_editBar] button {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  width: 26px;\n  height: 26px;\n  padding: 0;\n  border: 0;\n  border-radius: 8px;\n  background: none;\n  cursor: pointer;\n  color: var(--dsw-alias-label-tertiary);\n  transition: background-color 0.12s ease, color 0.12s ease;\n}\n\n[data-goal-bar] [class*=_editBar] button:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n[data-goal-bar] [class*=_editBar] button svg {\n  width: 14px;\n  height: 14px;\n}"
+
+// ===== src/styles/10-stat-cards.scss
+/* compiled from src/styles/10-stat-cards.scss by build.mjs — edit the .scss, not this file */
+const CSS_STAT_CARDS = "/* The two stat dialogs under the composer (会话统计, Token 用量), redrawn as compact cards by\n   parts/10-stat-cards.ts. The pills that open them are not touched. */\n/* dsh's own rows must never show first: until the card is drawn (the part marks the panel the moment it\n   appears, before paint) the panel is invisible rather than showing the plain list for a frame */\n[role=dialog]:has(> dl[data-session-stats-details]):not([data-dsc]),\n[role=dialog]:has(> dl[data-session-stats-usage]):not([data-dsc]) {\n  visibility: hidden !important;\n}\n\n[role=dialog][data-dsc] {\n  width: 296px !important;\n  box-sizing: border-box;\n  padding: 14px 16px !important;\n  /* background, blur, radius and shadow stay dsh's own */\n}\n\n[role=dialog][data-dsc] [class*=_title] {\n  align-items: center;\n}\n\n[role=dialog][data-dsc] [class*=_titleLabel] {\n  gap: 6px;\n  font-size: 12.5px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-secondary);\n}\n\n[role=dialog][data-dsc] [class*=_titleLabel] svg {\n  width: 14px;\n  height: 14px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n[role=dialog][data-dsc] [class*=_titleValue] {\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n/* the usage total is the large number below, so it is not repeated up here */\n[role=dialog][data-dsc=usage] [class*=_titleValue] {\n  display: none;\n}\n\n[role=dialog][data-dsc] [class*=_titleRule],\n[role=dialog][data-dsc] > dl {\n  display: none !important;\n}\n\n.dsc-card {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  margin-top: 10px;\n}\n\n.dsc-rule {\n  margin: 0;\n  border: 0;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n}\n\n.dsc-cap {\n  font-size: 11px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dsc-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 16px;\n}\n\n.dsc-head-l {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.dsc-head-u {\n  align-items: center;\n}\n\n.dsc-bignum {\n  display: flex;\n  align-items: baseline;\n  gap: 5px;\n  min-width: 0;\n}\n\n.dsc-bignum small {\n  font-size: 11px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dsc-num {\n  font-size: 20px;\n  line-height: 1;\n  font-weight: 500;\n  letter-spacing: -0.025em;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ---- the trend beside the latest speed ---- */\n.dsc-trend {\n  position: relative;\n  flex: none;\n  width: 112px;\n  height: 32px;\n}\n\n.dsc-trend-svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n\n.dsc-g0 {\n  stop-color: var(--dsw-alias-state-business-primary, #4d6bfe);\n  stop-opacity: 0.2;\n}\n\n.dsc-g1 {\n  stop-color: var(--dsw-alias-state-business-primary, #4d6bfe);\n  stop-opacity: 0;\n}\n\n.dsc-trend-line {\n  fill: none;\n  stroke: var(--dsw-alias-state-business-primary, #4d6bfe);\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  opacity: 0.8;\n}\n\n.dsc-trend-avg {\n  stroke: var(--dsw-alias-label-tertiary);\n  stroke-width: 1;\n  stroke-dasharray: 2 3;\n  opacity: 0.3;\n  vector-effect: non-scaling-stroke;\n}\n\n.dsc-trend-dot {\n  position: absolute;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  corner-shape: round;\n  transform: translate(-50%, -50%);\n  background: var(--dsw-alias-state-business-primary, #4d6bfe);\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 16%, transparent);\n}\n\n/* its place while the numbers are on the way: same box, a faint baseline, so nothing shifts */\n.dsc-trend-empty {\n  background: linear-gradient(var(--dsw-alias-border-l1), var(--dsw-alias-border-l1)) 0 100%/100% 1px no-repeat;\n}\n\n/* ---- label-over-value grid ---- */\n.dsc-grid {\n  display: grid;\n  grid-template-columns: repeat(var(--dsc-cols, 3), minmax(0, 1fr));\n  gap: 12px;\n}\n\n.dsc-cell {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.dsc-cell-k {\n  overflow: hidden;\n  font-size: 11px;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dsc-cell-v {\n  display: flex;\n  align-items: baseline;\n  gap: 3px;\n  white-space: nowrap;\n}\n\n.dsc-cell-v b {\n  font-size: 12.5px;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dsc-cell-v small {\n  font-size: 10.5px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n/* the usage grid names the bar's parts, so each label carries its part's colour */\n.dsc-grid .dsc-cell[data-tone] .dsc-cell-k::before {\n  content: \"\";\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  margin-right: 5px;\n  vertical-align: 1px;\n  border-radius: 50%;\n  corner-shape: round;\n  background: var(--dsc-tone);\n}\n\n/* ---- Token 用量 ---- */\n[data-tone=read] {\n  --dsc-tone: var(--dsw-alias-state-business-primary, #4d6bfe);\n}\n\n[data-tone=write] {\n  --dsc-tone: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 55%, var(--dsw-alias-bg-base, #fff));\n}\n\n[data-tone=unc] {\n  --dsc-tone: color-mix(in srgb, var(--dsw-alias-label-tertiary, #9aa0a6) 60%, var(--dsw-alias-bg-base, #fff));\n}\n\n[data-tone=out] {\n  --dsc-tone: var(--dsw-alias-label-secondary, #6b7280);\n}\n\n.dsc-hit {\n  flex: none;\n  padding: 2px 7px;\n  border-radius: 7px;\n  font-size: 11px;\n  font-weight: 500;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsc-hit);\n  background: color-mix(in srgb, var(--dsc-hit) 10%, transparent);\n  --dsc-hit: var(--dsw-alias-state-success-primary, #2e9d6a);\n}\n\n.dsc-hit[data-level=mid] {\n  --dsc-hit: var(--dsw-alias-state-warn-primary, #d9822b);\n}\n\n.dsc-hit[data-level=low] {\n  --dsc-hit: var(--dsw-alias-state-error-primary, #cf222e);\n}\n\n.dsc-sbar,\n.dsc-duo-bar {\n  display: flex;\n  gap: 2px;\n  height: 4px;\n  border-radius: 2px;\n  overflow: hidden;\n}\n\n.dsc-sbar i,\n.dsc-duo-bar i {\n  display: block;\n  flex-basis: 0;\n  min-width: 2px;\n}\n\n.dsc-sbar i {\n  background: var(--dsc-tone);\n  opacity: 0.8;\n}\n\n/* two shares of one whole: the darker side, then the lighter one */\n.dsc-duo {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n}\n\n.dsc-duo-bar i {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 70%, var(--dsw-alias-bg-base, #fff));\n}\n\n.dsc-duo-bar i.b {\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 25%, var(--dsw-alias-bg-base, #fff));\n}\n\n.dsc-duo-leg,\n.dsc-meta {\n  display: flex;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 11px;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dsc-duo-leg b,\n.dsc-meta b {\n  font-weight: 500;\n  color: var(--dsw-alias-label-primary);\n}\n\n/* today / this month, and the way to the profile page */\n.dsc-pfoot {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.dsc-pcells {\n  display: flex;\n  gap: 20px;\n}\n\n.dsc-link {\n  padding: 0 0 1px;\n  border: 0;\n  background: none;\n  font: inherit;\n  font-size: 11.5px;\n  font-weight: 400;\n  color: var(--dsw-alias-state-business-primary, #4d6bfe);\n  cursor: pointer;\n  white-space: nowrap;\n}\n\n.dsc-link:hover {\n  text-decoration: underline;\n}\n\n/* ---- Token 用量: dsh's title line is redrawn by the card, the cache hit at its right end ---- */\n[role=dialog][data-dsc=usage] > [class*=_title] {\n  display: none !important;\n}\n\n[role=dialog][data-dsc=usage] .dsc-card {\n  margin-top: 0;\n}\n\n.dsc-title {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  min-height: 20px;\n}\n\n.dsc-title-l {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12.5px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dsc-title-l svg {\n  width: 14px;\n  height: 14px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dsc-title .dsc-hit {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 4px;\n  font-weight: 400;\n}\n\n.dsc-title .dsc-hit b {\n  font-weight: 600;\n}\n\n.dsc-head-note {\n  padding-bottom: 2px;\n  font-size: 11px;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dsc-head-u {\n  align-items: baseline;\n}\n\n/* ---- the pills themselves: dsh's label swapped for the shortened text the part puts on the button ---- */\n[data-composer-stat] > button[data-dsc-short] > [class*=_label] {\n  display: none;\n}\n\n[data-composer-stat] > button[data-dsc-short]::after {\n  content: attr(data-dsc-short);\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- 查看详情: a quiet link that takes a soft pill on hover, like context-lens' \"查看上下文透视\" ---- */\n.dsc-link {\n  margin: 0 -6px -2px 0;\n  padding: 2px 6px;\n  border-radius: 6px;\n  transition: background-color 0.15s ease;\n}\n\n.dsc-link:hover {\n  text-decoration: none;\n  background: var(--dsw-alias-interactive-bg-hover);\n}"
+
+// ===== src/styles/11-peak-hours.scss
+/* compiled from src/styles/11-peak-hours.scss by build.mjs — edit the .scss, not this file */
+const CSS_PEAK_HOURS = "/* peak / off-peak before the model name: a soft tinted capsule, red for peak and green for off-peak */\n.dmd-mtrigger[data-dpk]::before {\n  content: attr(data-dpk-text);\n  order: -1;\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  height: 18px;\n  margin-right: 2px;\n  padding: 0 6px;\n  border-radius: 5px;\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0.01em;\n  white-space: nowrap;\n}\n\n.dmd-mtrigger[data-dpk=peak]::before {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 10%, transparent);\n  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 80%, var(--dsw-alias-label-secondary));\n}\n\n.dmd-mtrigger[data-dpk=off]::before {\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 11%, transparent);\n  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 82%, var(--dsw-alias-label-secondary));\n}"
+
+// ===== src/styles/12-usage-details.scss
+/* compiled from src/styles/12-usage-details.scss by build.mjs — edit the .scss, not this file */
+const CSS_USAGE_DETAILS = ".dud-layer {\n  position: fixed;\n  inset: 0;\n  z-index: 1200;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: rgba(0, 0, 0, 0.28);\n  animation: dud-fade 0.16s ease both;\n}\n\n.dud-dialog {\n  box-sizing: border-box;\n  width: min(560px, 100%);\n  max-height: calc(100vh - 48px);\n  overflow-y: auto;\n  padding: 16px 20px 14px;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-alias-bg-base, #fff);\n  box-shadow: var(--dsw-elevation-prominent, 0 12px 40px rgba(0, 0, 0, 0.2));\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 18px;\n  animation: dud-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n}\n\n@keyframes dud-fade {\n  from {\n    opacity: 0;\n  }\n}\n@keyframes dud-in {\n  from {\n    opacity: 0;\n    transform: translateY(6px) scale(0.985);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dud-layer, .dud-dialog {\n    animation: none;\n  }\n}\n.dud-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 14px;\n}\n\n.dud-title {\n  font-size: 14px;\n  line-height: 20px;\n  font-weight: 600;\n}\n\n.dud-x {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 26px;\n  height: 26px;\n  margin-right: -6px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-tertiary);\n  cursor: pointer;\n}\n\n.dud-x:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ---- four totals ---- */\n.dud-stats {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 12px;\n  padding-bottom: 14px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dud-stat {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.dud-stat .k,\n.dud-chart-head .k,\n.dud-sec-head {\n  font-size: 11.5px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dud-stat .v {\n  font-size: 18px;\n  line-height: 24px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.dud-stat .v i {\n  margin-left: 3px;\n  font-style: normal;\n  font-size: 11px;\n  font-weight: 400;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n/* ---- the last 30 days ---- */\n.dud-chart {\n  padding: 14px 0;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l2);\n}\n\n.dud-chart-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  margin-bottom: 8px;\n}\n\n.dud-chart-head .v {\n  font-size: 11.5px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.dud-bars {\n  display: block;\n  width: 100%;\n  height: 96px;\n}\n\n.dud-bars .hit {\n  fill: transparent;\n}\n\n.dud-bars .bar {\n  fill: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 42%, var(--dsw-alias-bg-base, #fff));\n  transition: fill 0.12s ease;\n}\n\n.dud-bars .bar.none {\n  fill: var(--dsw-alias-border-l2);\n}\n\n.dud-bars .bar.today,\n.dud-bars g.on .bar {\n  fill: var(--dsw-alias-state-business-primary, #4d6bfe);\n}\n\n.dud-axis {\n  display: flex;\n  justify-content: space-between;\n  margin-top: 4px;\n  font-size: 11px;\n  line-height: 14px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n/* ---- this month: mix and models side by side ---- */\n.dud-cols {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  padding-top: 14px;\n}\n\n.dud-sec-head {\n  margin-bottom: 8px;\n}\n\n.dud-mixbar {\n  display: flex;\n  gap: 2px;\n  height: 6px;\n  margin-bottom: 8px;\n  border-radius: 999px;\n  corner-shape: round;\n  overflow: hidden;\n}\n\n.dud-mixbar i {\n  flex-basis: 0;\n  min-width: 2px;\n  background: var(--dsc-tone);\n}\n\n.dud-lg {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto 34px;\n  align-items: center;\n  gap: 8px;\n  height: 22px;\n}\n\n.dud-lg .k {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dud-lg .k::before {\n  content: \"\";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  corner-shape: round;\n  background: var(--dsc-tone);\n}\n\n.dud-lg .v,\n.dud-model .v {\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-primary);\n}\n\n.dud-lg .pct {\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dud-model {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 56px auto;\n  align-items: center;\n  gap: 8px;\n  height: 22px;\n}\n\n.dud-model .nm {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dud-model .track {\n  height: 4px;\n  border-radius: 999px;\n  corner-shape: round;\n  background: var(--dsw-alias-border-l2);\n  overflow: hidden;\n}\n\n.dud-model .track i {\n  display: block;\n  height: 100%;\n  border-radius: 999px;\n  corner-shape: round;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 70%, var(--dsw-alias-bg-base, #fff));\n}\n\n.dud-empty {\n  padding: 28px 0;\n  text-align: center;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dud-foot {\n  display: flex;\n  justify-content: flex-end;\n  margin-top: 12px;\n}\n\n.dud-link {\n  margin-right: -6px;\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 6px;\n  background: none;\n  font: inherit;\n  font-size: 12px;\n  color: var(--dsw-alias-state-business-primary, #4d6bfe);\n  cursor: pointer;\n  transition: background-color 0.15s ease;\n}\n\n.dud-link:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n/* the same tones as the Token 用量 card, defined here too so the dialog stands on its own */\n.dud-dialog [data-tone=read] {\n  --dsc-tone: var(--dsw-alias-state-business-primary, #4d6bfe);\n}\n\n.dud-dialog [data-tone=write] {\n  --dsc-tone: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 55%, var(--dsw-alias-bg-base, #fff));\n}\n\n.dud-dialog [data-tone=unc] {\n  --dsc-tone: color-mix(in srgb, var(--dsw-alias-label-tertiary, #9aa0a6) 60%, var(--dsw-alias-bg-base, #fff));\n}\n\n.dud-dialog [data-tone=out] {\n  --dsc-tone: var(--dsw-alias-label-secondary, #6b7280);\n}"
 
 // ===== src/parts/00-dom-hub.js
 "use strict";
@@ -1166,6 +1178,7 @@ part({
         const zh = {
             'title': '模式',
             'cycle': 'Shift+Tab 切换',
+            'cycleShort': '⇧Tab',
             'trigger': '模式：{name}（点击切换，Shift+Tab 循环）',
             'p.read-only': '仅可查看',
             'p.read-only.d': '只读取和分析，不修改任何文件',
@@ -1192,6 +1205,7 @@ part({
         const en = {
             'title': 'Mode',
             'cycle': 'Shift+Tab to cycle',
+            'cycleShort': '⇧Tab',
             'trigger': 'Mode: {name} (click to change, Shift+Tab to cycle)',
             'p.read-only': 'Read only',
             'p.read-only.d': 'Reads and analyses; never changes files',
@@ -1223,7 +1237,7 @@ part({
             'workspace-write': 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2zM5.6 8.1l1.7 1.7 3.1-3.3',
             'danger-full-access': 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2zM8 5.2v3.4M8 10.6v.01',
             'auto': 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2zM5.6 9.6 8 5.4l2.4 4.2z',
-            [PLAN]: 'M3.5 3.5h9v9h-9zM5.8 6.3h4.4M5.8 8.3h4.4M5.8 10.3h2.6',
+            [PLAN]: 'M2.6 3h10.8v10H2.6zM5.2 6h5.6M5.2 8h5.6M5.2 10h3.4',
             custom: 'M8 2.2 13.4 4.2v3.4c0 3.3-2.3 5.3-5.4 6.3C4.9 12.9 2.6 10.9 2.6 7.6V4.2z',
         };
         function Glyph({ id, size = 15 }) {
@@ -1296,11 +1310,27 @@ part({
             const [busy, setBusy] = useState(false);
             const [error, setError] = useState(null);
             const [kbd, setKbd] = useState(-1);
+            /** A choice on its way: the check / switch moves at once and stays until the projection agrees. */
+            const [optPerm, setOptPerm] = useState(null);
+            const [optPlan, setOptPlan] = useState(null);
             const btnRef = useRef(null);
             const popRef = useRef(null);
             useLayoutEffect(ensureStyle, []);
             const planOn = !!plan && (plan.pending ? !plan.active : !!plan.active);
             const current = perm?.currentValue;
+            useEffect(() => { if (optPerm !== null && current === optPerm)
+                setOptPerm(null); }, [current, optPerm]);
+            useEffect(() => { if (optPlan !== null && planOn === optPlan)
+                setOptPlan(null); }, [planOn, optPlan]);
+            // never left behind if the projection settles somewhere else
+            useEffect(() => {
+                if (optPerm === null && optPlan === null)
+                    return undefined;
+                const id = setTimeout(() => { setOptPerm(null); setOptPlan(null); }, 3000);
+                return () => clearTimeout(id);
+            }, [optPerm, optPlan]);
+            const shownPerm = optPerm ?? current;
+            const shownPlan = optPlan ?? planOn;
             const presets = (cat?.options?.length ? cat.options.map((o) => ({ id: o.value, name: o.name, hostDesc: o.description })) : FALLBACK.map((id) => ({ id })));
             const label = (p) => {
                 const k = `p.${p.id}`;
@@ -1340,7 +1370,9 @@ part({
                 if (busy)
                     return;
                 if (item.kind === 'plan') {
-                    act(() => run(planOn ? '/plan off' : '/plan'));
+                    setOptPlan(!planOn);
+                    act(() => run(planOn ? '/plan off' : '/plan')).then((ok) => { if (!ok)
+                        setOptPlan(null); });
                     return;
                 }
                 if (item.id === current) {
@@ -1352,8 +1384,11 @@ part({
                     return;
                 }
                 setConfirm(null);
+                setOptPerm(item.id);
                 act(() => run(`/permission ${item.id}`)).then((ok) => { if (ok)
-                    setOpen(false); });
+                    setOpen(false);
+                else
+                    setOptPerm(null); });
             };
             // Shift+Tab in this composer cycles the everyday modes (never into a risky one):
             // workspace write → plan → read only → workspace write …
@@ -1387,9 +1422,9 @@ part({
                 if (!el)
                     return;
                 const r = el.getBoundingClientRect();
-                const width = Math.min(350, window.innerWidth - 24);
+                const width = Math.min(336, window.innerWidth - 24);
                 const left = Math.max(12, Math.min(r.right - width + 4, window.innerWidth - width - 12));
-                const bottom = Math.max(12, window.innerHeight - r.top + 8);
+                const bottom = Math.max(12, window.innerHeight - r.top + 6);
                 setPos((o) => (o && o.left === left && o.bottom === bottom && o.width === width ? o : { left, bottom, width }));
             }, []);
             useLayoutEffect(() => { if (open)
@@ -1472,10 +1507,10 @@ part({
                 ref: popRef, className: 'dmm-pop notranslate', translate: 'no', role: 'menu',
                 style: { left: pos.left, bottom: pos.bottom, width: pos.width },
             }, 
-            // no 「模式 · Shift+Tab 切换」 header: the shortcut lives in the trigger's tooltip
-            items.map((it, i) => {
+            // a quiet header like the model menu's: what the list is, and the key that cycles it
+            h('div', { className: 'dmm-mhead' }, h('span', null, t('title')), h('span', { className: 'key', title: t('cycle') }, t('cycleShort'))), items.map((it, i) => {
                 const isPlan = it.kind === 'plan';
-                const on = isPlan ? planOn : it.id === current;
+                const on = isPlan ? shownPlan : it.id === shownPerm;
                 const row = h('button', {
                     key: it.id, type: 'button', role: isPlan ? 'menuitemcheckbox' : 'menuitemradio', 'aria-checked': on,
                     className: `dmm-item${isPlan ? ' plan' : ''}${on ? ' on' : ''}${kbd === i ? ' kbd' : ''}`,
@@ -1484,7 +1519,7 @@ part({
                 }, h(Glyph, { id: it.id }), h('span', { className: 'txt' }, h('span', { className: 'lbl' }, isPlan ? t('plan') : label(it), it.id === 'auto' ? h('span', { className: 'dmm-badge' }, t('exp')) : null), h('span', { className: 'desc' }, isPlan ? t('plan.d') : desc(it))), isPlan ? h('span', { className: `dmm-sw${on ? ' on' : ''}`, 'aria-hidden': true })
                     : h('span', { className: 'chk' }, on ? h('svg', { viewBox: '0 0 16 16', width: 15, height: 15, 'aria-hidden': true }, h('path', { d: 'M3.5 8.4 6.6 11.4 12.5 4.8', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' })) : null));
                 return h(React.Fragment, { key: it.id }, isPlan ? h('div', { className: 'dmm-div' }) : null, row, confirm && confirm.id === it.id ? h('div', { className: 'dmm-confirm', role: 'alertdialog' }, h('b', null, fmt(t('confirm'), { name: label(it) })), h('p', null, it.id === 'auto' ? t('confirm.auto') : t('confirm.full')), h('div', { className: 'row' }, h('button', { type: 'button', className: 'dmm-btn', onClick: () => setConfirm(null) }, t('confirm.cancel')), h('button', { type: 'button', className: 'dmm-btn warn', autoFocus: true, onClick: () => choose(it, true) }, t('confirm.ok')))) : null);
-            }), busy ? h('div', { className: 'dmm-note' }, t('busy')) : null, error ? h('div', { className: 'dmm-note err' }, fmt(t('failed'), { msg: error })) : null)) : null);
+            }), error ? h('div', { className: 'dmm-note err' }, fmt(t('failed'), { msg: error })) : null)) : null);
         }
         // ------------------------------------------------------------------ registration
         return {
@@ -1528,6 +1563,8 @@ part({
         const zh = {
             'm.title': '模型',
             'm.effort': '推理等级',
+            'm.effortShort': '推理',
+            'm.moreShort': '更多',
             'm.more': '更多模型',
             'm.search': '搜索模型',
             'm.none': '没有匹配的模型',
@@ -1542,6 +1579,8 @@ part({
         const en = {
             'm.title': 'Model',
             'm.effort': 'Effort',
+            'm.effortShort': 'Effort',
+            'm.moreShort': 'More',
             'm.more': 'More models',
             'm.search': 'Search models',
             'm.none': 'No matching models',
@@ -1558,7 +1597,6 @@ part({
         const fmt = (s, p) => String(s).replace(/\{(\w+)\}/g, (_, k) => (p && p[k] !== undefined ? String(p[k]) : `{${k}}`));
         // ------------------------------------------------------------------ styles
         const { ensure: ensureStyle, remove: removeStyle } = kit.sheet('model-menu', CSS_MODEL_MENU);
-        const TOP_N = 5;
         const Check = () => h('svg', { viewBox: '0 0 16 16', width: 15, height: 15, 'aria-hidden': true }, h('path', { d: 'M3.5 8.4 6.6 11.4 12.5 4.8', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' }));
         const Chevron = ({ dir = 'right' }) => h('svg', { viewBox: '0 0 16 16', width: 13, height: 13, 'aria-hidden': true, className: `dmd-mchev ${dir}` }, h('path', { d: dir === 'left' ? 'M9.5 4 5.5 8l4 4' : 'M6.5 4l4 4-4 4', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' }));
         const fuzzy = (name, q) => {
@@ -1602,6 +1640,11 @@ part({
             const [query, setQuery] = useState('');
             const [pos, setPos] = useState(null);
             const [err, setErr] = useState(null);
+            /** An effort change in flight: the knob moves to it at once, the menu stays open and nothing dims. */
+            const [optEffort, setOptEffort] = useState(null);
+            const [quiet, setQuiet] = useState(false);
+            /** A model picked and on its way: its row is checked at once, then the menu closes. */
+            const [optModel, setOptModel] = useState(null);
             const btnRef = useRef(null);
             const popRef = useRef(null);
             const searchRef = useRef(null);
@@ -1619,7 +1662,8 @@ part({
             const curGroup = cur ? groups.find((g) => g.id === cur.provider) : null;
             const curModel = curGroup ? curGroup.models.find((m) => m.id === cur.model) : null;
             const topGroup = curGroup || groups[0] || null;
-            const top = topGroup ? topGroup.models.slice(0, TOP_N) : [];
+            // the root lists every model of the current source; other sources are one step away
+            const top = topGroup ? topGroup.models : [];
             if (curModel && !top.includes(curModel))
                 top[top.length - 1] = curModel;
             const total = groups.reduce((n, g) => n + g.models.length, 0);
@@ -1633,21 +1677,31 @@ part({
             catch {
                 return typeof m.badge.text === 'string' ? m.badge.text : '';
             } })()) : null);
-            const pick = async (sel) => {
+            const pick = async (sel, keepOpen = false) => {
                 if (!dir || busy)
                     return;
                 setErr(null);
+                // nothing dims, no busy line, no change in height while the switch is on its way
+                setQuiet(true);
                 try {
                     const r = await dir.select(sel);
                     if (r && !r.ok) {
                         setErr(r.error?.code === 'session/writer-held' ? t('m.inUse') : String(r.error?.message || r.error));
                         return;
                     }
+                    if (keepOpen)
+                        return;
                     setOpen(false);
                     btnRef.current?.focus();
                 }
                 catch (e) {
                     setErr(String(e?.message || e));
+                }
+                finally {
+                    // by now the directory reports the new choice (or the old one after a failure), so nothing jumps back
+                    setQuiet(false);
+                    setOptEffort(null);
+                    setOptModel(null);
                 }
             };
             const pickModel = (g, m) => {
@@ -1657,14 +1711,18 @@ part({
                 }
                 const effs = m.reasoning?.efforts || [];
                 const keep = curEffort && effs.some((e) => e.id === curEffort) ? curEffort : m.reasoning?.defaultEffort;
+                if (busy)
+                    return;
+                setOptModel(`${g.id}/${m.id}`);
                 pick({ provider: g.id, model: m.id, ...(keep ? { reasoningEffort: keep } : {}) });
             };
             const pickEffort = (e) => {
-                if (!cur || e.id === curEffort) {
+                if (!cur || e.id === (optEffort ?? curEffort)) {
                     setPane('root');
                     return;
                 }
-                pick({ provider: cur.provider, model: cur.model, reasoningEffort: e.id });
+                setOptEffort(e.id);
+                pick({ provider: cur.provider, model: cur.model, reasoningEffort: e.id }, true);
             };
             const place = useCallback(() => {
                 const el = btnRef.current;
@@ -1672,7 +1730,7 @@ part({
                 if (!el)
                     return;
                 const r = el.getBoundingClientRect();
-                const width = Math.min(240, window.innerWidth - 24);
+                const width = Math.min(256, window.innerWidth - 24);
                 const left = Math.max(12, Math.min(r.right - width + 4, window.innerWidth - width - 12));
                 const bottom = Math.max(12, window.innerHeight - r.top + 6);
                 const maxH = Math.max(160, r.top - 18);
@@ -1732,7 +1790,7 @@ part({
             const name = curModel ? curModel.name : (cur ? cur.model : t('m.pick'));
             const full = effortName && curModel ? `${name} · ${effortName}` : name;
             const row = (key, { on, onClick, label, sub = null, right = null, num = 0, cls = '' }) => h('button', {
-                key, type: 'button', role: 'menuitemradio', 'aria-checked': !!on, disabled: busy,
+                key, type: 'button', role: 'menuitemradio', 'aria-checked': !!on, disabled: busy && !quiet,
                 className: `dmd-mrow${on ? ' on' : ''} ${cls}`, onClick,
             }, h('span', { className: 'lbl' }, label), sub ? h('span', { className: 'sub' }, sub) : null, h('span', { className: 'chk' }, on ? h(Check) : null), right !== undefined ? h('span', { className: 'val' }, right) : null);
             let body;
@@ -1740,21 +1798,43 @@ part({
                 body = h(React.Fragment, null, h('button', { type: 'button', className: 'dmd-mback', onClick: () => setPane('root') }, h(Chevron, { dir: 'left' }), t('m.effort')), efforts.map((e, i) => row(e.id, { on: e.id === curEffort, onClick: () => pickEffort(e), label: e.name, sub: e.description, num: i + 1 })));
             }
             else if (pane === 'more') {
-                body = h(React.Fragment, null, h('button', { type: 'button', className: 'dmd-mback', onClick: () => setPane('root') }, h(Chevron, { dir: 'left' }), t('m.more')), h('input', { ref: searchRef, className: 'dmd-msearch', placeholder: t('m.search'), value: query, onChange: (e) => setQuery(e.target.value), spellCheck: false, autoComplete: 'off' }), h('div', { className: 'dmd-mscroll' }, moreGroups.length ? moreGroups.map((g) => h('div', { key: g.id, role: 'group', 'aria-label': g.label }, h('div', { className: 'dmd-mgroup' }, g.label), g.models.map((m) => row(`${g.id}/${m.id}`, { on: !!cur && cur.provider === g.id && cur.model === m.id, onClick: () => pickModel(g, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)) }))))
+                body = h(React.Fragment, null, h('div', { className: 'dmd-mtop' }, h('button', { type: 'button', className: 'dmd-mback', onClick: () => setPane('root'), 'aria-label': t('m.more'), title: t('m.more') }, h(Chevron, { dir: 'left' })), h('input', { ref: searchRef, className: 'dmd-msearch', placeholder: `${t('m.search')} · ${total}`, value: query, onChange: (e) => setQuery(e.target.value), spellCheck: false, autoComplete: 'off' })), h('div', { className: 'dmd-mscroll' }, moreGroups.length ? moreGroups.map((g) => h('div', { key: g.id, role: 'group', 'aria-label': g.label }, h('div', { className: 'dmd-mgroup' }, g.label), g.models.map((m) => row(`${g.id}/${m.id}`, { on: optModel ? optModel === `${g.id}/${m.id}` : !!cur && cur.provider === g.id && cur.model === m.id, onClick: () => pickModel(g, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)), cls: 'card' }))))
                     : h('div', { className: 'dmd-note' }, total ? t('m.none') : (st?.status === 'loading' ? t('m.loading') : t('m.empty')))));
             }
             else {
-                body = h(React.Fragment, null, top.length ? top.map((m, i) => row(m.id, { on: !!curModel && m === curModel, onClick: () => pickModel(topGroup, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)), num: i + 1 }))
-                    : h('div', { className: 'dmd-note' }, st?.status === 'loading' || !st ? t('m.loading') : t('m.empty')), efforts.length || total > top.length ? h('div', { className: 'dmd-div' }) : null, efforts.length ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy, onClick: () => setPane('effort') }, h('span', { className: 'lbl' }, t('m.effort')), h('span', { className: 'val' }, effortName), h(Chevron)) : null, efforts.length && total > top.length ? h('div', { className: 'dmd-div' }) : null, total > top.length ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy, onClick: () => setPane('more') }, h('span', { className: 'lbl' }, t('m.more')), h('span', { className: 'val' }, ''), h(Chevron)) : null);
+                // root: a quiet header, the provider's top models, then effort as an inline switch (no sub-page for a
+                // handful of levels) and the way to every other model
+                // every level is a stop on one wide capsule, so any number of levels fits on the row
+                const inlineEffort = efforts.length > 0;
+                body = h(React.Fragment, null, h('div', { className: 'dmd-mhead' }, h('span', { className: 'src' }, topGroup ? topGroup.label : t('m.title')), total > top.length ? h('button', { type: 'button', className: 'dmd-mmore', disabled: busy && !quiet, onClick: () => setPane('more'), title: t('m.more') }, h('span', null, t('m.moreShort')), h(Chevron)) : null), top.length ? h('div', { className: 'dmd-mlist' }, top.map((m) => row(m.id, { on: optModel ? optModel === `${topGroup.id}/${m.id}` : !!curModel && m === curModel, onClick: () => pickModel(topGroup, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)), cls: 'card' })))
+                    : h('div', { className: 'dmd-note' }, st?.status === 'loading' || !st ? t('m.loading') : t('m.empty')), efforts.length ? h('div', { className: 'dmd-div' }) : null, inlineEffort ? h('div', { className: 'dmd-mfoot' }, inlineEffort ? (() => {
+                    const shown = optEffort ?? curEffort;
+                    const at = Math.max(0, efforts.findIndex((e) => e.id === shown));
+                    const n = efforts.length;
+                    const pos = (i) => String(n > 1 ? i / (n - 1) : 0);
+                    return h('div', { className: 'dmd-effort' }, 
+                    // the label and the current level read together, so the capsule gets the rest of the line;
+                    // every level name sits in the same cell, so the capsule keeps its width when the level changes
+                    h('span', { className: 'cap', title: t('m.effort') }, t('m.effortShort')), 
+                    // a capsule: a dot per level, the stretch up to the current one filled, a white knob on it
+                    h('div', { className: 'dmd-track', role: 'radiogroup', 'aria-label': t('m.effort'), style: { '--dmd-n': String(n), '--dmd-at': pos(at) } }, h('i', { className: 'fill', 'aria-hidden': true }), efforts.map((e, i) => h('button', {
+                        key: e.id, type: 'button', role: 'menuitemradio', 'aria-checked': i === at, 'aria-label': e.name, disabled: busy && !quiet,
+                        className: `stop${i === at ? ' on' : ''}${i < at ? ' lit' : ''}`, title: e.description ? `${e.name} — ${e.description}` : e.name,
+                        style: { '--dmd-p': pos(i) },
+                        onClick: () => pickEffort(e),
+                    }, h('i', { 'aria-hidden': true }))), h('i', { className: 'knob', 'aria-hidden': true, style: { '--dmd-p': pos(at) } })), h('span', { className: 'cur', 'aria-live': 'polite' }, efforts.map((e, i) => h('span', { key: e.id, className: i === at ? 'on' : '', 'aria-hidden': i !== at }, e.name))));
+                })() : null) : null, efforts.length && !inlineEffort ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy && !quiet, onClick: () => setPane('effort') }, h('span', { className: 'lbl' }, t('m.effort')), h('span', { className: 'val' }, effortName), h(Chevron)) : null, null);
             }
             return h(React.Fragment, null, h('button', {
                 ref: btnRef, type: 'button', className: 'dmd-trigger dmd-mtrigger', disabled: !!props.locked,
                 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-label': fmt(t('m.trigger'), { name: full }), title: full,
+                // the session's provider, for parts that decorate the trigger (peak-hours)
+                'data-provider': cur?.provider || undefined,
                 onClick: () => setOpen((v) => !v),
             }, h('span', { className: 'nm' }, name), effortName && curModel ? h('span', { className: 'eff' }, effortName) : null, h('svg', { className: 'dmd-chev', viewBox: '0 0 16 16', width: 12, height: 12, 'aria-hidden': true }, h('path', { d: 'M4.5 6.5 8 10l3.5-3.5', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }))), open && pos ? portal(h('div', {
                 ref: popRef, className: 'dmd-pop dmd-mpop notranslate', translate: 'no', role: 'menu', 'aria-label': t('m.title'),
                 style: { left: pos.left, bottom: pos.bottom, width: pos.width, maxHeight: pos.maxH },
-            }, body, busy ? h('div', { className: 'dmd-note' }, t('busy')) : null, err || st?.error ? h('div', { className: 'dmd-note err' }, fmt(t('m.failed'), { msg: err || st.error })) : null)) : null);
+            }, body, busy && !quiet ? h('div', { className: 'dmd-note' }, t('busy')) : null, err || st?.error ? h('div', { className: 'dmd-note err' }, fmt(t('m.failed'), { msg: err || st.error })) : null)) : null);
         }
         // ------------------------------------------------------------------ registration
         return {
@@ -2141,6 +2221,1052 @@ part({
             apply(ctx) {
                 sheet.ensure();
                 ctx.effect(() => () => sheet.remove(), 'stack-cards: styles');
+            },
+        };
+    },
+});
+
+// ===== src/parts/10-stat-cards.js
+"use strict";
+/*!
+ * dsh-stat-cards — browser half.
+ *
+ * The pills under the composer are left exactly as dsh draws them. Only the two dialogs they open are
+ * redrawn, from the rows dsh renders (its <dl> stays in the DOM, hidden, and is the single source of
+ * truth: a MutationObserver on it redraws the card while a turn runs):
+ *
+ *   会话统计 (activity)  latest speed beside a per-step trend · average / first-token / peak · model vs tool time
+ *   Token 用量 (usage)   total + cache-hit tag · one stacked bar and its grid · agent vs sub-agents · today / month
+ *
+ * The trend needs one number per step, which dsh's dialog does not carry, so it is fetched from this
+ * bundle's own host route (index.js, folded from the session log). Without it (no session, an old host,
+ * a failed request) the card simply has no chart. Rows are told apart by their values and by label
+ * wording in zh / en, never by position alone, since dsh leaves a row out when it has no data.
+ */
+part({
+    id: 'dsh-stat-cards',
+    factory(require, kit) {
+        const { React } = kit;
+        const { useEffect } = React;
+        const sheet = kit.sheet('stat-cards', CSS_STAT_CARDS);
+        const DL = 'dl[data-session-stats-details],dl[data-session-stats-usage]';
+        const SVG = 'http://www.w3.org/2000/svg';
+        const UNIT_MS = { ms: 1, 毫秒: 1, s: 1000, 秒: 1000, m: 60000, min: 60000, 分: 60000, 分钟: 60000, h: 3600000, 小时: 3600000 };
+        const zh = () => /^zh/i.test(document.documentElement.lang || navigator.language || '');
+        const T = (k) => {
+            const d = {
+                latest: ['最新速度', 'Latest speed'],
+                avg: ['会话平均', 'Session avg'],
+                ttft: ['首字耗时', 'First token'],
+                peak: ['峰值', 'Peak'],
+                model: ['模型用时', 'Model time'],
+                tool: ['工具用时', 'Tool time'],
+                out: ['输出', 'Output'],
+                samples: ['次采样', 'samples'],
+                total: ['总用量', 'Total'],
+                agent: ['当前代理', 'Current agent'],
+                subs: ['子代理', 'Sub-agents'],
+                today: ['今日用量', 'Today'],
+                month: ['本月用量', 'This month'],
+                stats: ['查看详情', 'Details'],
+                hitCap: ['缓存命中', 'Cache hit'],
+                withSubs: ['含', 'incl.'],
+                subCount: ['个子代理', 'sub-agents'],
+            };
+            return d[k][zh() ? 0 : 1];
+        };
+        /** The session the composer belongs to, published by the beacon slot below. */
+        const current = { id: '' };
+        /** Last per-step speeds fetched, so a dialog opens with them already in hand. */
+        const cache = { id: '', steps: null, at: 0 };
+        /** Own vs sub-agent token buckets (host route), and today / this month across the profile (dsh-profile-stats, if installed). */
+        const family = { id: '', count: 0, sub: null, at: 0 };
+        const period = { today: null, month: null, snap: null, at: 0, ok: false, inflight: null };
+        const el = (tag, cls, text) => {
+            const e = document.createElement(tag);
+            if (cls)
+                e.className = cls;
+            if (text !== undefined)
+                e.textContent = text;
+            return e;
+        };
+        const toMs = (text) => {
+            let total = 0;
+            let hit = false;
+            for (const m of String(text).matchAll(/(\d+(?:\.\d+)?)\s*(ms|毫秒|小时|h|分钟|min|分|m|秒|s)/gi)) {
+                total += parseFloat(m[1]) * (UNIT_MS[m[2].toLowerCase()] ?? 0);
+                hit = true;
+            }
+            return hit ? total : NaN;
+        };
+        const num = (text) => parseFloat(String(text).replace(/[^\d.]/g, ''));
+        const split = (text) => {
+            const m = /^\s*([\d.,]+[KM]?)\s*(.*)$/.exec(String(text));
+            return m ? { n: m[1], u: m[2] } : { n: String(text), u: '' };
+        };
+        const fmtTps = (v) => (v >= 100 ? String(Math.round(v)) : v.toFixed(1));
+        /** 13,410,816 → 13.41M, 410,836 → 410.8K; small values keep their digits. The full number goes in a tooltip. */
+        const compact = (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v >= 1e4 ? `${(v / 1e3).toFixed(1)}K` : v.toLocaleString('en-US')).replace(/\.0(?=[KM]$)/, '');
+        const rowsOf = (dl) => {
+            const out = [];
+            const kids = Array.from(dl.children);
+            for (let i = 0; i + 1 < kids.length; i++) {
+                if (kids[i].tagName === 'DT' && kids[i + 1].tagName === 'DD')
+                    out.push({ label: kids[i].textContent || '', value: kids[i + 1].textContent || '' });
+            }
+            return out;
+        };
+        const svgEl = (tag, attrs) => {
+            const e = document.createElementNS(SVG, tag);
+            for (const k of Object.keys(attrs))
+                e.setAttribute(k, attrs[k]);
+            return e;
+        };
+        const fmtFull = (v) => Math.round(v).toLocaleString('en-US');
+        let gradSeq = 0;
+        /** Compact area trend beside the big number: a fading fill, average guide, last point marked. */
+        const trend = (values, avg) => {
+            const W = 112;
+            const H = 32;
+            const box = el('div', 'dsc-trend');
+            if (values.length < 2) {
+                box.classList.add('dsc-trend-empty');
+                return box;
+            }
+            const lo = Math.min(...values, avg ?? Infinity);
+            const hi = Math.max(...values, avg ?? -Infinity);
+            const span = hi - lo || 1;
+            const y = (v) => H - 3 - ((v - lo) / span) * (H - 10);
+            const pts = values.map((v, i) => [(i / (values.length - 1)) * (W - 6) + 1, y(v)]);
+            const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+            const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'dsc-trend-svg', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+            const gid = `dsc-grad-${++gradSeq}`;
+            const defs = svgEl('defs', {});
+            const grad = svgEl('linearGradient', { id: gid, x1: '0', y1: '0', x2: '0', y2: '1' });
+            grad.append(svgEl('stop', { offset: '0', class: 'dsc-g0' }), svgEl('stop', { offset: '1', class: 'dsc-g1' }));
+            defs.append(grad);
+            svg.append(defs);
+            if (avg !== null)
+                svg.append(svgEl('line', { x1: '0', x2: String(W), y1: y(avg).toFixed(1), y2: y(avg).toFixed(1), class: 'dsc-trend-avg' }));
+            svg.append(svgEl('path', { d: `${line} L${pts[pts.length - 1][0].toFixed(1)} ${H} L${pts[0][0].toFixed(1)} ${H} Z`, fill: `url(#${gid})` }), svgEl('path', { d: line, class: 'dsc-trend-line', 'vector-effect': 'non-scaling-stroke' }));
+            box.append(svg);
+            const last = pts[pts.length - 1];
+            const dot = el('i', 'dsc-trend-dot');
+            dot.style.left = `${(last[0] / W) * 100}%`;
+            dot.style.top = `${(last[1] / H) * 100}%`;
+            box.append(dot);
+            return box;
+        };
+        const bare = (label) => label.replace(/\s*[（(][^）)]*[）)]\s*$/, '');
+        /** One column of the stat grid: a quiet label over a number with its unit. */
+        const cell = (label, n, u, title) => {
+            const c = el('div', 'dsc-cell');
+            c.append(el('span', 'dsc-cell-k', label));
+            const v = el('div', 'dsc-cell-v');
+            v.append(el('b', undefined, n), el('small', undefined, u));
+            if (title)
+                v.title = title;
+            c.append(v);
+            return c;
+        };
+        const grid = (cells) => {
+            const g = el('div', 'dsc-grid');
+            g.style.setProperty('--dsc-cols', String(Math.max(1, cells.length)));
+            g.append(...cells);
+            return g;
+        };
+        /** Two shares of one whole as a thin two-tone bar, each side labelled under its end. */
+        const duo = (a, b) => {
+            const box = el('div', 'dsc-duo');
+            const bar = el('div', 'dsc-duo-bar');
+            const ia = el('i');
+            ia.style.flexGrow = String(a.v > 0 ? a.v : 0.0001);
+            const ib = el('i', 'b');
+            ib.style.flexGrow = String(b.v > 0 ? b.v : 0.0001);
+            bar.append(ia, ib);
+            const leg = el('div', 'dsc-duo-leg');
+            const l = el('span');
+            l.append(`${a.label} `, el('b', undefined, a.text));
+            const r = el('span');
+            r.append(`${b.label} `, el('b', undefined, b.text));
+            leg.append(l, r);
+            box.append(bar, leg);
+            return box;
+        };
+        const rule = () => el('hr', 'dsc-rule');
+        function drawActivity(card, rows, steps) {
+            const speed = rows.find((r) => /tok\/s|\/s\s*$/i.test(r.value));
+            const ttft = rows.find((r) => r !== speed && /ttft|首|first/i.test(r.label));
+            const tool = rows.find((r) => r !== speed && r !== ttft && /工具|tool/i.test(r.label));
+            const llm = rows.find((r) => r !== speed && r !== ttft && r !== tool);
+            const tps = (steps || []).map((s) => s.tps).filter((v) => typeof v === 'number' && Number.isFinite(v));
+            const avg = speed ? num(speed.value) : null;
+            // The layout never depends on whether the per-step numbers have arrived: they are dashes until they do.
+            const head = el('div', 'dsc-head');
+            const left = el('div', 'dsc-head-l');
+            left.append(el('span', 'dsc-cap', T('latest')));
+            const big = el('div', 'dsc-bignum');
+            big.append(el('span', 'dsc-num', tps.length ? fmtTps(tps[tps.length - 1]) : speed ? split(speed.value).n : '–'), el('small', undefined, 'tok/s'));
+            left.append(big);
+            head.append(left, trend(tps.slice(-30), avg));
+            card.append(head, rule());
+            const ttftSplit = ttft ? split(ttft.value) : null;
+            card.append(grid([
+                cell(T('avg'), speed ? split(speed.value).n : '–', 'tok/s'),
+                cell(T('ttft'), ttftSplit ? ttftSplit.n : '–', ttftSplit ? ttftSplit.u : ''),
+                cell(T('peak'), tps.length ? fmtTps(Math.max(...tps)) : '–', 'tok/s'),
+            ]));
+            // where the time went: model against tools, then what came out of it
+            const mMs = llm ? toMs(llm.value) : NaN;
+            const tMs = tool ? toMs(tool.value) : NaN;
+            const foot = [];
+            if (mMs > 0 || tMs > 0) {
+                foot.push(duo({ label: T('model'), text: llm ? llm.value : '–', v: mMs > 0 ? mMs : 0 }, { label: T('tool'), text: tool ? tool.value : '–', v: tMs > 0 ? tMs : 0 }));
+            }
+            if (tps.length) {
+                const out = (steps || []).reduce((a, s) => a + (s.out || 0), 0);
+                const meta = el('div', 'dsc-meta');
+                const o = el('span');
+                o.append(`${T('out')} `, el('b', undefined, compact(out)), ' tok');
+                o.title = `${fmtFull(out)} tok`;
+                // turns and steps are already in dsh's own title line, so only the sample count is added here
+                meta.append(o, el('span', undefined, `${tps.length} ${T('samples')}`));
+                foot.push(meta);
+            }
+            if (foot.length)
+                card.append(rule(), ...foot);
+        }
+        /** dsh's layout service, kept from apply(): it opens a global panel by id. */
+        const layoutRef = { get: () => null };
+        /** dsh-profile-stats registers its page as the global panel `profile`. */
+        const PROFILE = 'profile';
+        const canOpenProfile = () => {
+            const layout = layoutRef.get();
+            try {
+                if (layout && typeof layout.hasMainPanel === 'function' && layout.hasMainPanel(PROFILE))
+                    return true;
+            }
+            catch { }
+            return period.ok || !!profileEntry();
+        };
+        const openProfile = () => {
+            document.body.click();
+            const layout = layoutRef.get();
+            try {
+                if (layout && typeof layout.selectPanel === 'function') {
+                    layout.selectPanel(PROFILE);
+                    return;
+                }
+            }
+            catch { }
+            profileEntry()?.click();
+        };
+        /** Fallback: the sidebar row of that panel, when the layout service cannot be reached. */
+        const profileEntry = () => {
+            for (const e of Array.from(document.querySelectorAll('button,a,[role=button],[role=tab],[role=menuitem]'))) {
+                const name = (e.getAttribute('aria-label') || e.textContent || '').trim();
+                if (/^(个人主页|Profile)$/.test(name))
+                    return e;
+            }
+            return null;
+        };
+        function drawUsage(card, rows, total, panel) {
+            const hit = rows.find((r) => /%\s*$/.test(r.value));
+            const rest = rows.filter((r) => r !== hit);
+            // dsh adds a 缓存写入 row only when there was a write, so rows are told apart by wording, not position
+            const find = (re) => rest.find((r) => re.test(r.label));
+            const readRow = find(/读取|read/i);
+            const writeRow = find(/写入|write/i);
+            const outRow = find(/输出|output/i);
+            const uncRow = rest.find((r) => r !== readRow && r !== writeRow && r !== outRow);
+            const own = { uncached: uncRow ? num(uncRow.value) : 0, read: readRow ? num(readRow.value) : 0, write: writeRow ? num(writeRow.value) : 0, out: outRow ? num(outRow.value) : 0 };
+            const ownTotal = num(total) || own.uncached + own.read + own.write + own.out;
+            // the dialog shows the agent's own figures; with sub-agents the card shows the whole family and splits it below
+            const sub = family.id === current.id && family.count > 0 && family.sub ? family.sub : null;
+            const all = sub ? { uncached: own.uncached + sub.uncached, read: own.read + sub.read, write: own.write + sub.write, out: own.out + sub.out } : own;
+            const subTotal = sub ? sub.uncached + sub.read + sub.write + sub.out : 0;
+            const grand = ownTotal + subTotal;
+            // dsh's title line is redrawn here so the cache hit can sit at its right end
+            const title = el('div', 'dsc-title');
+            const lab = el('span', 'dsc-title-l');
+            const icon = panel.querySelector('[class*=_titleLabel] svg');
+            if (icon)
+                lab.append(icon.cloneNode(true));
+            lab.append((panel.querySelector('[class*=_titleLabel]')?.textContent || 'Token').trim());
+            title.append(lab);
+            if (hit) {
+                const input = all.uncached + all.read + all.write;
+                const pct = sub && input > 0 ? Math.round((all.read / input) * 1000) / 10 : num(hit.value);
+                const tag = el('span', 'dsc-hit');
+                tag.dataset.level = pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low';
+                tag.append(T('hitCap'), el('b', undefined, `${pct}%`));
+                title.append(tag);
+            }
+            const head = el('div', 'dsc-head dsc-head-u');
+            const big = el('div', 'dsc-bignum');
+            big.append(el('span', 'dsc-num', fmtFull(grand)), el('small', undefined, 'tok'));
+            head.append(big);
+            if (sub)
+                head.append(el('span', 'dsc-head-note', `${T('withSubs')} ${family.count} ${T('subCount')}`));
+            card.append(title, head);
+            // one stacked bar for where the tokens went, its parts named in the grid under it
+            const parts = [];
+            if (readRow)
+                parts.push({ label: readRow.label, value: all.read, tone: 'read' });
+            if (writeRow)
+                parts.push({ label: writeRow.label, value: all.write, tone: 'write' });
+            if (uncRow)
+                parts.push({ label: uncRow.label, value: all.uncached, tone: 'unc' });
+            if (outRow)
+                parts.push({ label: outRow.label, value: all.out, tone: 'out' });
+            const sbar = el('div', 'dsc-sbar');
+            for (const p of parts) {
+                if (!(p.value > 0))
+                    continue;
+                const i = el('i');
+                i.dataset.tone = p.tone;
+                i.style.flexGrow = String(p.value);
+                i.title = `${bare(p.label)} ${fmtFull(p.value)} tok`;
+                sbar.append(i);
+            }
+            card.append(sbar, rule());
+            card.append(grid(parts.map((p) => {
+                const c = cell(bare(p.label), compact(p.value), 'tok', `${fmtFull(p.value)} tok`);
+                c.dataset.tone = p.tone;
+                return c;
+            })));
+            if (sub) {
+                card.append(rule(), duo({ label: T('agent'), text: compact(ownTotal), v: ownTotal }, { label: `${T('subs')} (${family.count})`, text: compact(subTotal), v: subTotal }));
+            }
+            const linkable = canOpenProfile();
+            if (period.today !== null || period.month !== null || linkable) {
+                const foot = el('div', 'dsc-pfoot');
+                const cells = [];
+                if (period.today !== null)
+                    cells.push(cell(T('today'), compact(period.today), 'tok', `${fmtFull(period.today)} tok`));
+                if (period.month !== null)
+                    cells.push(cell(T('month'), compact(period.month), 'tok', `${fmtFull(period.month)} tok`));
+                const pc = el('div', 'dsc-pcells');
+                pc.append(...cells);
+                foot.append(pc);
+                if (linkable) {
+                    const link = el('button', 'dsc-link', `${T('stats')} ›`);
+                    link.setAttribute('type', 'button');
+                    // the details open in a dialog over the page: dsh-home-stats' usage card when that plugin is on
+                    // (it answers the event), else this bundle's own (usage-details); the profile page only without both
+                    link.addEventListener('click', () => {
+                        document.body.click();
+                        const ev = new CustomEvent('dsh-home-stats:open', { cancelable: true });
+                        if (!window.dispatchEvent(ev))
+                            return;
+                        const details = kit.usageDetails;
+                        if (details && period.snap)
+                            details.open(period.snap, openProfile);
+                        else
+                            openProfile();
+                    });
+                    foot.append(link);
+                }
+                card.append(rule(), foot);
+            }
+        }
+        async function loadSteps() {
+            if (!current.id)
+                return null;
+            try {
+                const res = await fetch('api/composer-display/speed', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ sessionId: current.id }),
+                });
+                if (!res.ok)
+                    return null;
+                const payload = await res.json();
+                const got = payload && payload.ok === true && Array.isArray(payload.value?.steps) ? payload.value.steps : null;
+                if (got) {
+                    cache.id = current.id;
+                    cache.steps = got;
+                    cache.at = Date.now();
+                }
+                return got;
+            }
+            catch {
+                return null;
+            }
+        }
+        async function loadFamily() {
+            if (!current.id)
+                return;
+            try {
+                const res = await fetch('api/composer-display/usage', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ sessionId: current.id }),
+                });
+                const payload = res.ok ? await res.json() : null;
+                const v = payload && payload.ok === true ? payload.value : null;
+                if (v && v.sub) {
+                    family.id = current.id;
+                    family.count = Number(v.sub.count) || 0;
+                    family.sub = v.sub.buckets;
+                    family.at = Date.now();
+                }
+            }
+            catch { }
+        }
+        /** Today / this month tokens across the profile, from dsh-profile-stats' own snapshot when that plugin is installed. */
+        function loadPeriod() {
+            if (period.inflight)
+                return period.inflight;
+            if (Date.now() - period.at < 60000)
+                return Promise.resolve();
+            period.at = Date.now();
+            period.inflight = (async () => {
+                try {
+                    const res = await fetch('api/dsh-profile-stats/snapshot', { credentials: 'same-origin' });
+                    const snap = res.ok ? await res.json() : null;
+                    if (!snap || !Array.isArray(snap.daily))
+                        throw new Error('no snapshot');
+                    const d = new Date();
+                    const p2 = (n) => String(n).padStart(2, '0');
+                    const month = `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
+                    const today = `${month}-${p2(d.getDate())}`;
+                    let t = 0;
+                    let m = 0;
+                    for (const e of snap.daily) {
+                        const key = String(e?.date ?? e?.day ?? '');
+                        const tokens = Number(e?.tokens) || 0;
+                        if (key === today)
+                            t += tokens;
+                        if (key.startsWith(month))
+                            m += tokens;
+                    }
+                    period.today = t;
+                    period.month = m;
+                    period.snap = snap;
+                    period.ok = true;
+                }
+                catch {
+                    // not installed, or a hiccup: ask again in 10 s rather than a minute
+                    period.at = Date.now() - 50000;
+                }
+                finally {
+                    period.inflight = null;
+                }
+            })();
+            return period.inflight;
+        }
+        const watchers = new Map();
+        function enhance(panel, dl) {
+            if (watchers.has(panel))
+                return;
+            const usage = dl.hasAttribute('data-session-stats-usage');
+            panel.setAttribute('data-dsc', usage ? 'usage' : 'activity');
+            const card = el('div', 'dsc-card');
+            dl.insertAdjacentElement('beforebegin', card);
+            let steps = cache.id === current.id ? cache.steps : null;
+            let timer = 0;
+            let dead = false;
+            const draw = () => {
+                const fresh = el('div');
+                const total = panel.querySelector('[class*=_titleValue]')?.textContent || '';
+                if (usage)
+                    drawUsage(fresh, rowsOf(dl), total, panel);
+                else
+                    drawActivity(fresh, rowsOf(dl), steps);
+                card.replaceChildren(...Array.from(fresh.childNodes));
+            };
+            const refresh = () => {
+                if (usage) {
+                    void Promise.all([loadFamily(), loadPeriod()]).then(() => { if (!dead && panel.isConnected)
+                        draw(); });
+                    return;
+                }
+                void loadSteps().then((s) => {
+                    if (dead || !panel.isConnected)
+                        return;
+                    steps = s;
+                    draw();
+                });
+            };
+            draw();
+            refresh();
+            // dsh rewrites the rows while a turn runs: redraw from them, and refetch the trend a beat later
+            const mo = new MutationObserver(() => {
+                draw();
+                window.clearTimeout(timer);
+                timer = window.setTimeout(refresh, 700);
+            });
+            mo.observe(dl, { childList: true, subtree: true, characterData: true });
+            const tv = panel.querySelector('[class*=_titleValue]');
+            if (tv)
+                mo.observe(tv, { childList: true, subtree: true, characterData: true });
+            watchers.set(panel, { mo, stop: () => { dead = true; window.clearTimeout(timer); } });
+        }
+        const sweep = () => {
+            for (const [panel, w] of watchers)
+                if (!panel.isConnected) {
+                    w.mo.disconnect();
+                    w.stop();
+                    watchers.delete(panel);
+                }
+        };
+        function scan(root) {
+            for (const dl of Array.from(root.querySelectorAll(DL))) {
+                const panel = dl.parentElement;
+                if (panel && panel.getAttribute('role') === 'dialog')
+                    enhance(panel, dl);
+            }
+            sweep();
+        }
+        /**
+         * The pills keep dsh's button and label (and its full aria-label); only what they show is shortened,
+         * through a data attribute the stylesheet prints in the label's place:
+         *   activity  "1 轮 10 步 · 232 tok/s"   → "232 tok/s"
+         *   usage     "186K tok · 缓存命中 91%"   → "186K · 91%"
+         * dsh's text nodes are never touched, so React keeps owning them.
+         */
+        const SHORT = 'data-dsc-short';
+        const shorten = (kind, label) => {
+            const parts = [];
+            for (const n of Array.from(label.childNodes)) {
+                if (n.nodeType === 1 && /_sep/.test(n.className || ''))
+                    continue;
+                const t = (n.textContent || '').trim();
+                if (t)
+                    parts.push(t);
+            }
+            if (kind === 'activity')
+                return parts.find((p) => /\/s\s*$/i.test(p)) || '';
+            const amount = parts.find((p) => /^[\d.,]+\s*[KM]?\s*tok/i.test(p));
+            const pct = parts.map((p) => /([\d.]+)\s*%/.exec(p)).find(Boolean);
+            if (!amount)
+                return '';
+            const a = amount.replace(/\s*tok(en)?s?\s*$/i, '');
+            return pct ? `${a} · ${pct[1]}%` : a;
+        };
+        let pillFrame = 0;
+        const syncPills = () => {
+            pillFrame = 0;
+            for (const btn of Array.from(document.querySelectorAll('[data-composer-stat=activity] > button, [data-composer-stat=usage] > button'))) {
+                const kind = btn.parentElement?.getAttribute('data-composer-stat') || '';
+                const label = btn.querySelector('[class*=_label]');
+                const short = label ? shorten(kind, label) : '';
+                if (short) {
+                    if (btn.getAttribute(SHORT) !== short)
+                        btn.setAttribute(SHORT, short);
+                }
+                else if (btn.hasAttribute(SHORT))
+                    btn.removeAttribute(SHORT);
+            }
+        };
+        const queuePills = () => { if (!pillFrame)
+            pillFrame = requestAnimationFrame(syncPills); };
+        /** Renders nothing: it only tells this part which session the composer belongs to. */
+        function Beacon(props) {
+            const id = typeof props.sessionId === 'string' ? props.sessionId : '';
+            useEffect(() => {
+                current.id = id;
+                return () => { if (current.id === id)
+                    current.id = ''; };
+            }, [id]);
+            return null;
+        }
+        return {
+            inject: ['slots'],
+            apply(ctx) {
+                layoutRef.get = () => { try {
+                    return ctx.get('layout');
+                }
+                catch {
+                    return null;
+                } };
+                sheet.ensure();
+                ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
+                    name: 'conversation.composer.dock',
+                    id: 'dsh-stat-cards-session',
+                    order: 9999,
+                    label: () => '',
+                }, Beacon));
+                const top = new MutationObserver((recs) => {
+                    for (const r of recs)
+                        for (const n of Array.from(r.addedNodes))
+                            if (n.nodeType === 1)
+                                scan(n);
+                    sweep();
+                });
+                top.observe(document.body, { childList: true });
+                // the speed data is fetched as the pointer reaches the pill, so it is usually in hand by the click
+                const warm = (e) => {
+                    const el = e.target;
+                    if (el && el.closest && el.closest('[data-composer-stat=activity]') && Date.now() - cache.at > 3000)
+                        void loadSteps();
+                    if (el && el.closest && el.closest('[data-composer-stat=usage]') && Date.now() - family.at > 3000)
+                        void Promise.all([loadFamily(), loadPeriod()]);
+                };
+                document.addEventListener('pointerover', warm, true);
+                // the pills' text changes while a turn runs: re-shorten on the next frame after any change
+                const pills = new MutationObserver(queuePills);
+                pills.observe(document.body, { childList: true, subtree: true, characterData: true });
+                syncPills();
+                scan(document);
+                ctx.effect(() => () => {
+                    top.disconnect();
+                    document.removeEventListener('pointerover', warm, true);
+                    pills.disconnect();
+                    if (pillFrame)
+                        cancelAnimationFrame(pillFrame);
+                    for (const b of Array.from(document.querySelectorAll(`[${SHORT}]`)))
+                        b.removeAttribute(SHORT);
+                    for (const [panel, w] of watchers) {
+                        w.mo.disconnect();
+                        w.stop();
+                        panel.removeAttribute('data-dsc');
+                        panel.querySelector(':scope > .dsc-card')?.remove();
+                    }
+                    watchers.clear();
+                    sheet.remove();
+                }, 'stat-cards: observers and styles');
+            },
+        };
+    },
+});
+
+// ===== src/parts/11-peak-hours.js
+"use strict";
+/*!
+ * peak-hours — DeepSeek's peak / off-peak pricing, shown before the model name.
+ *
+ * Only for DeepSeek's own providers: the ones Settings → 模型 won't let you delete (defined by dsh's
+ * base settings, or the account login), so a user-added gateway that happens to serve DeepSeek models
+ * gets no badge. The model trigger carries the session's provider as `data-provider`; this part only
+ * sets attributes on it, the badge itself is CSS (`::before` from `data-dpk-text`), so it never
+ * touches React's nodes. In the last hour before a switch the badge counts down to the second.
+ *
+ * Self-contained and meant to be easy to drop: delete this file and 11-peak-hours.scss, and the
+ * `data-provider` line on the model trigger is harmless on its own.
+ */
+part({
+    id: 'peak-hours',
+    factory(require, kit) {
+        const sheet = kit.sheet('peak-hours', CSS_PEAK_HOURS);
+        // ---------------------------------------------------------------- the schedule (hard-coded for now)
+        // Beijing time, Monday to Friday except China's statutory holidays: 9:00–12:00 and 14:00–18:00
+        // are peak; every other hour, weekends and holidays all day, is off-peak (half price).
+        const PEAK = [[9 * 60, 12 * 60], [14 * 60, 18 * 60]];
+        const COUNTDOWN_S = 60 * 60;
+        /** Statutory holiday days off (Beijing dates). Make-up working weekends don't matter: weekends are never peak. */
+        const HOLIDAYS = new Set([
+            // 2026
+            '2026-01-01', '2026-01-02', '2026-01-03',
+            '2026-02-15', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20', '2026-02-21', '2026-02-22', '2026-02-23',
+            '2026-04-04', '2026-04-05', '2026-04-06',
+            '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04', '2026-05-05',
+            '2026-06-19', '2026-06-20', '2026-06-21',
+            '2026-09-25', '2026-09-26', '2026-09-27',
+            '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04', '2026-10-05', '2026-10-06', '2026-10-07',
+            // 2027: add once the State Council publishes the arrangement
+        ]);
+        const BJ = 8 * 3600e3;
+        const DAY = 86400e3;
+        /** The Beijing calendar day that contains t: its midnight (as a UTC instant), date key and weekday. */
+        const bjDay = (t) => {
+            const local = t + BJ;
+            const mid = Math.floor(local / DAY) * DAY;
+            const d = new Date(mid);
+            const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+            return { start: mid - BJ, key, dow: d.getUTCDay() };
+        };
+        const workday = (day) => day.dow >= 1 && day.dow <= 5 && !HOLIDAYS.has(day.key);
+        /** Peak or not at t, and when that next changes. */
+        function phase(t) {
+            let day = bjDay(t);
+            // the boundaries from t on, day by day; a long holiday is at most a couple of weeks
+            for (let i = 0; i < 40; i++) {
+                if (workday(day)) {
+                    for (const [a, b] of PEAK) {
+                        const from = day.start + a * 60e3;
+                        const to = day.start + b * 60e3;
+                        if (t < from)
+                            return { peak: false, until: from };
+                        if (t < to)
+                            return { peak: true, until: to };
+                    }
+                }
+                day = bjDay(day.start + DAY + 1);
+            }
+            return { peak: false, until: Infinity };
+        }
+        const zh = { peak: '峰', off: '谷' };
+        const en = { peak: 'Peak', off: 'Off' };
+        const words = () => (/^zh/i.test(document.documentElement.lang || navigator.language || 'zh') ? zh : en);
+        const clock = (s) => {
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const r = s % 60;
+            const mm = String(m).padStart(h ? 2 : 1, '0');
+            return `${h ? `${h}:` : ''}${mm}:${String(r).padStart(2, '0')}`;
+        };
+        // ---------------------------------------------------------------- which providers are DeepSeek's own
+        // Settings → 模型 shows a delete button only for a provider written in the user's own settings layer
+        // and absent from dsh's base layer (or, for the account login, never); the rest are the official ones.
+        const FALLBACK = new Set(['deepseek-account', 'deepseek']);
+        let official = FALLBACK;
+        const hasPath = (v, path) => {
+            let cur = v;
+            for (const k of path) {
+                if (cur === null || typeof cur !== 'object' || !(k in cur))
+                    return false;
+                cur = cur[k];
+            }
+            return true;
+        };
+        async function loadOfficial(ctx) {
+            try {
+                const forms = ctx.get('configForms');
+                const listed = await ctx.remote.llm.listConfigurableProviders();
+                if (!listed?.ok || !forms?.describe)
+                    return;
+                const face = forms.describe();
+                await face.ensure?.();
+                const view = face.getSnapshot?.()?.view;
+                if (!view)
+                    return;
+                const byNs = new Map((view.namespaces || []).map((n) => [n.ns, n]));
+                const next = new Set();
+                for (const e of listed.value) {
+                    const path = e.settingsPath || [];
+                    const ns = byNs.get(e.settingsNs);
+                    if (!path.length || (ns && hasPath(ns.base, path)))
+                        next.add(e.provider);
+                }
+                // DeepSeek's own only: a provider dsh ships for another vendor isn't priced by this schedule
+                official = new Set([...next].filter((id) => FALLBACK.has(id)));
+            }
+            catch { /* keep the last answer */ }
+        }
+        // ---------------------------------------------------------------- the badge
+        const TRIGGER = '.dmd-mtrigger';
+        const ATTRS = ['data-dpk', 'data-dpk-text'];
+        function paint() {
+            const now = Date.now();
+            const ph = phase(now);
+            const left = Math.max(0, Math.ceil((ph.until - now) / 1000));
+            const w = words();
+            const kind = ph.peak ? 'peak' : 'off';
+            const text = left <= COUNTDOWN_S ? `${w[kind]} ${clock(left)}` : w[kind];
+            for (const el of document.querySelectorAll(TRIGGER)) {
+                const on = official.has(el.getAttribute('data-provider') || '');
+                if (!on) {
+                    for (const a of ATTRS)
+                        el.removeAttribute(a);
+                    continue;
+                }
+                if (el.getAttribute('data-dpk') !== kind)
+                    el.setAttribute('data-dpk', kind);
+                if (el.getAttribute('data-dpk-text') !== text)
+                    el.setAttribute('data-dpk-text', text);
+                el.toggleAttribute('data-dpk-soon', left <= COUNTDOWN_S);
+            }
+        }
+        return {
+            inject: ['remote', 'remote.llm'],
+            apply(ctx) {
+                sheet.ensure();
+                loadOfficial(ctx).then(paint);
+                // the badge follows the clock and any provider switch: one cheap pass a second
+                const tick = setInterval(paint, 1000);
+                const reload = setInterval(() => loadOfficial(ctx), 5 * 60e3);
+                const unsub = kit.dom.subscribe((recs) => { if (kit.dom.mounts(recs, TRIGGER))
+                    paint(); });
+                paint();
+                ctx.effect(() => () => {
+                    clearInterval(tick);
+                    clearInterval(reload);
+                    unsub();
+                    for (const el of document.querySelectorAll(TRIGGER))
+                        for (const a of [...ATTRS, 'data-dpk-soon'])
+                            el.removeAttribute(a);
+                    sheet.remove();
+                }, 'peak-hours: clock and badge');
+            },
+        };
+    },
+});
+
+// ===== src/parts/12-usage-details.js
+"use strict";
+/*!
+ * usage-details — the "查看详情" dialog behind the Token 用量 card.
+ *
+ * A modal over the page rather than a jump to the profile page: today / 7 days / this month / all time,
+ * the last 30 days as bars (hover a day to read it), this month's token mix and its top models. The
+ * numbers come from dsh-profile-stats' snapshot (the same request the card already makes), so it only
+ * opens when that plugin is installed; a link at the bottom still leads to the full profile page.
+ *
+ * stat-cards calls kit.usageDetails.open(snapshot, openProfile); nothing else depends on this part.
+ */
+part({
+    id: 'usage-details',
+    factory(require, kit) {
+        const sheet = kit.sheet('usage-details', CSS_USAGE_DETAILS);
+        const SVG = 'http://www.w3.org/2000/svg';
+        const zh = () => /^zh/i.test(document.documentElement.lang || navigator.language || '');
+        const T = (k) => {
+            const d = {
+                title: ['Token 用量详情', 'Token usage'],
+                close: ['关闭', 'Close'],
+                today: ['今日', 'Today'],
+                week: ['近 7 天', 'Last 7 days'],
+                month: ['本月', 'This month'],
+                all: ['累计', 'All time'],
+                days30: ['近 30 天', 'Last 30 days'],
+                avg: ['日均', 'Daily avg'],
+                peakDay: ['最高', 'Peak'],
+                mix: ['本月构成', 'This month by kind'],
+                read: ['缓存读取', 'Cache read'],
+                unc: ['未缓存输入', 'Uncached input'],
+                write: ['缓存写入', 'Cache write'],
+                out: ['输出', 'Output'],
+                models: ['本月模型', 'Models this month'],
+                profile: ['打开个人主页', 'Open profile'],
+                empty: ['还没有用量记录', 'No usage yet'],
+            };
+            return d[k][zh() ? 0 : 1];
+        };
+        const el = (tag, cls, text) => {
+            const e = document.createElement(tag);
+            if (cls)
+                e.className = cls;
+            if (text !== undefined)
+                e.textContent = text;
+            return e;
+        };
+        const compact = (n) => {
+            const a = Math.abs(n);
+            if (a >= 1e9)
+                return `${(n / 1e9).toFixed(2)}B`;
+            if (a >= 1e6)
+                return `${(n / 1e6).toFixed(2)}M`;
+            if (a >= 1e3)
+                return `${(n / 1e3).toFixed(1)}K`;
+            return String(Math.round(n));
+        };
+        const full = (n) => Math.round(n).toLocaleString('en-US');
+        const p2 = (n) => String(n).padStart(2, '0');
+        const keyOf = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+        const dayLabel = (key) => {
+            const [, m, d] = key.split('-').map(Number);
+            return zh() ? `${m}月${d}日` : `${m}/${d}`;
+        };
+        const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+        let open = null;
+        function close() {
+            if (!open)
+                return;
+            open.off();
+            open.root.remove();
+            open = null;
+        }
+        function stat(label, v) {
+            const c = el('div', 'dud-stat');
+            c.title = `${full(v)} tok`;
+            c.append(el('span', 'k', label));
+            const val = el('span', 'v', compact(v));
+            val.append(el('i', undefined, 'tok'));
+            c.append(val);
+            return c;
+        }
+        function chart(days, todayKey) {
+            const box = el('div', 'dud-chart');
+            const head = el('div', 'dud-chart-head');
+            const left = el('span', 'k', T('days30'));
+            const right = el('span', 'v');
+            head.append(left, right);
+            const max = Math.max(1, ...days.map((d) => d.tokens));
+            const active = days.filter((d) => d.tokens > 0);
+            const avg = active.length ? days.reduce((s, d) => s + d.tokens, 0) / days.length : 0;
+            const peak = days.reduce((a, d) => (d.tokens > a.tokens ? d : a), days[0]);
+            const idle = () => { right.textContent = `${T('avg')} ${compact(avg)} · ${T('peakDay')} ${compact(peak.tokens)}`; };
+            idle();
+            const W = 520;
+            const H = 96;
+            const gap = 3;
+            const bw = (W - gap * (days.length - 1)) / days.length;
+            const svg = document.createElementNS(SVG, 'svg');
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            svg.setAttribute('preserveAspectRatio', 'none');
+            svg.classList.add('dud-bars');
+            days.forEach((d, i) => {
+                const g = document.createElementNS(SVG, 'g');
+                const x = i * (bw + gap);
+                const hit = document.createElementNS(SVG, 'rect');
+                hit.setAttribute('x', String(x));
+                hit.setAttribute('y', '0');
+                hit.setAttribute('width', String(bw));
+                hit.setAttribute('height', String(H));
+                hit.setAttribute('class', 'hit');
+                const h = d.tokens > 0 ? Math.max(2, (d.tokens / max) * (H - 2)) : 1;
+                const bar = document.createElementNS(SVG, 'rect');
+                bar.setAttribute('x', String(x));
+                bar.setAttribute('y', String(H - h));
+                bar.setAttribute('width', String(bw));
+                bar.setAttribute('height', String(h));
+                bar.setAttribute('rx', '2');
+                bar.setAttribute('class', `bar${d.key === todayKey ? ' today' : ''}${d.tokens > 0 ? '' : ' none'}`);
+                g.append(hit, bar);
+                g.addEventListener('mouseenter', () => { g.classList.add('on'); right.textContent = `${dayLabel(d.key)} · ${compact(d.tokens)} tok`; });
+                g.addEventListener('mouseleave', () => { g.classList.remove('on'); idle(); });
+                svg.append(g);
+            });
+            const axis = el('div', 'dud-axis');
+            axis.append(el('span', undefined, dayLabel(days[0].key)), el('span', undefined, dayLabel(days[days.length - 1].key)));
+            box.append(head, svg, axis);
+            return box;
+        }
+        function mix(month) {
+            const sum = { read: 0, unc: 0, write: 0, out: 0 };
+            for (const e of month) {
+                sum.read += num(e.cacheReadTokens);
+                sum.unc += num(e.inputTokens);
+                sum.write += num(e.cacheWriteTokens);
+                sum.out += num(e.outputTokens);
+            }
+            const parts = ['read', 'unc', 'write', 'out'].map((k) => ({ k, v: sum[k] })).filter((p) => p.v > 0);
+            const total = parts.reduce((s, p) => s + p.v, 0);
+            if (!total)
+                return null;
+            const box = el('div', 'dud-sec');
+            box.append(el('div', 'dud-sec-head', T('mix')));
+            const bar = el('div', 'dud-mixbar');
+            for (const p of parts) {
+                const seg = el('i');
+                seg.dataset.tone = p.k;
+                seg.style.flexGrow = String(p.v);
+                seg.title = `${T(p.k)} ${full(p.v)} tok`;
+                bar.append(seg);
+            }
+            const legend = el('div', 'dud-legend');
+            for (const p of parts) {
+                const row = el('div', 'dud-lg');
+                row.dataset.tone = p.k;
+                row.title = `${full(p.v)} tok`;
+                row.append(el('span', 'k', T(p.k)), el('span', 'v', compact(p.v)), el('span', 'pct', `${Math.round((p.v / total) * 100)}%`));
+                legend.append(row);
+            }
+            box.append(bar, legend);
+            return box;
+        }
+        function models(month) {
+            const by = {};
+            for (const e of month)
+                for (const [m, v] of Object.entries(e.byModel || {}))
+                    by[m] = (by[m] || 0) + num(v);
+            const list = Object.entries(by).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+            if (!list.length)
+                return null;
+            const top = list.slice(0, 5);
+            const rest = list.slice(5).reduce((s, [, v]) => s + v, 0);
+            if (rest > 0)
+                top.push([zh() ? '其他' : 'Other', rest]);
+            const max = top[0][1];
+            const box = el('div', 'dud-sec');
+            box.append(el('div', 'dud-sec-head', T('models')));
+            for (const [m, v] of top) {
+                const row = el('div', 'dud-model');
+                row.title = `${full(v)} tok`;
+                const name = el('span', 'nm', m);
+                const track = el('span', 'track');
+                const fill = el('i');
+                fill.style.width = `${Math.max(2, (v / max) * 100)}%`;
+                track.append(fill);
+                row.append(name, track, el('span', 'v', compact(v)));
+                box.append(row);
+            }
+            return box;
+        }
+        function show(snap, openProfile) {
+            close();
+            sheet.ensure();
+            const daily = Array.isArray(snap?.daily) ? snap.daily : [];
+            const byKey = new Map();
+            for (const e of daily)
+                byKey.set(String(e?.date ?? e?.day ?? ''), e);
+            const now = new Date();
+            const todayKey = keyOf(now);
+            const monthKey = todayKey.slice(0, 7);
+            const days = [];
+            for (let i = 29; i >= 0; i--) {
+                const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+                const key = keyOf(d);
+                days.push({ key, tokens: num(byKey.get(key)?.tokens) });
+            }
+            const month = daily.filter((e) => String(e?.date ?? '').startsWith(monthKey));
+            const sumOf = (list) => list.reduce((s, e) => s + num(e?.tokens), 0);
+            const week = days.slice(-7).reduce((s, d) => s + d.tokens, 0);
+            const all = num(snap?.totals?.tokens) || sumOf(daily);
+            const root = el('div', 'dud-layer notranslate');
+            root.setAttribute('translate', 'no');
+            const dlg = el('div', 'dud-dialog');
+            dlg.setAttribute('role', 'dialog');
+            dlg.setAttribute('aria-modal', 'true');
+            dlg.setAttribute('aria-label', T('title'));
+            const head = el('div', 'dud-head');
+            head.append(el('span', 'dud-title', T('title')));
+            const x = el('button', 'dud-x');
+            x.setAttribute('type', 'button');
+            x.setAttribute('aria-label', T('close'));
+            x.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+            x.addEventListener('click', close);
+            head.append(x);
+            const stats = el('div', 'dud-stats');
+            stats.append(stat(T('today'), num(byKey.get(todayKey)?.tokens)), stat(T('week'), week), stat(T('month'), sumOf(month)), stat(T('all'), all));
+            dlg.append(head, stats);
+            if (daily.length) {
+                dlg.append(chart(days, todayKey));
+                const mx = mix(month);
+                const md = models(month);
+                if (mx || md) {
+                    const cols = el('div', 'dud-cols');
+                    if (mx)
+                        cols.append(mx);
+                    if (md)
+                        cols.append(md);
+                    dlg.append(cols);
+                }
+            }
+            else {
+                dlg.append(el('div', 'dud-empty', T('empty')));
+            }
+            if (openProfile) {
+                const foot = el('div', 'dud-foot');
+                const link = el('button', 'dud-link', `${T('profile')} →`);
+                link.setAttribute('type', 'button');
+                link.addEventListener('click', () => { close(); openProfile(); });
+                foot.append(link);
+                dlg.append(foot);
+            }
+            root.append(dlg);
+            root.addEventListener('mousedown', (e) => { if (e.target === root)
+                close(); });
+            const onKey = (e) => { if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                close();
+            } };
+            document.addEventListener('keydown', onKey, true);
+            document.body.append(root);
+            x.focus({ preventScroll: true });
+            open = { root, off: () => document.removeEventListener('keydown', onKey, true) };
+        }
+        return {
+            inject: [],
+            apply(ctx) {
+                kit.usageDetails = { open: show, close };
+                ctx.effect(() => () => { close(); sheet.remove(); if (kit.usageDetails?.open === show)
+                    delete kit.usageDetails; }, 'usage-details: dialog');
             },
         };
     },

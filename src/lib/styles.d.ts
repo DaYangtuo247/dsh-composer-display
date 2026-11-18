@@ -13,3 +13,5 @@ declare const CSS_SMOOTH_CARET: string
 declare const CSS_TO_BOTTOM: string
 declare const CSS_STACK_CARDS: string
 declare const CSS_STAT_CARDS: string
+declare const CSS_PEAK_HOURS: string
+declare const CSS_USAGE_DETAILS: string

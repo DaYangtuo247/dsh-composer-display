@@ -1,0 +1,28 @@
+/* peak / off-peak before the model name: a soft tinted capsule, red for peak and green for off-peak */
+.dmd-mtrigger[data-dpk]::before {
+  content: attr(data-dpk-text);
+  order: -1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-right: 2px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.dmd-mtrigger[data-dpk=peak]::before {
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 10%, transparent);
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 80%, var(--dsw-alias-label-secondary));
+}
+
+.dmd-mtrigger[data-dpk=off]::before {
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 11%, transparent);
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 82%, var(--dsw-alias-label-secondary));
+}
