@@ -1,3 +1,4 @@
+@use "popover" as pop;
 .dmd-trigger {
   display: inline-flex;
   align-items: center;
@@ -55,16 +56,9 @@
   font-size: 12px;
   line-height: 18px;
   color: var(--dsw-alias-label-secondary);
-  animation: dmd-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform-origin: bottom left;
+  @include pop.pop-in(dmd-in, bottom left);
 }
 
-@keyframes dmd-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .dmd-pop {
     animation: none;
@@ -1041,4 +1035,18 @@
   .dmd-mpop .dmd-mfoot .dmd-track .stop i {
     transition: none;
   }
+}
+
+/* ---- header: the source's name after a model glyph, in the popovers' shared header style ---- */
+.dmd-mpop .dmd-mhead {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.dmd-mpop .dmd-mhead::before {
+  @include pop.head-icon(pop.$icon-model);
+}
+.dmd-mpop .dmd-mhead .src {
+  flex: 1 1 auto;
+  min-width: 0;
+  @include pop.head-label;
 }

@@ -1,3 +1,4 @@
+@use "popover" as pop;
 .dmm-trigger {
   display: inline-flex;
   align-items: center;
@@ -55,16 +56,9 @@
   font-size: 12px;
   line-height: 18px;
   color: var(--dsw-alias-label-secondary);
-  animation: dmm-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform-origin: bottom right;
+  @include pop.pop-in(dmm-in, bottom right);
 }
 
-@keyframes dmm-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .dmm-pop {
     animation: none;
@@ -389,4 +383,18 @@
 /* a switch in flight changes nothing but the check: rows keep their colour while they're briefly inert */
 .dmm-pop .dmm-item:disabled {
   opacity: 1;
+}
+
+/* ---- header: a mode glyph before the title, in the popovers' shared header style ---- */
+.dmm-pop .dmm-mhead {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.dmm-pop .dmm-mhead::before {
+  @include pop.head-icon(pop.$icon-mode);
+}
+.dmm-pop .dmm-mhead > span:first-of-type {
+  flex: 1 1 auto;
+  min-width: 0;
+  @include pop.head-label;
 }

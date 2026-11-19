@@ -1,3 +1,4 @@
+@use "popover" as pop;
 /* peak / off-peak before the model name: a soft tinted tag, red for peak and green for off-peak */
 .dmd-mtrigger > .dmd-pre:not([data-dpk]) {
   display: none;
@@ -53,19 +54,13 @@
   line-height: 18px;
   white-space: nowrap;
   pointer-events: none;
-  animation: dpk-in 0.14s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @include pop.pop-in(dpk-in, bottom center);
 }
 
 .dpk-tip[data-kind=off] {
   --dpk-tone: var(--dsw-alias-state-success-primary, #30a46c);
 }
 
-@keyframes dpk-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-}
 
 .dpk-title {
   display: flex;
@@ -158,4 +153,8 @@
 
 .dpk-big[data-lead1] {
   margin-left: -2.4px;
+}
+
+.dpk-title-l {
+  @include pop.head-label;
 }

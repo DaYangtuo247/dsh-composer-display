@@ -15,3 +15,4 @@ declare const CSS_STACK_CARDS: string
 declare const CSS_STAT_CARDS: string
 declare const CSS_PEAK_HOURS: string
 declare const CSS_USAGE_DETAILS: string
+declare const CSS_CONTEXT_PANEL: string

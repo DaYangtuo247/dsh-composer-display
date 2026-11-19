@@ -1,0 +1,27 @@
+@use "popover" as pop;
+/* The composer's context panel (dsh's ContextMeter) opens leftward: its right edge on the chip's right
+   edge, growing toward the left. Only the horizontal placement changes; dsh's vertical choices
+   (above, else below, else as tall as the window) stay as they are. */
+[role='dialog'][class*='_panel'][style*='position-anchor: --dsh-context'] {
+  left: 12px;
+  right: max(12px, anchor(right));
+  justify-self: end;
+  position-try-fallbacks: --dsh-context-opposite, --dcx-tall, --dsh-context-viewport;
+  @include pop.pop-in(dcx-in, bottom right);
+}
+
+@position-try --dcx-tall {
+  position-area: none;
+  top: max(12px, var(--dsh-frame-overlay-top, 12px));
+  bottom: 12px;
+  left: 12px;
+  right: max(12px, anchor(right));
+  margin: 0;
+  align-self: safe start;
+  justify-self: end;
+}
+
+/* header: a context glyph first, like the other popovers along the bottom line */
+[role='dialog'][class*='_panel'][style*='position-anchor: --dsh-context'] > [class*='_header']::before {
+  @include pop.head-icon(pop.$icon-context);
+}

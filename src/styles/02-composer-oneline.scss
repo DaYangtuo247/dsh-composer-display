@@ -1,3 +1,4 @@
+@use "popover" as pop;
 /* one-row composer (Claude style): [+] [input] [send] in the card, mode / model / stats on one line below */
 [class*=_root]:has(> [data-composer-card]) {
   display: grid !important;
@@ -184,16 +185,9 @@ body:has([data-composer-dock] > :not([data-slot]) button[aria-haspopup=dialog][a
 
 /* …then opens like the mode and model menus beside it (dsh's panel has no animation of its own) */
 [role=dialog][data-dco-placed] {
-  animation: dco-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform-origin: bottom right;
+  @include pop.pop-in(dco-in, bottom right);
 }
 
-@keyframes dco-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   [role=dialog][data-dco-placed] {
     animation: none;

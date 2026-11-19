@@ -1,3 +1,4 @@
+@use "popover" as pop;
 /* The two stat dialogs under the composer (会话统计, Token 用量), redrawn as compact cards by
    parts/10-stat-cards.ts. The pills that open them are not touched. */
 /* dsh's own rows must never show first: until the card is drawn (the part marks the panel the moment it
@@ -11,7 +12,8 @@
   width: 296px !important;
   box-sizing: border-box;
   padding: 14px 16px !important;
-  /* background, blur, radius and shadow stay dsh's own */
+  /* background, blur, radius and shadow stay dsh's own; opens like the other popovers on the bottom line */
+  @include pop.pop-in(dsc-in, bottom left);
 }
 
 [role=dialog][data-dsc] [class*=_title] {
