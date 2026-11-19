@@ -122,10 +122,14 @@ part({
           if (keepOpen) return
           setOpen(false)
           btnRef.current?.focus()
+          return true
         } catch (e) { setErr(String(e?.message || e)) } finally {
-          // by now the directory reports the new choice (or the old one after a failure), so nothing jumps back
-          setQuiet(false); setOptEffort(null); setOptModel(null)
+          setQuiet(false)
+          // a model switch closes the menu; an effort switch keeps the knob where it went until the directory
+          // reports that level too (the effect below), so it never jumps back for a frame
+          if (!keepOpen) { setOptEffort(null); setOptModel(null) }
         }
+        return false
       }
       const pickModel = (g, m) => {
         if (cur && g.id === cur.provider && m.id === cur.model) { setOpen(false); return }
@@ -135,11 +139,38 @@ part({
         setOptModel(`${g.id}/${m.id}`)
         pick({ provider: g.id, model: m.id, ...(keep ? { reasoningEffort: keep } : {}) })
       }
-      const pickEffort = (e) => {
-        if (!cur || e.id === (optEffort ?? curEffort)) { setPane('root'); return }
-        setOptEffort(e.id)
-        pick({ provider: cur.provider, model: cur.model, reasoningEffort: e.id }, true)
+      // an effort change: the knob moves at once; the switch itself goes out after `delay` ms of quiet (the
+      // wheel sends one switch for a run of notches), or waits for one already on its way and sends the latest
+      const target = useRef(null)
+      const commitT = useRef(null)
+      const commitEffort = () => {
+        commitT.current = null
+        const { cur, busy, pick } = live.current
+        const id = target.current
+        if (!cur || !id) return
+        if (busy) { commitT.current = setTimeout(commitEffort, 120); return }
+        if (id === cur.reasoningEffort) return
+        pick({ provider: cur.provider, model: cur.model, reasoningEffort: id }, true).then((ok) => {
+          if (!ok) { target.current = null; setOptEffort(null) }
+        })
       }
+      const pickEffort = (e, delay = 0) => {
+        if (!cur) return
+        if (e.id === (target.current ?? optEffort ?? curEffort)) { if (!delay) setPane('root'); return }
+        target.current = e.id
+        setOptEffort(e.id)
+        clearTimeout(commitT.current)
+        commitT.current = setTimeout(commitEffort, delay)
+      }
+      // the directory caught up: drop the optimistic level (or after 4 s, whatever it says)
+      useEffect(() => {
+        if (optEffort == null) return undefined
+        if (optEffort === curEffort && !busy && !commitT.current) { target.current = null; setOptEffort(null); return undefined }
+        const t = setTimeout(() => { if (!commitT.current) { target.current = null; setOptEffort(null) } }, 4000)
+        return () => clearTimeout(t)
+      }, [optEffort, curEffort, busy])
+      useEffect(() => () => clearTimeout(commitT.current), [])
+      const calm = quiet || optEffort != null
 
       const place = useCallback(() => {
         const el = btnRef.current
@@ -160,7 +191,37 @@ part({
 
       // latest pane state for the open-menu listeners: subscribe once per open / close, not per render
       const live = useRef(null)
-      live.current = { pane, moreGroups, pickModel }
+      live.current = { pane, moreGroups, pickModel, efforts, shownEffort: target.current ?? optEffort ?? curEffort, pickEffort, cur, busy, pick }
+
+      // the mouse wheel over the effort capsule steps one level per notch (a trackpad's small deltas add up
+      // to one); up / right is a higher level. Native and non-passive, so the page doesn't scroll meanwhile.
+      // a callback ref: the capsule mounts after the menu is placed, so attach whenever it appears
+      const wheelOff = useRef<null | (() => void)>(null)
+      const trackRef = useCallback((el: HTMLElement | null) => {
+        wheelOff.current?.()
+        wheelOff.current = null
+        if (!el) return
+        let acc = 0
+        let last = 0
+        const onWheel = (e: WheelEvent) => {
+          e.preventDefault()
+          const { efforts, shownEffort, pickEffort } = live.current
+          if (!efforts.length) return
+          const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : -e.deltaY
+          const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1
+          acc += d * unit
+          const now = performance.now()
+          if (Math.abs(acc) < 40 || now - last < 60) return
+          const dir = acc > 0 ? 1 : -1
+          acc = 0
+          last = now
+          const at = Math.max(0, efforts.findIndex((x) => x.id === shownEffort))
+          const next = efforts[at + dir]
+          if (next) pickEffort(next, 220)
+        }
+        el.addEventListener('wheel', onWheel, { passive: false })
+        wheelOff.current = () => el.removeEventListener('wheel', onWheel)
+      }, [])
 
       useEffect(() => {
         if (!open) return undefined
@@ -184,7 +245,7 @@ part({
       const name = curModel ? curModel.name : (cur ? cur.model : t('m.pick'))
       const full = effortName && curModel ? `${name} · ${effortName}` : name
       const row = (key: string, { on, onClick, label, sub = null, right = null, num = 0, cls = '' }: ModelRowProps) => h('button', {
-        key, type: 'button', role: 'menuitemradio', 'aria-checked': !!on, disabled: busy && !quiet,
+        key, type: 'button', role: 'menuitemradio', 'aria-checked': !!on, disabled: busy && !calm,
         className: `dmd-mrow${on ? ' on' : ''} ${cls}`, onClick,
       },
         h('span', { className: 'lbl' }, label),
@@ -215,7 +276,7 @@ part({
         body = h(React.Fragment, null,
           h('div', { className: 'dmd-mhead' },
             h('span', { className: 'src' }, topGroup ? topGroup.label : t('m.title')),
-            total > top.length ? h('button', { type: 'button', className: 'dmd-mmore', disabled: busy && !quiet, onClick: () => setPane('more'), title: t('m.more') },
+            total > top.length ? h('button', { type: 'button', className: 'dmd-mmore', disabled: busy && !calm, onClick: () => setPane('more'), title: t('m.more') },
               h('span', null, t('m.moreShort')), h(Chevron)) : null),
           top.length ? h('div', { className: 'dmd-mlist' }, top.map((m) => row(m.id, { on: optModel ? optModel === `${topGroup.id}/${m.id}` : !!curModel && m === curModel, onClick: () => pickModel(topGroup, m), label: h(React.Fragment, null, h('span', { className: 'nm' }, m.name), badge(m)), cls: 'card' })))
             : h('div', { className: 'dmd-note' }, st?.status === 'loading' || !st ? t('m.loading') : t('m.empty')),
@@ -231,10 +292,10 @@ part({
                 // every level name sits in the same cell, so the capsule keeps its width when the level changes
                 h('span', { className: 'cap', title: t('m.effort') }, t('m.effortShort')),
                 // a capsule: a dot per level, the stretch up to the current one filled, a white knob on it
-                h('div', { className: 'dmd-track', role: 'radiogroup', 'aria-label': t('m.effort'), style: { '--dmd-n': String(n), '--dmd-at': pos(at) } },
+                h('div', { ref: trackRef, className: 'dmd-track', role: 'radiogroup', 'aria-label': t('m.effort'), style: { '--dmd-n': String(n), '--dmd-at': pos(at) } },
                   h('i', { className: 'fill', 'aria-hidden': true }),
                   efforts.map((e, i) => h('button', {
-                    key: e.id, type: 'button', role: 'menuitemradio', 'aria-checked': i === at, 'aria-label': e.name, disabled: busy && !quiet,
+                    key: e.id, type: 'button', role: 'menuitemradio', 'aria-checked': i === at, 'aria-label': e.name, disabled: busy && !calm,
                     className: `stop${i === at ? ' on' : ''}${i < at ? ' lit' : ''}`, title: e.description ? `${e.name} — ${e.description}` : e.name,
                     style: { '--dmd-p': pos(i) },
                     onClick: () => pickEffort(e),
@@ -242,7 +303,7 @@ part({
                   h('i', { className: 'knob', 'aria-hidden': true, style: { '--dmd-p': pos(at) } })),
                 h('span', { className: 'cur', 'aria-live': 'polite' }, efforts.map((e, i) => h('span', { key: e.id, className: i === at ? 'on' : '', 'aria-hidden': i !== at }, e.name))))
             })() : null) : null,
-          efforts.length && !inlineEffort ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy && !quiet, onClick: () => setPane('effort') },
+          efforts.length && !inlineEffort ? h('button', { type: 'button', className: 'dmd-mrow nav', disabled: busy && !calm, onClick: () => setPane('effort') },
             h('span', { className: 'lbl' }, t('m.effort')), h('span', { className: 'val' }, effortName), h(Chevron)) : null,
           null)
       }
@@ -265,7 +326,7 @@ part({
           style: { left: pos.left, bottom: pos.bottom, width: pos.width, maxHeight: pos.maxH },
         },
           body,
-          busy && !quiet ? h('div', { className: 'dmd-note' }, t('busy')) : null,
+          busy && !calm ? h('div', { className: 'dmd-note' }, t('busy')) : null,
           err || st?.error ? h('div', { className: 'dmd-note err' }, fmt(t('m.failed'), { msg: err || st.error })) : null)) : null)
     }
 

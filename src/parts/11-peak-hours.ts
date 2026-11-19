@@ -64,14 +64,18 @@ part({
     }
 
     const zh = {
-      peak: '峰', off: '谷', peakLong: '高峰时段', offLong: '空闲时段',
-      toOff: '距空闲还有', toPeak: '距高峰还有', at: '{when} 切换',
-      today: '', tomorrow: '明天 ', wd: '周日 ,周一 ,周二 ,周三 ,周四 ,周五 ,周六 ', d: '天', h: '小时', m: '分', s: '秒',
+      peak: '峰', off: '谷', title: '峰谷时段',
+      toOff: '距空闲还有', toPeak: '距高峰还有', day: '天',
+      at: '{when} 切换',
+      peakLong: '高峰', offLong: '空闲',
+      today: '今天 ', tomorrow: '明天 ', wd: '周日 ,周一 ,周二 ,周三 ,周四 ,周五 ,周六 ',
     }
     const en = {
-      peak: 'Peak', off: 'Off', peakLong: 'Peak hours', offLong: 'Off-peak',
-      toOff: 'Off-peak in', toPeak: 'Peak in', at: 'until {when}',
-      today: '', tomorrow: 'tomorrow ', wd: 'Sun ,Mon ,Tue ,Wed ,Thu ,Fri ,Sat ', d: 'd', h: 'h', m: 'm', s: 's',
+      peak: 'Peak', off: 'Off', title: 'Peak / off-peak',
+      toOff: 'Off-peak in', toPeak: 'Peak in', day: 'd',
+      at: 'switches {when}',
+      peakLong: 'Peak', offLong: 'Off-peak',
+      today: '', tomorrow: 'Tmrw ', wd: 'Sun ,Mon ,Tue ,Wed ,Thu ,Fri ,Sat ',
     }
     const words = () => (/^zh/i.test(document.documentElement.lang || navigator.language || 'zh') ? zh : en)
     const clock = (s: number) => {
@@ -82,20 +86,12 @@ part({
       return `${h ? `${h}:` : ''}${mm}:${String(r).padStart(2, '0')}`
     }
 
-    /** The time left, spelled out: 1 小时 55 分 34 秒 (1h 55m 34s); a day count first past 24 hours. */
-    const longLeft = (s: number) => {
-      const w = words()
-      const sp = w === zh ? ' ' : ''
+    /** The time left as the card's big number (h:mm:ss) and, past a day, the day count before it. */
+    const leftParts = (s: number) => {
       const d = Math.floor(s / 86400)
-      const h = Math.floor((s % 86400) / 3600)
-      const m = Math.floor((s % 3600) / 60)
-      const r = s % 60
-      const out: string[] = []
-      if (d) out.push(`${d}${sp}${w.d}`)
-      if (d || h) out.push(`${h}${sp}${w.h}`)
-      out.push(`${d || h ? String(m).padStart(2, '0') : m}${sp}${w.m}`)
-      out.push(`${String(r).padStart(2, '0')}${sp}${w.s}`)
-      return out.join(' ')
+      const rest = s % 86400
+      const hms = `${Math.floor(rest / 3600)}:${String(Math.floor((rest % 3600) / 60)).padStart(2, '0')}:${String(rest % 60).padStart(2, '0')}`
+      return { d, hms }
     }
     /** When the next switch happens, in Beijing time: 今天 12:00 / 明天 09:00 / 周一 09:00. */
     const whenOf = (until: number, now: number) => {
@@ -118,10 +114,17 @@ part({
       const ph = phase(now)
       const left = Math.max(0, Math.ceil((ph.until - now) / 1000))
       tip.dataset.kind = ph.peak ? 'peak' : 'off'
-      // a header (the period, and when it ends on the right), then the time left
-      tip.querySelector('.t')!.textContent = ph.peak ? w.peakLong : w.offLong
-      tip.querySelector('.w')!.textContent = Number.isFinite(ph.until) ? w.at.replace('{when}', whenOf(ph.until, now)) : ''
-      tip.querySelector('.l')!.textContent = `${ph.peak ? w.toOff : w.toPeak} ${Number.isFinite(left) ? longLeft(left) : '—'}`
+      // the 会话统计 card's layout, kept to what matters: title row with the period as a tag, the time left and when it switches
+      const q = (c: string) => tip!.querySelector(c) as HTMLElement
+      const lp = Number.isFinite(left) ? leftParts(left) : null
+      q('.dpk-cap').textContent = ph.peak ? w.toOff : w.toPeak
+      q('.dpk-num').textContent = lp ? lp.hms : '—'
+      q('.dpk-days').textContent = lp && lp.d ? `${lp.d}` : ''
+      q('.dpk-dayu').textContent = lp && lp.d ? w.day : ''
+      // a tabular "1" sits centred in a full digit's width, so it starts visibly right of the caption above
+      q('.dpk-big').toggleAttribute('data-lead1', (lp ? (lp.d ? String(lp.d) : lp.hms) : '').startsWith('1'))
+      q('.dpk-title-r').textContent = ph.peak ? w.peakLong : w.offLong
+      q('.dpk-when').textContent = Number.isFinite(ph.until) ? w.at.replace('{when}', whenOf(ph.until, now)) : ''
       const r = tipFor.getBoundingClientRect()
       const tw = tip.offsetWidth
       const x = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, window.innerWidth - tw - 8))
@@ -134,12 +137,10 @@ part({
         tip.className = 'dpk-tip notranslate'
         tip.setAttribute('translate', 'no')
         tip.setAttribute('role', 'tooltip')
-        const head = document.createElement('div')
-        head.className = 'h'
-        for (const c of ['t', 'w']) { const e = document.createElement('span'); e.className = c; head.append(e) }
-        const l = document.createElement('div')
-        l.className = 'l'
-        tip.append(head, l)
+        const w = words()
+        tip.innerHTML = `<div class="dpk-title"><span class="dpk-title-l"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.2l2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></span><span class="dpk-title-r"></span></div>`
+          + `<div class="dpk-head"><div class="dpk-head-l"><span class="dpk-cap"></span><div class="dpk-big"><span class="dpk-days"></span><small class="dpk-dayu"></small><span class="dpk-num"></span></div></div><span class="dpk-when"></span></div>`
+        ;(tip.querySelector('.dpk-title-l > span') as HTMLElement).textContent = w.title
         document.body.append(tip)
       }
       tipFor = badge

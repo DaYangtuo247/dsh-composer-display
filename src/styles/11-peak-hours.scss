@@ -30,61 +30,132 @@
   color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 82%, var(--dsw-alias-label-secondary));
 }
 
-/* hover: the period with when it ends on one line, the time left under it */
+/* hover: a small card built like the 会话统计 card beside it — same surface, width and padding, a title row
+   (icon + name, a quiet note on the right), a caption over a 20px number, a rule, a label-over-value grid */
 .dpk-tip {
+  --dpk-tone: var(--dsw-alias-state-error-primary, #e5484d);
   position: fixed;
   z-index: 1100;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 7px 11px 8px;
-  border-radius: 10px;
+  gap: 10px;
+  min-width: 232px;
+  padding: 12px 14px 13px;
+  border-radius: var(--dsw-radius-lg, 16px);
   background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2, #fff));
   backdrop-filter: var(--dsw-menu-backdrop-filter);
   -webkit-backdrop-filter: var(--dsw-menu-backdrop-filter);
+  --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
   box-shadow: var(--dsw-elevation-prominent, 0 8px 28px rgba(0, 0, 0, 0.18));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
   white-space: nowrap;
   pointer-events: none;
-  animation: dpk-in 0.12s ease-out both;
+  animation: dpk-in 0.14s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.dpk-tip[data-kind=off] {
+  --dpk-tone: var(--dsw-alias-state-success-primary, #30a46c);
 }
 
 @keyframes dpk-in {
   from {
     opacity: 0;
-    transform: translateY(3px);
+    transform: translateY(4px) scale(0.98);
   }
 }
 
-.dpk-tip .h {
+.dpk-title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dpk-title-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dpk-title-l svg {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dpk-title-r {
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 16px;
+  background: color-mix(in srgb, var(--dpk-tone) 10%, transparent);
+  color: color-mix(in srgb, var(--dpk-tone) 85%, var(--dsw-alias-label-secondary));
+}
+
+.dpk-head {
+  display: flex;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
+}
+
+.dpk-head-l {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dpk-when {
+  padding-bottom: 1px;
   font-size: 11.5px;
   line-height: 16px;
-}
-
-.dpk-tip .t {
-  font-weight: 500;
-}
-
-.dpk-tip[data-kind=peak] .t {
-  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 85%, var(--dsw-alias-label-secondary));
-}
-
-.dpk-tip[data-kind=off] .t {
-  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 85%, var(--dsw-alias-label-secondary));
-}
-
-.dpk-tip .w {
   font-variant-numeric: tabular-nums;
   color: var(--dsw-alias-label-tertiary);
 }
 
-.dpk-tip .l {
-  font-size: 13px;
-  line-height: 20px;
+.dpk-cap,
+.dpk-k {
+  font-size: 11px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dpk-big {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.dpk-num,
+.dpk-days {
+  font-size: 20px;
+  line-height: 1;
   font-weight: 500;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   color: var(--dsw-alias-label-primary);
+}
+
+.dpk-dayu {
+  margin-right: 4px;
+  font-size: 11px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dpk-days:empty,
+.dpk-dayu:empty {
+  display: none;
+}
+
+/* optical left edge: the digits' side bearing is a little wider than the caption's, and a tabular "1" is
+   padded to a full digit's width; nudge the number so its ink lines up with "距空闲还有" */
+.dpk-big {
+  margin-left: -0.6px;
+}
+
+.dpk-big[data-lead1] {
+  margin-left: -2.4px;
 }

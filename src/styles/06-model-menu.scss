@@ -1002,3 +1002,43 @@
 .dmd-mpop .dmd-mfoot .dmd-track .knob {
   box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 40%, transparent), 0 1px 2px rgba(0, 0, 0, 0.16);
 }
+
+/* the capsule's stops are wide hit areas: a click leaves no box around one; keyboard focus rings the knob */
+.dmd-mpop .dmd-track .stop:focus {
+  outline: none;
+}
+
+.dmd-mpop .dmd-track:has(.stop:focus-visible) .knob {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 55%, transparent), 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+/* ---- motion: the knob swells under the pointer and dips when pressed; another level's dot grows as a
+   preview; everything eases back ---- */
+.dmd-mpop .dmd-mfoot .dmd-track .knob {
+  transition: left 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.16s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.16s ease;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-track:has(.stop.on:hover) .knob {
+  transform: translateX(-50%) scale(1.22);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 45%, transparent), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.dmd-mpop .dmd-mfoot .dmd-track:has(.stop:active) .knob {
+  transform: translateX(-50%) scale(0.9);
+  transition-duration: 0.18s, 0.08s, 0.08s;
+}
+
+.dmd-mpop .dmd-mfoot .dmd-track .stop:hover:not(.on) i {
+  transform: scale(2);
+}
+
+.dmd-mpop .dmd-mfoot .dmd-track .stop i {
+  transition: transform 0.16s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dmd-mpop .dmd-mfoot .dmd-track .knob,
+  .dmd-mpop .dmd-mfoot .dmd-track .stop i {
+    transition: none;
+  }
+}
