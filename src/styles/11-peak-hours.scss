@@ -1,7 +1,9 @@
-/* peak / off-peak before the model name: a soft tinted capsule, red for peak and green for off-peak */
-.dmd-mtrigger[data-dpk]::before {
-  content: attr(data-dpk-text);
-  order: -1;
+/* peak / off-peak before the model name: a soft tinted tag, red for peak and green for off-peak */
+.dmd-mtrigger > .dmd-pre:not([data-dpk]) {
+  display: none;
+}
+
+.dmd-mtrigger > .dmd-pre[data-dpk] {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -15,14 +17,74 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
   white-space: nowrap;
+  cursor: help;
 }
 
-.dmd-mtrigger[data-dpk=peak]::before {
+.dmd-mtrigger > .dmd-pre[data-dpk=peak] {
   background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 10%, transparent);
   color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 80%, var(--dsw-alias-label-secondary));
 }
 
-.dmd-mtrigger[data-dpk=off]::before {
+.dmd-mtrigger > .dmd-pre[data-dpk=off] {
   background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 11%, transparent);
   color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 82%, var(--dsw-alias-label-secondary));
+}
+
+/* hover: the period with when it ends on one line, the time left under it */
+.dpk-tip {
+  position: fixed;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 11px 8px;
+  border-radius: 10px;
+  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2, #fff));
+  backdrop-filter: var(--dsw-menu-backdrop-filter);
+  -webkit-backdrop-filter: var(--dsw-menu-backdrop-filter);
+  box-shadow: var(--dsw-elevation-prominent, 0 8px 28px rgba(0, 0, 0, 0.18));
+  white-space: nowrap;
+  pointer-events: none;
+  animation: dpk-in 0.12s ease-out both;
+}
+
+@keyframes dpk-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+.dpk-tip .h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.dpk-tip .t {
+  font-weight: 500;
+}
+
+.dpk-tip[data-kind=peak] .t {
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 85%, var(--dsw-alias-label-secondary));
+}
+
+.dpk-tip[data-kind=off] .t {
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 85%, var(--dsw-alias-label-secondary));
+}
+
+.dpk-tip .w {
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dpk-tip .l {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-primary);
 }

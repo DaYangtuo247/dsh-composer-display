@@ -434,7 +434,7 @@ const CSS_STAT_CARDS = "/* The two stat dialogs under the composer (会话统计
 
 // ===== src/styles/11-peak-hours.scss
 /* compiled from src/styles/11-peak-hours.scss by build.mjs — edit the .scss, not this file */
-const CSS_PEAK_HOURS = "/* peak / off-peak before the model name: a soft tinted capsule, red for peak and green for off-peak */\n.dmd-mtrigger[data-dpk]::before {\n  content: attr(data-dpk-text);\n  order: -1;\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  height: 18px;\n  margin-right: 2px;\n  padding: 0 6px;\n  border-radius: 5px;\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0.01em;\n  white-space: nowrap;\n}\n\n.dmd-mtrigger[data-dpk=peak]::before {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 10%, transparent);\n  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 80%, var(--dsw-alias-label-secondary));\n}\n\n.dmd-mtrigger[data-dpk=off]::before {\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 11%, transparent);\n  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 82%, var(--dsw-alias-label-secondary));\n}"
+const CSS_PEAK_HOURS = "/* peak / off-peak before the model name: a soft tinted tag, red for peak and green for off-peak */\n.dmd-mtrigger > .dmd-pre:not([data-dpk]) {\n  display: none;\n}\n\n.dmd-mtrigger > .dmd-pre[data-dpk] {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  height: 18px;\n  margin-right: 2px;\n  padding: 0 6px;\n  border-radius: 5px;\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0.01em;\n  white-space: nowrap;\n  cursor: help;\n}\n\n.dmd-mtrigger > .dmd-pre[data-dpk=peak] {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 10%, transparent);\n  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 80%, var(--dsw-alias-label-secondary));\n}\n\n.dmd-mtrigger > .dmd-pre[data-dpk=off] {\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 11%, transparent);\n  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 82%, var(--dsw-alias-label-secondary));\n}\n\n/* hover: the period with when it ends on one line, the time left under it */\n.dpk-tip {\n  position: fixed;\n  z-index: 1100;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  padding: 7px 11px 8px;\n  border-radius: 10px;\n  background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2, #fff));\n  backdrop-filter: var(--dsw-menu-backdrop-filter);\n  -webkit-backdrop-filter: var(--dsw-menu-backdrop-filter);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 28px rgba(0, 0, 0, 0.18));\n  white-space: nowrap;\n  pointer-events: none;\n  animation: dpk-in 0.12s ease-out both;\n}\n\n@keyframes dpk-in {\n  from {\n    opacity: 0;\n    transform: translateY(3px);\n  }\n}\n.dpk-tip .h {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 16px;\n  font-size: 11.5px;\n  line-height: 16px;\n}\n\n.dpk-tip .t {\n  font-weight: 500;\n}\n\n.dpk-tip[data-kind=peak] .t {\n  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 85%, var(--dsw-alias-label-secondary));\n}\n\n.dpk-tip[data-kind=off] .t {\n  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #30a46c) 85%, var(--dsw-alias-label-secondary));\n}\n\n.dpk-tip .w {\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.dpk-tip .l {\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-primary);\n}"
 
 // ===== src/styles/12-usage-details.scss
 /* compiled from src/styles/12-usage-details.scss by build.mjs — edit the .scss, not this file */
@@ -1831,7 +1831,9 @@ part({
                 // the session's provider, for parts that decorate the trigger (peak-hours)
                 'data-provider': cur?.provider || undefined,
                 onClick: () => setOpen((v) => !v),
-            }, h('span', { className: 'nm' }, name), effortName && curModel ? h('span', { className: 'eff' }, effortName) : null, h('svg', { className: 'dmd-chev', viewBox: '0 0 16 16', width: 12, height: 12, 'aria-hidden': true }, h('path', { d: 'M4.5 6.5 8 10l3.5-3.5', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }))), open && pos ? portal(h('div', {
+            }, 
+            // an empty slot other parts may write into (peak-hours' badge); React never gives it children
+            h('span', { className: 'dmd-pre' }), h('span', { className: 'nm' }, name), effortName && curModel ? h('span', { className: 'eff' }, effortName) : null, h('svg', { className: 'dmd-chev', viewBox: '0 0 16 16', width: 12, height: 12, 'aria-hidden': true }, h('path', { d: 'M4.5 6.5 8 10l3.5-3.5', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }))), open && pos ? portal(h('div', {
                 ref: popRef, className: 'dmd-pop dmd-mpop notranslate', translate: 'no', role: 'menu', 'aria-label': t('m.title'),
                 style: { left: pos.left, bottom: pos.bottom, width: pos.width, maxHeight: pos.maxH },
             }, body, busy && !quiet ? h('div', { className: 'dmd-note' }, t('busy')) : null, err || st?.error ? h('div', { className: 'dmd-note err' }, fmt(t('m.failed'), { msg: err || st.error })) : null)) : null);
@@ -2841,12 +2843,12 @@ part({
  *
  * Only for DeepSeek's own providers: the ones Settings → 模型 won't let you delete (defined by dsh's
  * base settings, or the account login), so a user-added gateway that happens to serve DeepSeek models
- * gets no badge. The model trigger carries the session's provider as `data-provider`; this part only
- * sets attributes on it, the badge itself is CSS (`::before` from `data-dpk-text`), so it never
- * touches React's nodes. In the last hour before a switch the badge counts down to the second.
+ * gets no badge. The model trigger carries the session's provider as `data-provider` and an empty
+ * `.dmd-pre` span React never fills; this part writes the badge into that span. In the last hour before a
+ * switch the badge counts down to the second, and hovering it shows the time left to the next switch.
  *
- * Self-contained and meant to be easy to drop: delete this file and 11-peak-hours.scss, and the
- * `data-provider` line on the model trigger is harmless on its own.
+ * Self-contained and meant to be easy to drop: delete this file and 11-peak-hours.scss; the trigger's
+ * `data-provider` and empty `.dmd-pre` are harmless on their own.
  */
 part({
     id: 'peak-hours',
@@ -2899,8 +2901,16 @@ part({
             }
             return { peak: false, until: Infinity };
         }
-        const zh = { peak: '峰', off: '谷' };
-        const en = { peak: 'Peak', off: 'Off' };
+        const zh = {
+            peak: '峰', off: '谷', peakLong: '高峰时段', offLong: '空闲时段',
+            toOff: '距空闲还有', toPeak: '距高峰还有', at: '{when} 切换',
+            today: '', tomorrow: '明天 ', wd: '周日 ,周一 ,周二 ,周三 ,周四 ,周五 ,周六 ', d: '天', h: '小时', m: '分', s: '秒',
+        };
+        const en = {
+            peak: 'Peak', off: 'Off', peakLong: 'Peak hours', offLong: 'Off-peak',
+            toOff: 'Off-peak in', toPeak: 'Peak in', at: 'until {when}',
+            today: '', tomorrow: 'tomorrow ', wd: 'Sun ,Mon ,Tue ,Wed ,Thu ,Fri ,Sat ', d: 'd', h: 'h', m: 'm', s: 's',
+        };
         const words = () => (/^zh/i.test(document.documentElement.lang || navigator.language || 'zh') ? zh : en);
         const clock = (s) => {
             const h = Math.floor(s / 3600);
@@ -2909,6 +2919,83 @@ part({
             const mm = String(m).padStart(h ? 2 : 1, '0');
             return `${h ? `${h}:` : ''}${mm}:${String(r).padStart(2, '0')}`;
         };
+        /** The time left, spelled out: 1 小时 55 分 34 秒 (1h 55m 34s); a day count first past 24 hours. */
+        const longLeft = (s) => {
+            const w = words();
+            const sp = w === zh ? ' ' : '';
+            const d = Math.floor(s / 86400);
+            const h = Math.floor((s % 86400) / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const r = s % 60;
+            const out = [];
+            if (d)
+                out.push(`${d}${sp}${w.d}`);
+            if (d || h)
+                out.push(`${h}${sp}${w.h}`);
+            out.push(`${d || h ? String(m).padStart(2, '0') : m}${sp}${w.m}`);
+            out.push(`${String(r).padStart(2, '0')}${sp}${w.s}`);
+            return out.join(' ');
+        };
+        /** When the next switch happens, in Beijing time: 今天 12:00 / 明天 09:00 / 周一 09:00. */
+        const whenOf = (until, now) => {
+            const w = words();
+            const at = bjDay(until);
+            const local = new Date(until + BJ);
+            const hm = `${String(local.getUTCHours()).padStart(2, '0')}:${String(local.getUTCMinutes()).padStart(2, '0')}`;
+            const days = Math.round((at.start - bjDay(now).start) / DAY);
+            const day = days === 0 ? w.today : days === 1 ? w.tomorrow : String(w.wd).split(',')[at.dow];
+            return `${day}${hm}`;
+        };
+        // ---------------------------------------------------------------- the tooltip
+        let tip = null;
+        let tipFor = null;
+        function paintTip(now) {
+            if (!tip || !tipFor)
+                return;
+            if (!tipFor.isConnected || !tipFor.hasAttribute('data-dpk')) {
+                hideTip();
+                return;
+            }
+            const w = words();
+            const ph = phase(now);
+            const left = Math.max(0, Math.ceil((ph.until - now) / 1000));
+            tip.dataset.kind = ph.peak ? 'peak' : 'off';
+            // a header (the period, and when it ends on the right), then the time left
+            tip.querySelector('.t').textContent = ph.peak ? w.peakLong : w.offLong;
+            tip.querySelector('.w').textContent = Number.isFinite(ph.until) ? w.at.replace('{when}', whenOf(ph.until, now)) : '';
+            tip.querySelector('.l').textContent = `${ph.peak ? w.toOff : w.toPeak} ${Number.isFinite(left) ? longLeft(left) : '—'}`;
+            const r = tipFor.getBoundingClientRect();
+            const tw = tip.offsetWidth;
+            const x = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, window.innerWidth - tw - 8));
+            tip.style.left = `${x}px`;
+            tip.style.bottom = `${window.innerHeight - r.top + 8}px`;
+        }
+        function showTip(badge) {
+            if (!tip) {
+                tip = document.createElement('div');
+                tip.className = 'dpk-tip notranslate';
+                tip.setAttribute('translate', 'no');
+                tip.setAttribute('role', 'tooltip');
+                const head = document.createElement('div');
+                head.className = 'h';
+                for (const c of ['t', 'w']) {
+                    const e = document.createElement('span');
+                    e.className = c;
+                    head.append(e);
+                }
+                const l = document.createElement('div');
+                l.className = 'l';
+                tip.append(head, l);
+                document.body.append(tip);
+            }
+            tipFor = badge;
+            paintTip(Date.now());
+        }
+        function hideTip() {
+            tip?.remove();
+            tip = null;
+            tipFor = null;
+        }
         // ---------------------------------------------------------------- which providers are DeepSeek's own
         // Settings → 模型 shows a delete button only for a provider written in the user's own settings layer
         // and absent from dsh's base layer (or, for the account login, never); the rest are the official ones.
@@ -2949,7 +3036,7 @@ part({
         }
         // ---------------------------------------------------------------- the badge
         const TRIGGER = '.dmd-mtrigger';
-        const ATTRS = ['data-dpk', 'data-dpk-text'];
+        const BADGE = '.dmd-mtrigger > .dmd-pre';
         function paint() {
             const now = Date.now();
             const ph = phase(now);
@@ -2957,19 +3044,31 @@ part({
             const w = words();
             const kind = ph.peak ? 'peak' : 'off';
             const text = left <= COUNTDOWN_S ? `${w[kind]} ${clock(left)}` : w[kind];
-            for (const el of document.querySelectorAll(TRIGGER)) {
-                const on = official.has(el.getAttribute('data-provider') || '');
+            for (const badge of document.querySelectorAll(BADGE)) {
+                const on = official.has(badge.parentElement?.getAttribute('data-provider') || '');
                 if (!on) {
-                    for (const a of ATTRS)
-                        el.removeAttribute(a);
+                    clear(badge);
                     continue;
                 }
-                if (el.getAttribute('data-dpk') !== kind)
-                    el.setAttribute('data-dpk', kind);
-                if (el.getAttribute('data-dpk-text') !== text)
-                    el.setAttribute('data-dpk-text', text);
-                el.toggleAttribute('data-dpk-soon', left <= COUNTDOWN_S);
+                if (badge.getAttribute('data-dpk') !== kind)
+                    badge.setAttribute('data-dpk', kind);
+                if (badge.textContent !== text)
+                    badge.textContent = text;
+                badge.toggleAttribute('data-dpk-soon', left <= COUNTDOWN_S);
+                // an empty title keeps the button's own (the model name) from showing over the badge
+                if (badge.getAttribute('title') !== '')
+                    badge.setAttribute('title', '');
             }
+            paintTip(now);
+        }
+        function clear(badge) {
+            if (!badge.hasAttribute('data-dpk'))
+                return;
+            for (const a of ['data-dpk', 'data-dpk-soon', 'title'])
+                badge.removeAttribute(a);
+            badge.textContent = '';
+            if (tipFor === badge)
+                hideTip();
         }
         return {
             inject: ['remote', 'remote.llm'],
@@ -2981,14 +3080,29 @@ part({
                 const reload = setInterval(() => loadOfficial(ctx), 5 * 60e3);
                 const unsub = kit.dom.subscribe((recs) => { if (kit.dom.mounts(recs, TRIGGER))
                     paint(); });
+                const over = (e) => {
+                    const b = e.target?.closest?.(BADGE);
+                    if (b && b.hasAttribute('data-dpk')) {
+                        if (tipFor !== b)
+                            showTip(b);
+                    }
+                    else if (tipFor)
+                        hideTip();
+                };
+                const out = (e) => { if (tipFor && !e.relatedTarget?.closest?.(BADGE))
+                    hideTip(); };
+                document.addEventListener('pointerover', over, true);
+                document.addEventListener('mouseout', out, true);
                 paint();
                 ctx.effect(() => () => {
                     clearInterval(tick);
                     clearInterval(reload);
                     unsub();
-                    for (const el of document.querySelectorAll(TRIGGER))
-                        for (const a of [...ATTRS, 'data-dpk-soon'])
-                            el.removeAttribute(a);
+                    document.removeEventListener('pointerover', over, true);
+                    document.removeEventListener('mouseout', out, true);
+                    hideTip();
+                    for (const b of document.querySelectorAll(BADGE))
+                        clear(b);
                     sheet.remove();
                 }, 'peak-hours: clock and badge');
             },

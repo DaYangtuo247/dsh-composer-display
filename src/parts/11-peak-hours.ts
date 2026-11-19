@@ -3,12 +3,12 @@
  *
  * Only for DeepSeek's own providers: the ones Settings → 模型 won't let you delete (defined by dsh's
  * base settings, or the account login), so a user-added gateway that happens to serve DeepSeek models
- * gets no badge. The model trigger carries the session's provider as `data-provider`; this part only
- * sets attributes on it, the badge itself is CSS (`::before` from `data-dpk-text`), so it never
- * touches React's nodes. In the last hour before a switch the badge counts down to the second.
+ * gets no badge. The model trigger carries the session's provider as `data-provider` and an empty
+ * `.dmd-pre` span React never fills; this part writes the badge into that span. In the last hour before a
+ * switch the badge counts down to the second, and hovering it shows the time left to the next switch.
  *
- * Self-contained and meant to be easy to drop: delete this file and 11-peak-hours.scss, and the
- * `data-provider` line on the model trigger is harmless on its own.
+ * Self-contained and meant to be easy to drop: delete this file and 11-peak-hours.scss; the trigger's
+ * `data-provider` and empty `.dmd-pre` are harmless on their own.
  */
 part({
   id: 'peak-hours',
@@ -63,8 +63,16 @@ part({
       return { peak: false, until: Infinity }
     }
 
-    const zh = { peak: '峰', off: '谷' }
-    const en = { peak: 'Peak', off: 'Off' }
+    const zh = {
+      peak: '峰', off: '谷', peakLong: '高峰时段', offLong: '空闲时段',
+      toOff: '距空闲还有', toPeak: '距高峰还有', at: '{when} 切换',
+      today: '', tomorrow: '明天 ', wd: '周日 ,周一 ,周二 ,周三 ,周四 ,周五 ,周六 ', d: '天', h: '小时', m: '分', s: '秒',
+    }
+    const en = {
+      peak: 'Peak', off: 'Off', peakLong: 'Peak hours', offLong: 'Off-peak',
+      toOff: 'Off-peak in', toPeak: 'Peak in', at: 'until {when}',
+      today: '', tomorrow: 'tomorrow ', wd: 'Sun ,Mon ,Tue ,Wed ,Thu ,Fri ,Sat ', d: 'd', h: 'h', m: 'm', s: 's',
+    }
     const words = () => (/^zh/i.test(document.documentElement.lang || navigator.language || 'zh') ? zh : en)
     const clock = (s: number) => {
       const h = Math.floor(s / 3600)
@@ -72,6 +80,75 @@ part({
       const r = s % 60
       const mm = String(m).padStart(h ? 2 : 1, '0')
       return `${h ? `${h}:` : ''}${mm}:${String(r).padStart(2, '0')}`
+    }
+
+    /** The time left, spelled out: 1 小时 55 分 34 秒 (1h 55m 34s); a day count first past 24 hours. */
+    const longLeft = (s: number) => {
+      const w = words()
+      const sp = w === zh ? ' ' : ''
+      const d = Math.floor(s / 86400)
+      const h = Math.floor((s % 86400) / 3600)
+      const m = Math.floor((s % 3600) / 60)
+      const r = s % 60
+      const out: string[] = []
+      if (d) out.push(`${d}${sp}${w.d}`)
+      if (d || h) out.push(`${h}${sp}${w.h}`)
+      out.push(`${d || h ? String(m).padStart(2, '0') : m}${sp}${w.m}`)
+      out.push(`${String(r).padStart(2, '0')}${sp}${w.s}`)
+      return out.join(' ')
+    }
+    /** When the next switch happens, in Beijing time: 今天 12:00 / 明天 09:00 / 周一 09:00. */
+    const whenOf = (until: number, now: number) => {
+      const w = words()
+      const at = bjDay(until)
+      const local = new Date(until + BJ)
+      const hm = `${String(local.getUTCHours()).padStart(2, '0')}:${String(local.getUTCMinutes()).padStart(2, '0')}`
+      const days = Math.round((at.start - bjDay(now).start) / DAY)
+      const day = days === 0 ? w.today : days === 1 ? w.tomorrow : String(w.wd).split(',')[at.dow]
+      return `${day}${hm}`
+    }
+
+    // ---------------------------------------------------------------- the tooltip
+    let tip: HTMLElement | null = null
+    let tipFor: Element | null = null
+    function paintTip(now: number) {
+      if (!tip || !tipFor) return
+      if (!tipFor.isConnected || !(tipFor as HTMLElement).hasAttribute('data-dpk')) { hideTip(); return }
+      const w = words()
+      const ph = phase(now)
+      const left = Math.max(0, Math.ceil((ph.until - now) / 1000))
+      tip.dataset.kind = ph.peak ? 'peak' : 'off'
+      // a header (the period, and when it ends on the right), then the time left
+      tip.querySelector('.t')!.textContent = ph.peak ? w.peakLong : w.offLong
+      tip.querySelector('.w')!.textContent = Number.isFinite(ph.until) ? w.at.replace('{when}', whenOf(ph.until, now)) : ''
+      tip.querySelector('.l')!.textContent = `${ph.peak ? w.toOff : w.toPeak} ${Number.isFinite(left) ? longLeft(left) : '—'}`
+      const r = tipFor.getBoundingClientRect()
+      const tw = tip.offsetWidth
+      const x = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, window.innerWidth - tw - 8))
+      tip.style.left = `${x}px`
+      tip.style.bottom = `${window.innerHeight - r.top + 8}px`
+    }
+    function showTip(badge: Element) {
+      if (!tip) {
+        tip = document.createElement('div')
+        tip.className = 'dpk-tip notranslate'
+        tip.setAttribute('translate', 'no')
+        tip.setAttribute('role', 'tooltip')
+        const head = document.createElement('div')
+        head.className = 'h'
+        for (const c of ['t', 'w']) { const e = document.createElement('span'); e.className = c; head.append(e) }
+        const l = document.createElement('div')
+        l.className = 'l'
+        tip.append(head, l)
+        document.body.append(tip)
+      }
+      tipFor = badge
+      paintTip(Date.now())
+    }
+    function hideTip() {
+      tip?.remove()
+      tip = null
+      tipFor = null
     }
 
     // ---------------------------------------------------------------- which providers are DeepSeek's own
@@ -110,7 +187,7 @@ part({
 
     // ---------------------------------------------------------------- the badge
     const TRIGGER = '.dmd-mtrigger'
-    const ATTRS = ['data-dpk', 'data-dpk-text']
+    const BADGE = '.dmd-mtrigger > .dmd-pre'
     function paint() {
       const now = Date.now()
       const ph = phase(now)
@@ -118,13 +195,22 @@ part({
       const w = words()
       const kind = ph.peak ? 'peak' : 'off'
       const text = left <= COUNTDOWN_S ? `${w[kind]} ${clock(left)}` : w[kind]
-      for (const el of document.querySelectorAll(TRIGGER)) {
-        const on = official.has(el.getAttribute('data-provider') || '')
-        if (!on) { for (const a of ATTRS) el.removeAttribute(a); continue }
-        if (el.getAttribute('data-dpk') !== kind) el.setAttribute('data-dpk', kind)
-        if (el.getAttribute('data-dpk-text') !== text) el.setAttribute('data-dpk-text', text)
-        el.toggleAttribute('data-dpk-soon', left <= COUNTDOWN_S)
+      for (const badge of document.querySelectorAll(BADGE)) {
+        const on = official.has(badge.parentElement?.getAttribute('data-provider') || '')
+        if (!on) { clear(badge); continue }
+        if (badge.getAttribute('data-dpk') !== kind) badge.setAttribute('data-dpk', kind)
+        if (badge.textContent !== text) badge.textContent = text
+        badge.toggleAttribute('data-dpk-soon', left <= COUNTDOWN_S)
+        // an empty title keeps the button's own (the model name) from showing over the badge
+        if (badge.getAttribute('title') !== '') badge.setAttribute('title', '')
       }
+      paintTip(now)
+    }
+    function clear(badge: Element) {
+      if (!badge.hasAttribute('data-dpk')) return
+      for (const a of ['data-dpk', 'data-dpk-soon', 'title']) badge.removeAttribute(a)
+      badge.textContent = ''
+      if (tipFor === badge) hideTip()
     }
 
     return {
@@ -136,12 +222,22 @@ part({
         const tick = setInterval(paint, 1000)
         const reload = setInterval(() => loadOfficial(ctx), 5 * 60e3)
         const unsub = kit.dom.subscribe((recs) => { if (kit.dom.mounts(recs, TRIGGER)) paint() })
+        const over = (e: Event) => {
+          const b = (e.target as Element | null)?.closest?.(BADGE)
+          if (b && b.hasAttribute('data-dpk')) { if (tipFor !== b) showTip(b) } else if (tipFor) hideTip()
+        }
+        const out = (e: MouseEvent) => { if (tipFor && !(e.relatedTarget as Element | null)?.closest?.(BADGE)) hideTip() }
+        document.addEventListener('pointerover', over, true)
+        document.addEventListener('mouseout', out, true)
         paint()
         ctx.effect(() => () => {
           clearInterval(tick)
           clearInterval(reload)
           unsub()
-          for (const el of document.querySelectorAll(TRIGGER)) for (const a of [...ATTRS, 'data-dpk-soon']) el.removeAttribute(a)
+          document.removeEventListener('pointerover', over, true)
+          document.removeEventListener('mouseout', out, true)
+          hideTip()
+          for (const b of document.querySelectorAll(BADGE)) clear(b)
           sheet.remove()
         }, 'peak-hours: clock and badge')
       },

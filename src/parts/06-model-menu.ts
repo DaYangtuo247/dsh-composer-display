@@ -255,6 +255,8 @@ part({
           'data-provider': cur?.provider || undefined,
           onClick: () => setOpen((v) => !v),
         },
+          // an empty slot other parts may write into (peak-hours' badge); React never gives it children
+          h('span', { className: 'dmd-pre' }),
           h('span', { className: 'nm' }, name),
           effortName && curModel ? h('span', { className: 'eff' }, effortName) : null,
           h('svg', { className: 'dmd-chev', viewBox: '0 0 16 16', width: 12, height: 12, 'aria-hidden': true }, h('path', { d: 'M4.5 6.5 8 10l3.5-3.5', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }))),
