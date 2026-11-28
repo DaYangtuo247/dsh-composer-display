@@ -1,6 +1,6 @@
 /**
  * Host half of dsh-composer-display. Almost everything lives in the browser (client.js); the host
- * serves one read-only route for the session-stats dialog's speed chart:
+ * serves a few read-only routes, first the session-stats dialog's speed chart:
  *
  *   POST /api/composer-display/speed  { sessionId } -> { steps: [{ turn, step, time, tps, ttftMs, decodeMs, out }] }
  *   POST /api/composer-display/usage  { sessionId } -> { self: Buckets, sub: { count, buckets } }
@@ -13,7 +13,14 @@
  * `usage` splits the token total of a session into the agent itself and the sub-agents it started
  * (every persisted session whose header chain leads back to it), folded the way dsh-token-meter folds
  * its `tokenUsage` projection, so the agent's own figure equals the number dsh shows.
+ *
+ *   POST /api/composer-display/context { sessionId } -> { contextWindow, measured, compaction, categories, deferred, memoryFiles }
+ *
+ * `context` feeds the context ring's popover: what fills the window now, by category, and how far it
+ * is to compaction (see context.js). It needs dsh's token meter; without one the route says so.
  */
+import { contextReader } from './context.js'
+
 export const name = 'dsh-composer-display'
 export const inject = ['sessions']
 
@@ -110,6 +117,8 @@ const TREE_TTL = 20000
 
 export function apply(ctx) {
   const queryRef = { current: undefined }
+  const meterRef = { current: undefined }
+  const contexts = contextReader(ctx)
   const treeCache = new Map()
   const ok = (value) => Response.json({ ok: true, value }, { headers: { 'cache-control': 'no-store' } })
   const fail = (code, message) => Response.json({ ok: false, error: { code: `composer-display/${code}`, message } }, { headers: { 'cache-control': 'no-store' } })
@@ -159,7 +168,31 @@ export function apply(ctx) {
     treeCache.set(id, { at: Date.now(), b })
     return b
   }
+  /** The live session, resumed through the session controller when the Host has not loaded it yet. */
+  const liveSession = async (id) => {
+    const live = sessionOf(id)
+    if (live || typeof id !== 'string' || id === '') return live
+    let controller
+    try { controller = ctx.get('sessionController') } catch { return undefined }
+    if (typeof controller?.resolveAgent !== 'function') return undefined
+    const r = await Promise.resolve().then(() => controller.resolveAgent(id)).catch(() => undefined)
+    const agent = r && (r.agent || (r.session ? r : undefined))
+    return agent?.session || sessionOf(id)
+  }
   const routes = {
+    context: async (req) => {
+      const { sessionId } = await body(req)
+      if (!meterRef.current) return fail('no-token-meter', 'dsh-token-meter is not running')
+      const meter = meterRef.current
+      const session = await liveSession(sessionId)
+      if (session) return ok(contexts.measure(session, meter))
+      // a session this Host cannot resume (a sub-agent's log, or one another dsh process owns) can still be read
+      const q = queryRef.current
+      if (typeof sessionId === 'string' && sessionId && typeof q?.inspectSession === 'function') {
+        try { return ok(await q.inspectSession(sessionId, (s) => contexts.measure(s, meter))) } catch {}
+      }
+      return fail('session-unavailable', `session "${sessionId}" is not loaded on the Host`)
+    },
     usage: async (req) => {
       const { sessionId } = await body(req)
       if (typeof sessionId !== 'string' || sessionId === '') return ok({ self: zero(), sub: { count: 0, buckets: zero() } })
@@ -190,6 +223,12 @@ export function apply(ctx) {
     const svc = inner.get('sessionQuery')
     queryRef.current = svc
     inner.effect(() => () => { if (queryRef.current === svc) queryRef.current = undefined }, 'composer-display: sessionQuery ref')
+  })
+  // optional too: without the token meter the context ring's popover reports it cannot measure
+  ctx.inject(['tokenMeter'], (inner) => {
+    const svc = inner.get('tokenMeter')
+    meterRef.current = svc
+    inner.effect(() => () => { if (meterRef.current === svc) meterRef.current = undefined }, 'composer-display: tokenMeter ref')
   })
   ctx.inject(['connection'], (inner) => {
     const connection = inner.get('connection')

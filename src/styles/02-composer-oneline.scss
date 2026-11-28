@@ -162,9 +162,9 @@
   justify-self: start;
 }
 
-/* context usage ring at the right end of the meta line: dsh-claude-context's ring, or, when that plugin is off,
+/* context usage ring at the right end of the meta line: this bundle's ring (part 14), or, before it mounts,
    dsh's own meter (a direct child of the dock, not a slot entry; without a place it fell into the flexible column) */
-[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] .clx-dock-ring {
+[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] .dcl-btn {
   grid-column: 6;
   justify-self: end;
   margin-right: 4px;

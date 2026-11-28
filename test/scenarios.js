@@ -216,7 +216,61 @@
     return { pass, coalesced, frameNote: 'avgFrame/jankFrames informational only (hidden-page timer-driven frames)', ...snap }
   }
 
-  const SCEN = { scenarioMarkdown, scenarioCaret, scenarioOneline, scenarioHints, scenarioQueue, scenarioMode, scenarioModel, scenarioToBottom, scenarioDispose, scenarioStream }
+  // the context ring: replaces dsh's meter, opens its card from the host route, links to the monitor's tab only when it is there
+  async function scenarioContextRing() {
+    ensureBoot()
+    const realFetch = window.fetch
+    const calls = []
+    const data = {
+      sessionId: 'sess-1', model: 'deepseek-v4', contextWindow: 1048576,
+      measured: { totalTokens: 42700, usedSource: 'last-request', rawTotalTokens: 42700 },
+      compaction: { engine: 'billion-context', auto: true, thresholdTokens: 786432, bufferTokens: 262144, remainingTokens: 743732 },
+      categories: [
+        { key: 'system', tokens: 2180, count: 1 }, { key: 'systemTools', tokens: 9790, count: 20 }, { key: 'skills', tokens: 299, count: 1 },
+        { key: 'user', tokens: 4000, count: 3 }, { key: 'assistantText', tokens: 6000, count: 3 }, { key: 'toolResults', tokens: 20400, count: 9 },
+      ],
+      deferred: [], memoryFiles: [],
+    }
+    window.fetch = async (url, init) => {
+      if (String(url).includes('api/composer-display/context')) { calls.push(JSON.parse(init.body)); return new Response(JSON.stringify({ ok: true, value: data }), { headers: { 'content-type': 'application/json' } }) }
+      return realFetch(url, init)
+    }
+    const tabs = document.createElement('div')
+    try {
+      H.proj.set('contextPressure', { pressureTokens: 42700, contextWindow: 1048576 })
+      await wait(20); await raf()
+      const btn = $('.dcl-btn')
+      const meterHidden = getComputedStyle($('#meterSeat')).display === 'none'
+      const label = btn ? btn.textContent.trim() : ''
+      click(btn); await wait(60); await raf(); await wait(40)
+      const pop = $('.dcl-pop')
+      const text = pop ? pop.textContent : ''
+      const filled = ok(!!pop, text.includes('上下文'), text.includes('距压缩'), text.includes('billion-context'), text.includes('消息'), text.includes('系统工具'), text.includes('剩余空间'), !!$('.dcl-bar .dcl-hatch'))
+      const noLinkAlone = !$('.dcl-open')
+      const asked = calls.length > 0 && calls[0].sessionId === 'sess-1'
+      key('Escape'); await wait(20); await raf()
+      const closed = !$('.dcl-pop')
+      // with dsh-context-monitor's tab present (and its dictionary registered) the link appears and selects it
+      const offDict = H.locale.register('context-lens', { zh: { 'tab.title': '上下文透视' }, en: { 'tab.title': 'Context Lens' } })
+      let picked = false
+      tabs.setAttribute('data-conversation-tabs', '')
+      tabs.innerHTML = '<button role="tab">对话</button><button role="tab">上下文透视</button>'
+      tabs.lastChild.addEventListener('click', () => { picked = true })
+      document.body.prepend(tabs)
+      click(btn); await wait(60); await raf()
+      const link = $('.dcl-open')
+      const linkShown = !!link && link.textContent.includes('查看上下文透视')
+      click(link); await wait(20); await raf()
+      offDict()
+      return { pass: ok(!!btn, meterHidden, label === '4%', filled, noLinkAlone, asked, closed, linkShown, picked, !$('.dcl-pop')), meterHidden, label, filled, noLinkAlone, asked, closed, linkShown, picked }
+    } finally {
+      tabs.remove()
+      window.fetch = realFetch
+      H.proj.set('contextPressure', undefined)
+    }
+  }
+
+  const SCEN = { scenarioMarkdown, scenarioCaret, scenarioOneline, scenarioHints, scenarioQueue, scenarioMode, scenarioModel, scenarioToBottom, scenarioContextRing, scenarioDispose, scenarioStream }
   window.SCEN = SCEN
 
   window.SCEN.runAll = async () => {
@@ -224,7 +278,7 @@
     if (H.booted) H.dispose()
     H.boot()
     await wait(40); await raf()
-    const order = ['scenarioMarkdown', 'scenarioCaret', 'scenarioOneline', 'scenarioHints', 'scenarioQueue', 'scenarioMode', 'scenarioModel', 'scenarioToBottom', 'scenarioDispose', 'scenarioStream']
+    const order = ['scenarioMarkdown', 'scenarioCaret', 'scenarioOneline', 'scenarioHints', 'scenarioQueue', 'scenarioMode', 'scenarioModel', 'scenarioToBottom', 'scenarioContextRing', 'scenarioDispose', 'scenarioStream']
     const results = {}
     for (const name of order) {
       window.__prog = name
