@@ -89,12 +89,164 @@
   margin-right: 43px;
 }
 
-[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_activity] {
+/* ---- the keys right of send --------------------------------------------------------------------
+ * A toolbar activity (the voice input's microphone, or whatever a plugin registers in
+ * conversation.input.activity) is the right-most group of the card row; send sits just left of it.
+ * Part 02 measures the group (--dco-xw) and flags a composer that has one (data-dco-extras). With a key
+ * on the right an empty composer hides send rather than greying it; without one send stays, dimmed. */
+$trail: '[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing]';
+#{$trail} > [class*=_activity] {
   grid-row: 3;
   grid-column: 1/-1;
   justify-self: end;
   align-self: end;
-  margin: 0 50px 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 9px 8px 0;
+}
+
+[class*=_root][data-dco-extras]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_primary] {
+  margin-right: calc(9px + var(--dco-xw, 0px) + 6px);
+}
+
+[class*=_root][data-dco-extras]:has(> [data-composer-card]) > [data-composer-card] > [data-input-scroll] {
+  padding-right: calc(50px + var(--dco-xw, 0px) + 6px);
+}
+
+[class*=_root][data-dco-extras]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_trailing] > button[class*=_primary]:disabled:not([data-sending]):not(:is([aria-label*=停止], [aria-label*=Stop i])) {
+  display: none !important;
+}
+
+/* the voice input's microphone: the send key's twin (28px, 8px corner, no fill, the same wash) */
+#{$trail} > [class*=_activity] [class*=_triggerAnchor] > button,
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] > button {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  corner-shape: round;
+  background: transparent !important;
+  color: var(--dsw-alias-label-secondary) !important;
+  box-shadow: none !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#{$trail} > [class*=_activity] [class*=_triggerAnchor] > button > svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+@media (hover: hover) {
+  #{$trail} > [class*=_activity] [class*=_triggerAnchor] > button:hover:not(:disabled),
+  #{$trail} > [class*=_activityExpanded] [data-voice-activity] > button:hover:not(:disabled) {
+    background: var(--dsw-alias-interactive-bg-hover) !important;
+    color: var(--dsw-alias-label-primary) !important;
+  }
+}
+
+/* ---- recording -----------------------------------------------------------------------------------
+ * dsh swaps the microphone for a capture row ([×] [waveform | status] [■]) that takes the whole toolbar.
+ * Here it is taken apart instead: its pieces become cells of the composer grid, so the card keeps its
+ * one row. The stop key stays where the microphone was, as the microphone lit up (a tinted square, the
+ * glyph in the accent colour) — pressing it again ends the recording and transcribes, the way it
+ * started. The waveform (or 「转写中…」) and a small × to throw the take away go to the start of the meta
+ * line, in place of the two stat pills, which have nothing to say while you speak. Esc cancels as well. */
+$cap: '[class*=_root][data-dco-capturing]:has(> [data-composer-card])';
+#{$trail} > [class*=_activityExpanded],
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] {
+  display: contents !important;
+}
+
+/* dsh hides the model and mode controls to make room for the capture row; in this layout it needs none */
+#{$cap} > [data-composer-card] > [class*=_row] > [class*=_trailing] > [class*=_standardControls][hidden] {
+  display: flex !important;
+}
+
+#{$cap} > [data-composer-dock] [data-composer-stat] {
+  display: none !important;
+}
+
+$mic: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.9'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'9'%20y%3D'3'%20width%3D'6'%20height%3D'11.5'%20rx%3D'3'%2F%3E%3Cpath%20d%3D'M5.5%2011a6.5%206.5%200%200%200%2013%200M12%2017.5V21'%2F%3E%3C%2Fsvg%3E");
+
+/* the key on the right: ■ while recording, ↻ after a failure, both in the microphone's slot */
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] > button:last-child:not(:first-child) {
+  grid-row: 3;
+  grid-column: 1/-1;
+  justify-self: end;
+  align-self: end;
+  margin: 0 9px 8px 0 !important;
+}
+
+#{$trail} > [class*=_activityExpanded] [data-voice-activity=recording] > button:last-child:not(:first-child) {
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #3964fe) 13%, transparent) !important;
+  color: var(--dsw-alias-state-business-primary, #3964fe) !important;
+}
+
+@media (hover: hover) {
+  #{$trail} > [class*=_activityExpanded] [data-voice-activity=recording] > button:last-child:not(:first-child):hover {
+    background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #3964fe) 20%, transparent) !important;
+    color: var(--dsw-alias-state-business-primary, #3964fe) !important;
+  }
+}
+
+#{$trail} > [class*=_activityExpanded] [data-voice-activity=recording] > button:last-child:not(:first-child) > svg {
+  display: none !important;
+}
+
+#{$trail} > [class*=_activityExpanded] [data-voice-activity=recording] > button:last-child:not(:first-child)::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: $mic center/17px 17px no-repeat;
+  mask: $mic center/17px 17px no-repeat;
+}
+
+/* 插入 (the text could not be placed where the cursor was): the same slot, as a text key */
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] > [class*=_inlineAction] {
+  grid-row: 3;
+  grid-column: 1/-1;
+  justify-self: end;
+  align-self: end;
+  margin: 0 9px 8px 0 !important;
+}
+
+/* the meta line: [×] then the waveform or the status, from the left edge where the stats were */
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] > button:first-child {
+  grid-row: 4;
+  grid-column: 1/-1;
+  justify-self: start;
+  align-self: center;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  margin: 6px 0 0 2px !important;
+  border-radius: 6px !important;
+  color: var(--dsw-alias-label-tertiary) !important;
+}
+
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] > :is([class*=_waveform], [class*=_activityMessage]) {
+  grid-row: 4;
+  grid-column: 1/-1;
+  justify-self: start;
+  align-self: center;
+  margin: 6px 0 0 30px !important;
+}
+
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] > [class*=_waveform] {
+  flex: none !important;
+  width: min(180px, 34%) !important;
+  height: 18px !important;
+  min-width: 0 !important;
+  color: var(--dsw-alias-state-business-primary, #3964fe) !important;
+}
+
+#{$trail} > [class*=_activityExpanded] [data-voice-activity] > [class*=_activityMessage] {
+  max-width: 40%;
+  font-size: 12px;
 }
 
 [class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [class*=_modes] {
