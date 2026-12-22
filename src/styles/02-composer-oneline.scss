@@ -37,7 +37,8 @@
   align-self: start;
 }
 
-[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-slot="conversation.input.attachments"] > * {
+[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-slot="conversation.input.attachments"] > *,
+[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [data-slot="conversation.input.attachments"] > [data-slot-item] > * {
   grid-row: 2;
   grid-column: 1/-1;
   padding: 8px 12px 0;
@@ -256,7 +257,8 @@ $mic: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2
   margin-top: 6px;
 }
 
-[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [data-slot="conversation.input.left"] > * {
+[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [data-slot="conversation.input.left"] > *,
+[class*=_root]:has(> [data-composer-card]) > [data-composer-card] > [class*=_row] > [class*=_tools] > [data-slot="conversation.input.left"] > [data-slot-item] > * {
   grid-row: 4;
   grid-column: 3;
   justify-self: start;
@@ -298,7 +300,12 @@ $mic: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2
   flex: none !important;
 }
 
-[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] > [data-slot="conversation.composer.dock"] > * {
+/* A slot entry is wrapped twice in display:contents seams (the [data-slot] outlet and one
+   [data-slot-item] anchor per entry), so the anchor is the element `> *` reaches; the entry root
+   below it is the one that becomes the grid item. Match both, so the placement also holds on a
+   version without the per-entry anchor. */
+[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] > [data-slot="conversation.composer.dock"] > *,
+[class*=_root]:has(> [data-composer-card]) > [data-composer-dock] > [data-slot="conversation.composer.dock"] > [data-slot-item] > * {
   grid-row: 4;
   margin-top: 6px;
 }
